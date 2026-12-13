@@ -1,0 +1,12 @@
+automatic_payout_id,balance_transaction_id,currency,net
+P1,T1,usd,72.50
+P1,T4,usd,24
+P1,T3,usd,-4.00
+P2,T2,usd,24
+P2,T5,usd,41.25
+P3,T6,eur,18
+P3,T6,eur,18
+P4,T8,jpy,998
+P4,T9,jpy,-398
+P5,T10,usd,8.00
+P6,T11,usd,95

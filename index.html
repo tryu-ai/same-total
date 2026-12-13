@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5SSbwiW9eeRodtqqYFFqENaNThtOJBgz3o6ZQBpBnnY='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Two payouts can have the same amount and count but different transactions. Try four examples, compare two redacted CSVs offline and inspect an independent 100M-row synthetic experiment.">
+<meta name="theme-color" content="#fffdf7">
+<meta property="og:title" content="Same Total · $92.50 on both sides. What changed?">
+<meta property="og:image" content="https://tryu-ai.github.io/same-total/preview.png">
+<meta property="og:description" content="An offline payout diff, a 4-round challenge and a reproducible experiment on 100,053,243 synthetic transactions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232546a3'/%3E%3Cpath d='M6 11h20M6 21h20M21 5L11 27' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<title>Same Total · Equal amounts, different transactions</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f6f5ef;
+  --paper: #fffef9;
+  --text: #202729;
+  --line: #d7dacf;
+  --blue: #224aa2;
+  --dark: #123478;
+  --dim: #586364;
+  --green: #086955;
+  --rust: #a83919;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+p {
+  line-height: 1.6;
+}
+a,
+button {
+  color: inherit;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a {
+  color: var(--blue);
+}
+a:hover {
+  color: var(--dark);
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  border: 1px solid #babeb5;
+  border-radius: 7px;
+  background: var(--paper);
+  padding: 10px 16px;
+  min-height: 40px;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+button:hover:enabled,
+.chooser:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.solid,
+.solid:hover:enabled {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.solid:hover:enabled {
+  background: var(--dark);
+}
+button.text {
+  border: 0;
+  padding: 5px 6px;
+  color: var(--blue);
+  background: none;
+  text-decoration: underline;
+  font-size: 0.87rem;
+}
+:focus-visible {
+  outline: 3px solid #de7305;
+  outline-offset: 3px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.frame {
+  width: min(1110px, calc(100% - 88px));
+  margin-inline: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+header .frame {
+  min-height: 75px;
+  gap: 28px;
+}
+header a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dim);
+  white-space: nowrap;
+}
+#word {
+  color: var(--text);
+  font-size: 1.3rem;
+  letter-spacing: -0.8px;
+  gap: 10px;
+}
+#word b {
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  font: 700 1.8rem/35px var(--mono);
+  text-align: center;
+  width: 35px;
+  height: 35px;
+}
+#nav {
+  gap: 30px;
+}
+#nav a {
+  position: relative;
+  padding: 11px 0;
+}
+#nav a[aria-current] {
+  color: var(--blue);
+}
+#nav a[aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--blue);
+}
+#opts {
+  gap: 18px;
+}
+#opts a {
+  font-size: 0.82rem;
+}
+.lang {
+  color: var(--blue);
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+  border-radius: 6px;
+}
+main {
+  min-height: 70vh;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 23px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.82rem;
+}
+footer a {
+  margin-inline-end: 10px;
+}
+.puzzle {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  grid-template-areas: "intro board" "answers board";
+  align-items: center;
+  column-gap: clamp(35px, 5vw, 88px);
+  row-gap: 20px;
+  margin: 55px auto 46px;
+}
+.intro {
+  grid-area: intro;
+}
+.eyebrow,
+.k {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--blue);
+  font: 600 0.81rem/1.5 var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.dot {
+  display: inline-block;
+  background: var(--blue);
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+h1 {
+  font-size: clamp(43px, 5.25vw, 76px);
+  font-weight: 720;
+  letter-spacing: -0.059em;
+  line-height: 1.055;
+  margin: 20px 0 19px;
+  text-wrap: balance;
+}
+h1 em {
+  font-style: normal;
+  color: var(--blue);
+}
+:lang(zh) h1 {
+  line-height: 1.17;
+  font-size: clamp(40px, 4.85vw, 65px);
+  letter-spacing: -0.055em;
+}
+.sub {
+  font-size: 1.1rem;
+  max-width: 790px;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.progress {
+  width: min(100%, 265px);
+  gap: 6px;
+  margin-top: 24px;
+}
+.progress i {
+  flex: 1;
+  height: 5px;
+  background: #d6d9d4;
+  border-radius: 4px;
+}
+.progress i.active {
+  background: var(--blue);
+}
+.progress i.good {
+  background: var(--green);
+}
+.progress i.bad {
+  background: var(--rust);
+}
+.progress b {
+  font: 600 0.8rem/1 var(--mono);
+  color: var(--dim);
+  margin-left: 10px;
+}
+#playbottom {
+  grid-area: answers;
+  min-height: 132px;
+  align-self: start;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.choices button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 9px;
+  font-size: clamp(13px, 1.12vw, 16px);
+  padding: 12px;
+  min-height: 57px;
+  border-color: #c9cec5;
+}
+.choices span {
+  color: var(--blue);
+  border: 1px solid #d6def2;
+  background: #f2f6ff;
+  border-radius: 5px;
+  width: 26px;
+  line-height: 25px;
+  text-align: center;
+  flex: none;
+  font: 600 0.81rem/25px var(--mono);
+}
+.explain p {
+  margin: 4px 0 12px;
+  font-size: 0.97rem;
+}
+.actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 15px;
+  font-size: 0.91rem;
+}
+.board {
+  grid-area: board;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #1e418d;
+  border-radius: 18px;
+  padding: 28px 26px 23px;
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(#ffffff0c 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: 0 9px 20px #1420520d;
+}
+.boardtop,
+.boardbottom {
+  color: #f5f7ff;
+  font: 500 0.81rem/1.5 var(--mono);
+  letter-spacing: 0.8px;
+  padding-inline: 4px;
+}
+.boardbottom {
+  text-align: center;
+  letter-spacing: 0;
+  color: #e7efff;
+}
+.slips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0 26px;
+}
+.slip {
+  background: #fffdf3;
+  border-radius: 5px 5px 2px 2px;
+  min-width: 0;
+  padding: 18px 18px 22px;
+  box-shadow: 0 6px 14px #0b1c5360;
+  font-family: var(--mono);
+  position: relative;
+}
+.slip:after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  height: 10px;
+  left: 0;
+  right: 0;
+  background: radial-gradient(circle at 50% 100%, transparent 5px, #fffdf3 5.4px) 0 0 / 14px 10px
+    repeat-x;
+}
+.sliptop {
+  border-bottom: 1px dashed #97a09e;
+  padding-bottom: 13px;
+  gap: 1px;
+}
+.sliptop span {
+  font-size: 0.78rem;
+  color: #525e61;
+}
+.sliptop b {
+  border-radius: 50%;
+  background: var(--text);
+  color: white;
+  width: 32px;
+  text-align: center;
+  line-height: 32px;
+  font-size: 1rem;
+}
+.slipbody {
+  min-height: 142px;
+  padding: 14px 0;
+}
+.line {
+  padding: 6px 4px;
+  font-size: 1.1rem;
+}
+.line.marked {
+  background: #ffe1b8;
+  color: #823518;
+  border-radius: 5px;
+  font-weight: 700;
+}
+.total {
+  border-top: 1px dashed #97a09e;
+  padding-top: 12px;
+  gap: 4px;
+}
+.total strong {
+  font-size: clamp(20px, 2.1vw, 32px);
+  letter-spacing: -0.05em;
+}
+.total small {
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+.stripe {
+  height: 22px;
+  background: repeating-linear-gradient(
+    to right,
+    #283336 0 2px,
+    transparent 2px 5px,
+    #283336 5px 6px,
+    transparent 6px 8px,
+    #283336 8px 12px,
+    transparent 12px 16px,
+    #283336 16px 17px,
+    transparent 17px 21px,
+    #283336 21px 24px,
+    transparent 24px 26px
+  );
+  margin: 17px 0 0;
+  opacity: 0.8;
+}
+h2 {
+  font-size: 1.46rem;
+  line-height: 1.3;
+  letter-spacing: -0.027em;
+}
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 34px;
+  border-top: 1px solid var(--line);
+  gap: 25px;
+}
+.path {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  padding: 26px 8px 12px 0;
+}
+.path h2 {
+  margin: 11px 0 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.path h2 span {
+  color: var(--blue);
+}
+.path p,
+.lessons p {
+  color: var(--dim);
+  font-size: 0.96rem;
+}
+.path + .path {
+  padding-left: 26px;
+  border-left: 1px solid var(--line);
+}
+.lead {
+  margin: 45px 0 28px;
+}
+.lead h1,
+:lang(zh) .lead h1 {
+  font-size: clamp(36px, 4.1vw, 58px);
+  max-width: 1000px;
+  letter-spacing: -0.04em;
+}
+.lead .sub {
+  font-size: 1rem;
+  max-width: 850px;
+}
+.box,
+.stat,
+.lessons,
+.tablewrap {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+}
+.inputbox {
+  padding: 22px 26px;
+}
+.columns {
+  display: block;
+  overflow-wrap: anywhere;
+  background: #edf1f6;
+  color: #213455;
+  border-radius: 5px;
+  padding: 10px;
+  margin: 9px 0 13px;
+  font: normal 0.9rem/1.4 var(--mono);
+}
+.head {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.head h2 {
+  font-size: 1.3rem;
+}
+summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+details p {
+  font-size: 0.93rem;
+  max-width: 900px;
+  margin-top: 8px;
+  color: var(--dim);
+}
+.files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.chooser {
+  background: #fafaf6;
+  padding: 18px;
+  border: 1px dashed #98a7a4;
+  border-radius: 8px;
+  min-width: 0;
+}
+.chooser input {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.83rem;
+  width: 100%;
+  min-width: 0;
+}
+.chooser input::file-selector-button {
+  cursor: pointer;
+  background: white;
+  border-radius: 5px;
+  border: 1px solid #a8b5be;
+  padding: 9px 14px;
+  margin-right: 10px;
+}
+.small,
+.note {
+  font-size: 0.875rem;
+  color: var(--dim);
+  margin: 14px 0;
+}
+.inputbox .small {
+  margin-bottom: 0;
+}
+.note {
+  border-left: 3px solid #a0a9b7;
+  padding-left: 16px;
+  margin: 25px 0 42px;
+}
+#status {
+  color: var(--rust);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+#status:not(:empty) {
+  margin-top: 12px;
+}
+#result {
+  margin-top: 34px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+.stat {
+  padding: 18px 17px;
+}
+.stat strong {
+  font-size: clamp(21px, 2.4vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+.stat span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--dim);
+  margin-top: 6px;
+}
+.stat.warn {
+  background: #ffebd8;
+  border-color: #f4d1bc;
+}
+.stat.warn strong,
+.rust {
+  color: var(--rust);
+}
+.stat.accent {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.stat.accent span {
+  color: white;
+}
+.teal {
+  color: var(--green);
+}
+.tabs {
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  background: #e6e9e2;
+  padding: 4px;
+  width: fit-content;
+  border-radius: 9px;
+}
+.tabs button {
+  border: 0;
+  padding: 8px 13px;
+  background: none;
+  color: #495757;
+  font-size: 0.86rem;
+  min-height: 34px;
+}
+.tabs [aria-pressed="true"] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #173d7329;
+}
+.selectors {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.tablewrap {
+  overflow-x: auto;
+  margin: 15px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+  min-width: 610px;
+}
+th,
+td {
+  padding: 12px 16px;
+}
+thead {
+  background: #e8ebe6;
+  color: #3c4c4d;
+  font-size: 0.81rem;
+}
+tbody tr + tr {
+  border-top: 1px solid #dde2de;
+}
+tbody th {
+  overflow-wrap: anywhere;
+  max-width: 240px;
+}
+.amount span,
+.amount b {
+  display: block;
+  overflow-wrap: anywhere;
+  max-width: 300px;
+}
+.amount span {
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+.amount + .amount {
+  margin-top: 8px;
+}
+.pager {
+  justify-content: center;
+  margin: 10px auto;
+  font-size: 0.88rem;
+}
+.pager button {
+  padding: 7px 11px;
+  font-size: 0.84rem;
+}
+.wide table {
+  min-width: 930px;
+  white-space: nowrap;
+  text-align: right;
+}
+.wide th,
+.wide td {
+  padding: 13px 14px;
+}
+.wide th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+}
+.wide thead th:first-child {
+  background: #e8ebe6;
+}
+.wide .focus,
+.wide .focus th:first-child {
+  background: #e3edff;
+  color: var(--dark);
+  font-weight: 700;
+}
+.insight {
+  margin: 22px 0 12px;
+}
+.insight b {
+  font-size: 1.2rem;
+  color: var(--blue);
+}
+.insight p {
+  margin-top: 4px;
+  font-size: 0.98rem;
+}
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 25px;
+  margin: 30px 0 16px;
+}
+.lessons h2 {
+  grid-column: 1/-1;
+}
+.lessons h3 {
+  font-size: 1.06rem;
+  line-height: 1.3;
+  margin-bottom: 9px;
+}
+
+@media (max-width: 1000px) {
+  .frame {
+    width: calc(100% - 54px);
+  }
+  .puzzle {
+    column-gap: 24px;
+  }
+  .board {
+    padding: 20px 13px;
+  }
+  .slips {
+    gap: 9px;
+  }
+  .slip {
+    padding: 14px 12px;
+  }
+  .choices button {
+    padding: 10px;
+    gap: 6px;
+  }
+  .choices span {
+    width: 20px;
+    line-height: 22px;
+  }
+  #nav {
+    gap: 17px;
+  }
+  header .frame {
+    gap: 16px;
+  }
+  #opts {
+    gap: 11px;
+  }
+}
+@media (max-width: 800px) {
+  .frame {
+    width: calc(100% - 40px);
+  }
+  header .frame {
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 12px 0 3px;
+  }
+  #nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  #nav a {
+    padding: 7px 0;
+    font-size: 0.9rem;
+  }
+  #word {
+    font-size: 1.1rem;
+  }
+  #word b {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 1.6rem;
+  }
+  .puzzle {
+    grid-template-areas: "intro" "board" "answers";
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    margin: 26px auto;
+    max-width: 580px;
+  }
+  .progress {
+    margin-top: 13px;
+  }
+  .intro h1 br {
+    display: none;
+  }
+  html:lang(en) .intro h1 em { margin-inline-start: .2em }
+  .intro h1,
+  :lang(zh) .intro h1 {
+    font-size: clamp(29px, 5.3vw, 44px);
+    line-height: 1.12;
+    margin: 11px 0 10px;
+  }
+  .sub {
+    font-size: 1rem;
+  }
+  .board {
+    padding: 14px 18px 12px;
+  }
+  .slips {
+    margin: 12px 0 18px;
+    gap: 12px;
+  }
+  .slip {
+    padding: 13px 16px;
+  }
+  .slipbody {
+    min-height: 102px;
+    padding: 6px 0;
+  }
+  .line {
+    padding: 3px 0;
+    font-size: 1rem;
+  }
+  .sliptop {
+    padding-bottom: 9px;
+  }
+  .total {
+    padding-top: 6px;
+  }
+  .total strong {
+    font-size: 1.42rem;
+  }
+  .stripe {
+    margin-top: 9px;
+    height: 13px;
+  }
+  .choices button {
+    font-size: 15px;
+    min-height: 54px;
+  }
+  .choices span {
+    margin-right: 5px;
+  }
+  #playbottom {
+    min-height: 112px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    padding: 14px;
+  }
+  .stat strong {
+    font-size: clamp(22px, 4vw, 31px);
+  }
+  .lessons {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+  .inputbox {
+    padding: 16px;
+  }
+  .lead {
+    margin: 26px 0 19px;
+  }
+  .lead h1,
+  :lang(zh) .lead h1 {
+    margin: 14px 0;
+    font-size: clamp(30px, 5vw, 41px);
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .selectors {
+    gap: 6px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs button {
+    padding: 7px 10px;
+  }
+  .paths {
+    gap: 10px;
+  }
+  .path + .path {
+    padding-left: 15px;
+  }
+}
+@media (max-width: 560px) {
+  .frame {
+    width: calc(100% - 32px);
+  }
+  .intro h1,
+  :lang(zh) .intro h1 {
+    font-size: clamp(24px, 6.92vw, 36px);
+    letter-spacing: -0.052em;
+  }
+  .intro h1 {
+    font-size: clamp(23px, 6.8vw, 34px);
+  }
+  .puzzle {
+    margin: 22px 0 13px;
+  }
+  .sub,
+  .lead .sub {
+    font-size: 0.94rem;
+  }
+  .board {
+    padding: 12px;
+  }
+  .boardtop,
+  .boardbottom {
+    font-size: 0.74rem;
+  }
+  .slip {
+    padding: 10px 11px 13px;
+  }
+  .sliptop b {
+    font-size: 0.94rem;
+    width: 26px;
+    line-height: 26px;
+  }
+  .sliptop span {
+    font-size: 0.73rem;
+  }
+  .slips {
+    gap: 8px;
+  }
+  .slipbody {
+    min-height: 99px;
+  }
+  .line {
+    font-size: 0.96rem;
+  }
+  .total small {
+    font-size: 0.75rem;
+  }
+  .total strong {
+    font-size: 1.25rem;
+  }
+  .choices {
+    gap: 8px;
+  }
+  .choices button {
+    font-size: 13px;
+    min-height: 49px;
+    padding: 9px;
+    gap: 4px;
+  }
+  .choices span {
+    margin: 0;
+    font-size: 0.76rem;
+  }
+  .paths {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .path,
+  .path + .path {
+    padding: 20px 0;
+    border: 0;
+  }
+  .path + .path {
+    border-top: 1px solid var(--line);
+  }
+  .k {
+    font-size: 0.752rem;
+  }
+  .path p {
+    font-size: 0.9rem;
+  }
+  .files {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin: 14px 0;
+  }
+  .chooser {
+    padding: 11px 14px;
+  }
+  .chooser b {
+    font-size: 0.9rem;
+  }
+  .actions button,
+  .tabs button {
+    font-size: 0.8rem;
+    padding: 9px;
+  }
+  .tabs {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .tabs button {
+    flex: auto;
+  }
+  .inputbox {
+    padding: 13px;
+  }
+  .stat {
+    padding: 12px;
+  }
+  .stat strong {
+    font-size: clamp(17px, 4.75vw, 24px);
+  }
+  .stat span {
+    font-size: 0.79rem;
+  }
+  .stats {
+    gap: 8px;
+  }
+  .columns {
+    font-size: 0.8rem;
+  }
+  .eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 0.6px;
+  }
+  #nav a {
+    font-size: 0.82rem;
+  }
+  #opts a {
+    font-size: 0.78rem;
+  }
+  .downloads .text {
+    font-size: 0.8rem;
+    padding: 3px;
+    min-height: 32px;
+  }
+  .pager {
+    font-size: 0.78rem;
+  }
+  .pager button {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 380px) {
+  .choices span {
+    display: none;
+  }
+  .choices button {
+    justify-content: center;
+    padding: 8px;
+    font-size: 0.78rem;
+  }
+  .total strong {
+    font-size: 1.05rem;
+  }
+  .slip {
+    padding-inline: 8px;
+  }
+  .tabs button {
+    padding: 8px 6px;
+    font-size: 0.74rem;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="row frame">
+ <a id="word" href="#en" class="row"><b>≠</b>Same Total</a>
+ <nav class="row" aria-label="Sections" id="nav"></nav>
+ <div id="opts" class="row"></div>
+ </div>
+</header>
+<main id="main" class="frame">
+ <noscript>Open this file in a browser with JavaScript enabled to run the comparison. You can also run the command line tool locally. 请启用脚本，或使用本地命令行版本。</noscript>
+</main>
+<footer class="frame" id="footer"></footer>
+<script>/* Four-column, read-only comparison. Client and command line share the same code. */
+(function (root) {
+  "use strict";
+  const columns = ["automatic_payout_id", "balance_transaction_id", "currency", "net"];
+  const maxRows = 100000,
+    maxBytes = 12 * 1024 * 1024;
+  const unit = 100000000n;
+  const token = /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/;
+  class Fault extends Error {
+    constructor(code, side, row = 0) {
+      super([side, code, row].join(" "));
+      this.code = code;
+      this.side = side;
+      this.row = row;
+    }
+  }
+  function validSize(s, side) {
+    if (
+      typeof s !== "string" ||
+      s.length > maxBytes ||
+      new TextEncoder().encode(s).length > maxBytes
+    )
+      throw new Fault("size", side);
+  }
+  function fromBytes(arr, side) {
+    if (arr.byteLength > maxBytes) throw new Fault("size", side);
+    try {
+      return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(arr);
+    } catch {
+      throw new Fault("encoding", side);
+    }
+  }
+  function decimal(str, side, row) {
+    if (!/^-?[0-9]{1,18}(?:\.[0-9]{1,8})?$/.test(str)) throw new Fault("amount", side, row);
+    let [whole, part = ""] = str.replace(/^-/, "").split(".");
+    return (BigInt(whole) * unit + BigInt(part.padEnd(8, "0"))) * (str[0] === "-" ? -1n : 1n);
+  }
+  function display(v) {
+    let m = v < 0n ? -v : v;
+    const frac = (m % unit).toString().padStart(8, "0").replace(/0+$/, "");
+    return (v < 0n ? "-" : "") + (m / unit).toString() + (frac ? "." + frac : "");
+  }
+  function fields(s, side, row) {
+    // This projection cannot contain separators, embedded quotes or line breaks.
+    // Support optionally quoted cells, reject everything outside the grammar.
+    if (!s || s.length > 400) throw new Fault("row", side, row);
+    const a = s.split(",");
+    if (a.length !== 4) throw new Fault("width", side, row);
+    return a.map((c) => {
+      if (c.startsWith('"') && c.endsWith('"') && c.length >= 2) c = c.slice(1, -1);
+      if (c.includes('"')) throw new Fault("quotes", side, row);
+      return c;
+    });
+  }
+  function read(s, side, process) {
+    validSize(s, side);
+    s = s
+      .replace(/^\uFEFF/, "")
+      .replaceAll(/\r\n/g, "\n")
+      .replace(/\n$/, "");
+    if (s.includes("\r")) throw new Fault("row", side);
+    let count = 0;
+    for (let i = 0; i < s.length; i++)
+      if (s.charCodeAt(i) === 10 && ++count > maxRows) throw new Fault("size", side);
+    const lines = s.split("\n");
+    if (lines.length < 2) throw new Fault("empty", side);
+    const h = fields(lines[0], side, 1);
+    const order = columns.map((k) => h.indexOf(k));
+    if (order.includes(-1)) throw new Fault("header", side, 1);
+    for (let i = 1; i < lines.length; i++) {
+      const r = i + 1;
+      const f = fields(lines[i], side, r);
+      const [p, id, cur, net] = order.map((j) => f[j]);
+      if (!token.test(p) || !token.test(id)) throw new Fault("key", side, r);
+      if (!/^[a-zA-Z]{3}$/.test(cur)) throw new Fault("currency", side, r);
+      const c = cur.toUpperCase();
+      const amount = decimal(net, side, r);
+      process({ i: r, p, id, c, v: amount, k: p + "/" + c });
+    }
+    return count;
+  }
+  function compare(a, b) {
+    const pairs = new Map(),
+      bins = new Map();
+    const n = [a, b].map((s, side) =>
+      read(s, side ? "B" : "A", (x) => {
+        if (!pairs.has(x.id)) pairs.set(x.id, [[], []]);
+        pairs.get(x.id)[side].push(x);
+        if (!bins.has(x.k))
+          bins.set(x.k, {
+            k: x.k,
+            p: x.p,
+            c: x.c,
+            n: [0, 0],
+            total: [0n, 0n],
+            different: false,
+            flagged: false,
+          });
+        const bin = bins.get(x.k);
+        bin.n[side]++;
+        bin.total[side] += x.v;
+      }),
+    );
+    let exact = 0,
+      reviewRows = [0, 0];
+    const findings = [],
+      tally = { duplicate: 0, onlyA: 0, onlyB: 0, move: 0, amount: 0, currency: 0, multiple: 0 };
+    for (const [id, [a, b]] of pairs) {
+      let issue,
+        changed = [];
+      if (a.length > 1 || b.length > 1) issue = "duplicate";
+      else if (!b.length) issue = "onlyA";
+      else if (!a.length) issue = "onlyB";
+      else {
+        if (a[0].p !== b[0].p) changed.push("move");
+        if (a[0].c !== b[0].c) changed.push("currency");
+        if (a[0].v !== b[0].v) changed.push("amount");
+        if (!changed.length) {
+          exact++;
+          continue;
+        }
+        issue = changed.length > 1 ? "multiple" : changed[0];
+      }
+      tally[issue]++;
+      reviewRows[0] += a.length;
+      reviewRows[1] += b.length;
+      // Compare multisets separately from key ambiguity. Equal duplicated rows in
+      // both files need review, yet are not evidence that one export has changed.
+      const diff = new Map();
+      for (const side of [a, b])
+        for (const x of side) {
+          bins.get(x.k).flagged = true;
+          const key = x.k + "|" + x.v;
+          diff.set(key, (diff.get(key) || 0) + (side === a ? 1 : -1));
+        }
+      for (const [key, count] of diff) if (count) bins.get(key.split("|")[0]).different = true;
+      findings.push({ id, a, b, issue, changed, hidden: false });
+    }
+    const totals = { hidden: 0, clear: 0, review: 0, visible: 0 };
+    for (const x of bins.values()) {
+      x.total = x.total.map(display);
+      const even = x.n[0] === x.n[1] && x.total[0] === x.total[1];
+      x.status = !even ? "visible" : x.different ? "hidden" : x.flagged ? "review" : "clear";
+      totals[x.status]++;
+    }
+    for (const f of findings)
+      f.hidden =
+        f.a.some((x) => bins.get(x.k).status === "hidden") ||
+        f.b.some((x) => bins.get(x.k).status === "hidden");
+    findings.sort((u, v) => Number(v.hidden) - Number(u.hidden));
+    const priority = { hidden: 0, visible: 1, review: 2, clear: 3 };
+    const groups = [...bins.values()].sort((u, v) => priority[u.status] - priority[v.status]);
+    if (n.some((x, i) => x !== exact + reviewRows[i]) || exact + findings.length !== pairs.size)
+      throw Error("inconsistent row accounting");
+    return { n, exact, reviewRows, tally, totals, groups, findings, distinct: pairs.size };
+  }
+  function details(result) {
+    // Values are controlled enums and integer source positions. No input content.
+    let lines = ["group,issue,fields,touches_hidden,side,csv_line"];
+    result.findings.forEach((g, i) => {
+      for (const side of ["a", "b"])
+        for (const x of g[side]) {
+          lines.push(
+            [
+              i + 1,
+              g.issue,
+              g.changed.join("+") || "NA",
+              g.hidden ? 1 : 0,
+              side.toUpperCase(),
+              x.i,
+            ].join(","),
+          );
+        }
+    });
+    return lines.join("\r\n") + "\r\n";
+  }
+  function summary({ n, distinct, exact, reviewRows, tally, totals, findings }) {
+    return {
+      rows: n,
+      distinctKeys: distinct,
+      exactPairs: exact,
+      reviewRows,
+      reviewKeys: findings.length,
+      issues: tally,
+      batchesByCurrency: totals,
+    };
+  }
+  const api = Object.freeze({
+    columns: Object.freeze(columns),
+    read,
+    fromBytes,
+    compare,
+    summary,
+    display,
+    details,
+    Fault,
+    maxRows,
+    maxBytes,
+  });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SameTotal = api;
+})(globalThis);
+
+;(()=>{
+const inputs={"data":{"small-pilot":{"ledger":{"raw":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":945619,"supported_links":943006,"false_links":2613,"unsupported_links":2613,"covered":943006,"complete":940393,"incomplete":0,"wrong_groups":2613,"held":55999,"held_matchable":50820,"held_unmatchable":5179},"unique":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":940393,"supported_links":940393,"false_links":0,"unsupported_links":0,"covered":940393,"complete":940393,"incomplete":0,"wrong_groups":0,"held":58612,"held_matchable":53433,"held_unmatchable":5179},"eager":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":997720,"supported_links":995019,"false_links":2701,"unsupported_links":2701,"covered":983750,"complete":977800,"incomplete":3249,"wrong_groups":2701,"held":15255,"held_matchable":10076,"held_unmatchable":5179},"hold":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":987346,"supported_links":987346,"false_links":0,"unsupported_links":0,"covered":978628,"complete":977698,"incomplete":930,"wrong_groups":0,"held":20377,"held_matchable":15198,"held_unmatchable":5179},"batch":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":990060,"supported_links":990060,"false_links":0,"unsupported_links":0,"covered":981316,"complete":980382,"incomplete":934,"wrong_groups":0,"held":17689,"held_matchable":12510,"held_unmatchable":5179},"residual":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":997227,"supported_links":997227,"false_links":0,"unsupported_links":0,"covered":988428,"complete":987494,"incomplete":934,"wrong_groups":0,"held":10577,"held_matchable":5398,"held_unmatchable":5179}},"bank":{"amount":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":74004,"supported_links":73955,"false_links":49,"unsupported_links":49,"covered":73955,"complete":73906,"incomplete":0,"wrong_groups":49,"held":0,"held_matchable":0,"held_unmatchable":0},"unique":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":73906,"supported_links":73906,"false_links":0,"unsupported_links":0,"covered":73906,"complete":73906,"incomplete":0,"wrong_groups":0,"held":49,"held_matchable":49,"held_unmatchable":0},"reference":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":67440,"supported_links":67440,"false_links":0,"unsupported_links":0,"covered":67440,"complete":67440,"incomplete":0,"wrong_groups":0,"held":6515,"held_matchable":6515,"held_unmatchable":0},"anchored":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":73955,"supported_links":73955,"false_links":0,"unsupported_links":0,"covered":73955,"complete":73955,"incomplete":0,"wrong_groups":0,"held":0,"held_matchable":0,"held_unmatchable":0}}},"small":{"ledger":{"raw":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":945619,"supported_links":943006,"false_links":2613,"unsupported_links":2613,"covered":943006,"complete":940393,"incomplete":0,"wrong_groups":2613,"held":55999,"held_matchable":50820,"held_unmatchable":5179},"unique":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":940393,"supported_links":940393,"false_links":0,"unsupported_links":0,"covered":940393,"complete":940393,"incomplete":0,"wrong_groups":0,"held":58612,"held_matchable":53433,"held_unmatchable":5179},"eager":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":1000975,"supported_links":998274,"false_links":2701,"unsupported_links":2701,"covered":983750,"complete":981049,"incomplete":0,"wrong_groups":2701,"held":15255,"held_matchable":10076,"held_unmatchable":5179},"hold":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":995539,"supported_links":995539,"false_links":0,"unsupported_links":0,"covered":981049,"complete":981049,"incomplete":0,"wrong_groups":0,"held":17956,"held_matchable":12777,"held_unmatchable":5179},"batch":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":998263,"supported_links":998263,"false_links":0,"unsupported_links":0,"covered":983739,"complete":983739,"incomplete":0,"wrong_groups":0,"held":15266,"held_matchable":10087,"held_unmatchable":5179},"residual":{"omitted_truth":0,"n":999005,"published_links":1012216,"eligible_links":1008492,"proposed_links":1005508,"supported_links":1005508,"false_links":0,"unsupported_links":0,"covered":990877,"complete":990877,"incomplete":0,"wrong_groups":0,"held":8128,"held_matchable":2949,"held_unmatchable":5179}},"bank":{"amount":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":74004,"supported_links":73955,"false_links":49,"unsupported_links":49,"covered":73955,"complete":73906,"incomplete":0,"wrong_groups":49,"held":0,"held_matchable":0,"held_unmatchable":0},"unique":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":73906,"supported_links":73906,"false_links":0,"unsupported_links":0,"covered":73906,"complete":73906,"incomplete":0,"wrong_groups":0,"held":49,"held_matchable":49,"held_unmatchable":0},"reference":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":67440,"supported_links":67440,"false_links":0,"unsupported_links":0,"covered":67440,"complete":67440,"incomplete":0,"wrong_groups":0,"held":6515,"held_matchable":6515,"held_unmatchable":0},"anchored":{"omitted_truth":1047,"n":73955,"published_links":73955,"eligible_links":73955,"proposed_links":73955,"supported_links":73955,"false_links":0,"unsupported_links":0,"covered":73955,"complete":73955,"incomplete":0,"wrong_groups":0,"held":0,"held_matchable":0,"held_unmatchable":0}}},"medium":{"ledger":{"raw":{"omitted_truth":0,"n":10003656,"published_links":10137613,"eligible_links":10099993,"proposed_links":9470174,"supported_links":9443080,"false_links":27094,"unsupported_links":27094,"covered":9443080,"complete":9415986,"incomplete":0,"wrong_groups":27094,"held":560576,"held_matchable":508587,"held_unmatchable":51989},"unique":{"omitted_truth":0,"n":10003656,"published_links":10137613,"eligible_links":10099993,"proposed_links":9415986,"supported_links":9415986,"false_links":0,"unsupported_links":0,"covered":9415986,"complete":9415986,"incomplete":0,"wrong_groups":0,"held":587670,"held_matchable":535681,"held_unmatchable":51989},"eager":{"omitted_truth":0,"n":10003656,"published_links":10137613,"eligible_links":10099993,"proposed_links":10025940,"supported_links":9997692,"false_links":28248,"unsupported_links":28248,"covered":9850769,"complete":9822521,"incomplete":0,"wrong_groups":28248,"held":152887,"held_matchable":100898,"held_unmatchable":51989},"hold":{"omitted_truth":0,"n":10003656,"published_links":10137613,"eligible_links":10099993,"proposed_links":9969010,"supported_links":9969010,"false_links":0,"unsupported_links":0,"covered":9822521,"complete":9822521,"incomplete":0,"wrong_groups":0,"held":181135,"held_matchable":129146,"held_unmatchable":51989},"batch":{"omitted_truth":0,"n":10003656,"published_links":10137613,"eligible_links":10099993,"proposed_links":9997606,"supported_links":9997606,"false_links":0,"unsupported_links":0,"covered":9850683,"complete":9850683,"incomplete":0,"wrong_groups":0,"held":152973,"held_matchable":100984,"held_unmatchable":51989},"residual":{"omitted_truth":0,"n":10003656,"published_links":10137613,"eligible_links":10099993,"proposed_links":10068951,"supported_links":10068951,"false_links":0,"unsupported_links":0,"covered":9921055,"complete":9921055,"incomplete":0,"wrong_groups":0,"held":82601,"held_matchable":30612,"held_unmatchable":51989}},"bank":{"amount":{"omitted_truth":10551,"n":654939,"published_links":654939,"eligible_links":654939,"proposed_links":661075,"supported_links":654939,"false_links":6136,"unsupported_links":6136,"covered":654939,"complete":648877,"incomplete":0,"wrong_groups":6062,"held":0,"held_matchable":0,"held_unmatchable":0},"unique":{"omitted_truth":10551,"n":654939,"published_links":654939,"eligible_links":654939,"proposed_links":648877,"supported_links":648877,"false_links":0,"unsupported_links":0,"covered":648877,"complete":648877,"incomplete":0,"wrong_groups":0,"held":6062,"held_matchable":6062,"held_unmatchable":0},"reference":{"omitted_truth":10551,"n":654939,"published_links":654939,"eligible_links":654939,"proposed_links":598230,"supported_links":598230,"false_links":0,"unsupported_links":0,"covered":598230,"complete":598230,"incomplete":0,"wrong_groups":0,"held":56709,"held_matchable":56709,"held_unmatchable":0},"anchored":{"omitted_truth":10551,"n":654939,"published_links":654939,"eligible_links":654939,"proposed_links":654939,"supported_links":654939,"false_links":0,"unsupported_links":0,"covered":654939,"complete":654939,"incomplete":0,"wrong_groups":0,"held":0,"held_matchable":0,"held_unmatchable":0}}},"large":{"ledger":{"raw":{"omitted_truth":0,"n":100053243,"published_links":101391473,"eligible_links":101011715,"proposed_links":94708894,"supported_links":94438621,"false_links":270273,"unsupported_links":270273,"covered":94438621,"complete":94168348,"incomplete":0,"wrong_groups":270273,"held":5614622,"held_matchable":5091323,"held_unmatchable":523299},"unique":{"omitted_truth":0,"n":100053243,"published_links":101391473,"eligible_links":101011715,"proposed_links":94168348,"supported_links":94168348,"false_links":0,"unsupported_links":0,"covered":94168348,"complete":94168348,"incomplete":0,"wrong_groups":0,"held":5884895,"held_matchable":5361596,"held_unmatchable":523299},"eager":{"omitted_truth":0,"n":100053243,"published_links":101391473,"eligible_links":101011715,"proposed_links":100266694,"supported_links":99984509,"false_links":282185,"unsupported_links":282185,"covered":98517578,"complete":98235393,"incomplete":0,"wrong_groups":282185,"held":1535665,"held_matchable":1012366,"held_unmatchable":523299},"hold":{"omitted_truth":0,"n":100053243,"published_links":101391473,"eligible_links":101011715,"proposed_links":99697907,"supported_links":99697907,"false_links":0,"unsupported_links":0,"covered":98235393,"complete":98235393,"incomplete":0,"wrong_groups":0,"held":1817850,"held_matchable":1294551,"held_unmatchable":523299},"batch":{"omitted_truth":0,"n":100053243,"published_links":101391473,"eligible_links":101011715,"proposed_links":99984017,"supported_links":99984017,"false_links":0,"unsupported_links":0,"covered":98517094,"complete":98517094,"incomplete":0,"wrong_groups":0,"held":1536149,"held_matchable":1012850,"held_unmatchable":523299},"residual":{"omitted_truth":0,"n":100053243,"published_links":101391473,"eligible_links":101011715,"proposed_links":100695126,"supported_links":100695126,"false_links":0,"unsupported_links":0,"covered":99217971,"complete":99217971,"incomplete":0,"wrong_groups":0,"held":835272,"held_matchable":311973,"held_unmatchable":523299}},"bank":{"amount":{"omitted_truth":53355,"n":3594606,"published_links":3594606,"eligible_links":3594605,"proposed_links":3744812,"supported_links":3594605,"false_links":150206,"unsupported_links":150207,"covered":3594606,"complete":3451534,"incomplete":0,"wrong_groups":143072,"held":0,"held_matchable":0,"held_unmatchable":0},"unique":{"omitted_truth":53355,"n":3594606,"published_links":3594606,"eligible_links":3594605,"proposed_links":3451535,"supported_links":3451534,"false_links":0,"unsupported_links":1,"covered":3451535,"complete":3451534,"incomplete":0,"wrong_groups":1,"held":143071,"held_matchable":143071,"held_unmatchable":0},"reference":{"omitted_truth":53355,"n":3594606,"published_links":3594606,"eligible_links":3594605,"proposed_links":3283061,"supported_links":3283061,"false_links":0,"unsupported_links":0,"covered":3283061,"complete":3283061,"incomplete":0,"wrong_groups":0,"held":311545,"held_matchable":311544,"held_unmatchable":1},"anchored":{"omitted_truth":53355,"n":3594606,"published_links":3594606,"eligible_links":3594605,"proposed_links":3594606,"supported_links":3594605,"false_links":0,"unsupported_links":1,"covered":3594606,"complete":3594605,"incomplete":0,"wrong_groups":1,"held":0,"held_matchable":0,"held_unmatchable":0}}}},"csv":["automatic_payout_id,balance_transaction_id,currency,net\nP1,T1,usd,72.50\nP1,T2,usd,24.00\nP1,T3,usd,-4.00\nP2,T4,usd,24.00\nP2,T5,usd,41.25\nP3,T6,eur,18\nP3,T7,eur,18\nP4,T8,jpy,1000\nP4,T9,jpy,-400\nP5,T10,usd,8\nP6,T11,usd,100\n","automatic_payout_id,balance_transaction_id,currency,net\nP1,T1,usd,72.50\nP1,T4,usd,24\nP1,T3,usd,-4.00\nP2,T2,usd,24\nP2,T5,usd,41.25\nP3,T6,eur,18\nP3,T6,eur,18\nP4,T8,jpy,998\nP4,T9,jpy,-398\nP5,T10,usd,8.00\nP6,T11,usd,95\n","tier,task,method,category,eligible,omitted_truth,n,published_links,eligible_links,proposed_links,supported_links,false_links,unsupported_links,covered,complete,incomplete,wrong_groups,held,held_matchable,held_unmatchable\nsmall-pilot,ledger,raw,all,all,0,999005,1012216,1008492,945619,943006,2613,2613,943006,940393,0,2613,55999,50820,5179\nsmall-pilot,ledger,raw,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall-pilot,ledger,raw,date_shifted,1,,17263,17263,17263,16695,16695,0,0,16695,16695,0,0,568,568,0\nsmall-pilot,ledger,raw,duplicate,1,,2701,2735,2735,5226,2613,2613,2613,2613,0,0,2613,88,88,0\nsmall-pilot,ledger,raw,exact,1,,483787,483787,483787,469026,469026,0,0,469026,469026,0,0,14761,14761,0\nsmall-pilot,ledger,raw,fee_net,1,,241667,241667,241667,234321,234321,0,0,234321,234321,0,0,7346,7346,0\nsmall-pilot,ledger,raw,fx,1,,227193,227193,227193,220351,220351,0,0,220351,220351,0,0,6842,6842,0\nsmall-pilot,ledger,raw,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall-pilot,ledger,raw,one_to_many,1,,11139,25629,25629,0,0,0,0,0,0,0,0,11139,11139,0\nsmall-pilot,ledger,raw,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall-pilot,ledger,unique,all,all,0,999005,1012216,1008492,940393,940393,0,0,940393,940393,0,0,58612,53433,5179\nsmall-pilot,ledger,unique,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall-pilot,ledger,unique,date_shifted,1,,17263,17263,17263,16695,16695,0,0,16695,16695,0,0,568,568,0\nsmall-pilot,ledger,unique,duplicate,1,,2701,2735,2735,0,0,0,0,0,0,0,0,2701,2701,0\nsmall-pilot,ledger,unique,exact,1,,483787,483787,483787,469026,469026,0,0,469026,469026,0,0,14761,14761,0\nsmall-pilot,ledger,unique,fee_net,1,,241667,241667,241667,234321,234321,0,0,234321,234321,0,0,7346,7346,0\nsmall-pilot,ledger,unique,fx,1,,227193,227193,227193,220351,220351,0,0,220351,220351,0,0,6842,6842,0\nsmall-pilot,ledger,unique,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall-pilot,ledger,unique,one_to_many,1,,11139,25629,25629,0,0,0,0,0,0,0,0,11139,11139,0\nsmall-pilot,ledger,unique,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall-pilot,ledger,eager,all,all,0,999005,1012216,1008492,997720,995019,2701,2701,983750,977800,3249,2701,15255,10076,5179\nsmall-pilot,ledger,eager,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall-pilot,ledger,eager,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall-pilot,ledger,eager,duplicate,1,,2701,2735,2735,5430,2729,2701,2701,2701,0,0,2701,0,0,0\nsmall-pilot,ledger,eager,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall-pilot,ledger,eager,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall-pilot,ledger,eager,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall-pilot,ledger,eager,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall-pilot,ledger,eager,one_to_many,1,,11139,25629,25629,22380,22380,0,0,11139,7890,3249,0,0,0,0\nsmall-pilot,ledger,eager,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall-pilot,ledger,hold,all,all,0,999005,1012216,1008492,987346,987346,0,0,978628,977698,930,0,20377,15198,5179\nsmall-pilot,ledger,hold,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall-pilot,ledger,hold,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall-pilot,ledger,hold,duplicate,1,,2701,2735,2735,0,0,0,0,0,0,0,0,2701,2701,0\nsmall-pilot,ledger,hold,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall-pilot,ledger,hold,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall-pilot,ledger,hold,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall-pilot,ledger,hold,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall-pilot,ledger,hold,one_to_many,1,,11139,25629,25629,17436,17436,0,0,8718,7788,930,0,2421,2421,0\nsmall-pilot,ledger,hold,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall-pilot,ledger,batch,all,all,0,999005,1012216,1008492,990060,990060,0,0,981316,980382,934,0,17689,12510,5179\nsmall-pilot,ledger,batch,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall-pilot,ledger,batch,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall-pilot,ledger,batch,duplicate,1,,2701,2735,2735,2714,2714,0,0,2688,2684,4,0,13,13,0\nsmall-pilot,ledger,batch,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall-pilot,ledger,batch,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall-pilot,ledger,batch,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall-pilot,ledger,batch,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall-pilot,ledger,batch,one_to_many,1,,11139,25629,25629,17436,17436,0,0,8718,7788,930,0,2421,2421,0\nsmall-pilot,ledger,batch,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall-pilot,ledger,residual,all,all,0,999005,1012216,1008492,997227,997227,0,0,988428,987494,934,0,10577,5398,5179\nsmall-pilot,ledger,residual,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall-pilot,ledger,residual,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall-pilot,ledger,residual,duplicate,1,,2701,2735,2735,2714,2714,0,0,2688,2684,4,0,13,13,0\nsmall-pilot,ledger,residual,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall-pilot,ledger,residual,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall-pilot,ledger,residual,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall-pilot,ledger,residual,missing_ref,1,,10076,10218,10218,7167,7167,0,0,7112,7112,0,0,2964,2964,0\nsmall-pilot,ledger,residual,one_to_many,1,,11139,25629,25629,17436,17436,0,0,8718,7788,930,0,2421,2421,0\nsmall-pilot,ledger,residual,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall-pilot,bank,amount,all,all,1047,73955,73955,73955,74004,73955,49,49,73955,73906,0,49,0,0,0\nsmall-pilot,bank,amount,a,1,,67440,67440,67440,67479,67440,39,39,67440,67401,0,39,0,0,0\nsmall-pilot,bank,amount,b,1,,6515,6515,6515,6525,6515,10,10,6515,6505,0,10,0,0,0\nsmall-pilot,bank,unique,all,all,1047,73955,73955,73955,73906,73906,0,0,73906,73906,0,0,49,49,0\nsmall-pilot,bank,unique,a,1,,67440,67440,67440,67401,67401,0,0,67401,67401,0,0,39,39,0\nsmall-pilot,bank,unique,b,1,,6515,6515,6515,6505,6505,0,0,6505,6505,0,0,10,10,0\nsmall-pilot,bank,reference,all,all,1047,73955,73955,73955,67440,67440,0,0,67440,67440,0,0,6515,6515,0\nsmall-pilot,bank,reference,a,1,,67440,67440,67440,67440,67440,0,0,67440,67440,0,0,0,0,0\nsmall-pilot,bank,reference,b,1,,6515,6515,6515,0,0,0,0,0,0,0,0,6515,6515,0\nsmall-pilot,bank,anchored,all,all,1047,73955,73955,73955,73955,73955,0,0,73955,73955,0,0,0,0,0\nsmall-pilot,bank,anchored,a,1,,67440,67440,67440,67440,67440,0,0,67440,67440,0,0,0,0,0\nsmall-pilot,bank,anchored,b,1,,6515,6515,6515,6515,6515,0,0,6515,6515,0,0,0,0,0\nsmall,ledger,raw,all,all,0,999005,1012216,1008492,945619,943006,2613,2613,943006,940393,0,2613,55999,50820,5179\nsmall,ledger,raw,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall,ledger,raw,date_shifted,1,,17263,17263,17263,16695,16695,0,0,16695,16695,0,0,568,568,0\nsmall,ledger,raw,duplicate,1,,2701,2735,2735,5226,2613,2613,2613,2613,0,0,2613,88,88,0\nsmall,ledger,raw,exact,1,,483787,483787,483787,469026,469026,0,0,469026,469026,0,0,14761,14761,0\nsmall,ledger,raw,fee_net,1,,241667,241667,241667,234321,234321,0,0,234321,234321,0,0,7346,7346,0\nsmall,ledger,raw,fx,1,,227193,227193,227193,220351,220351,0,0,220351,220351,0,0,6842,6842,0\nsmall,ledger,raw,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall,ledger,raw,one_to_many,1,,11139,25629,25629,0,0,0,0,0,0,0,0,11139,11139,0\nsmall,ledger,raw,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall,ledger,unique,all,all,0,999005,1012216,1008492,940393,940393,0,0,940393,940393,0,0,58612,53433,5179\nsmall,ledger,unique,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall,ledger,unique,date_shifted,1,,17263,17263,17263,16695,16695,0,0,16695,16695,0,0,568,568,0\nsmall,ledger,unique,duplicate,1,,2701,2735,2735,0,0,0,0,0,0,0,0,2701,2701,0\nsmall,ledger,unique,exact,1,,483787,483787,483787,469026,469026,0,0,469026,469026,0,0,14761,14761,0\nsmall,ledger,unique,fee_net,1,,241667,241667,241667,234321,234321,0,0,234321,234321,0,0,7346,7346,0\nsmall,ledger,unique,fx,1,,227193,227193,227193,220351,220351,0,0,220351,220351,0,0,6842,6842,0\nsmall,ledger,unique,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall,ledger,unique,one_to_many,1,,11139,25629,25629,0,0,0,0,0,0,0,0,11139,11139,0\nsmall,ledger,unique,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall,ledger,eager,all,all,0,999005,1012216,1008492,1000975,998274,2701,2701,983750,981049,0,2701,15255,10076,5179\nsmall,ledger,eager,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall,ledger,eager,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall,ledger,eager,duplicate,1,,2701,2735,2735,5436,2735,2701,2701,2701,0,0,2701,0,0,0\nsmall,ledger,eager,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall,ledger,eager,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall,ledger,eager,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall,ledger,eager,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall,ledger,eager,one_to_many,1,,11139,25629,25629,25629,25629,0,0,11139,11139,0,0,0,0,0\nsmall,ledger,eager,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall,ledger,hold,all,all,0,999005,1012216,1008492,995539,995539,0,0,981049,981049,0,0,17956,12777,5179\nsmall,ledger,hold,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall,ledger,hold,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall,ledger,hold,duplicate,1,,2701,2735,2735,0,0,0,0,0,0,0,0,2701,2701,0\nsmall,ledger,hold,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall,ledger,hold,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall,ledger,hold,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall,ledger,hold,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall,ledger,hold,one_to_many,1,,11139,25629,25629,25629,25629,0,0,11139,11139,0,0,0,0,0\nsmall,ledger,hold,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall,ledger,batch,all,all,0,999005,1012216,1008492,998263,998263,0,0,983739,983739,0,0,15266,10087,5179\nsmall,ledger,batch,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall,ledger,batch,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall,ledger,batch,duplicate,1,,2701,2735,2735,2724,2724,0,0,2690,2690,0,0,11,11,0\nsmall,ledger,batch,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall,ledger,batch,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall,ledger,batch,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall,ledger,batch,missing_ref,1,,10076,10218,10218,0,0,0,0,0,0,0,0,10076,10076,0\nsmall,ledger,batch,one_to_many,1,,11139,25629,25629,25629,25629,0,0,11139,11139,0,0,0,0,0\nsmall,ledger,batch,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall,ledger,residual,all,all,0,999005,1012216,1008492,1005508,1005508,0,0,990877,990877,0,0,8128,2949,5179\nsmall,ledger,residual,ambiguous,0,,3724,3724,0,0,0,0,0,0,0,0,0,3724,0,3724\nsmall,ledger,residual,date_shifted,1,,17263,17263,17263,17263,17263,0,0,17263,17263,0,0,0,0,0\nsmall,ledger,residual,duplicate,1,,2701,2735,2735,2724,2724,0,0,2690,2690,0,0,11,11,0\nsmall,ledger,residual,exact,1,,483787,483787,483787,483787,483787,0,0,483787,483787,0,0,0,0,0\nsmall,ledger,residual,fee_net,1,,241667,241667,241667,241667,241667,0,0,241667,241667,0,0,0,0,0\nsmall,ledger,residual,fx,1,,227193,227193,227193,227193,227193,0,0,227193,227193,0,0,0,0,0\nsmall,ledger,residual,missing_ref,1,,10076,10218,10218,7245,7245,0,0,7138,7138,0,0,2938,2938,0\nsmall,ledger,residual,one_to_many,1,,11139,25629,25629,25629,25629,0,0,11139,11139,0,0,0,0,0\nsmall,ledger,residual,unmatched,0,,1455,0,0,0,0,0,0,0,0,0,0,1455,0,1455\nsmall,bank,amount,all,all,1047,73955,73955,73955,74004,73955,49,49,73955,73906,0,49,0,0,0\nsmall,bank,amount,a,1,,67440,67440,67440,67479,67440,39,39,67440,67401,0,39,0,0,0\nsmall,bank,amount,b,1,,6515,6515,6515,6525,6515,10,10,6515,6505,0,10,0,0,0\nsmall,bank,unique,all,all,1047,73955,73955,73955,73906,73906,0,0,73906,73906,0,0,49,49,0\nsmall,bank,unique,a,1,,67440,67440,67440,67401,67401,0,0,67401,67401,0,0,39,39,0\nsmall,bank,unique,b,1,,6515,6515,6515,6505,6505,0,0,6505,6505,0,0,10,10,0\nsmall,bank,reference,all,all,1047,73955,73955,73955,67440,67440,0,0,67440,67440,0,0,6515,6515,0\nsmall,bank,reference,a,1,,67440,67440,67440,67440,67440,0,0,67440,67440,0,0,0,0,0\nsmall,bank,reference,b,1,,6515,6515,6515,0,0,0,0,0,0,0,0,6515,6515,0\nsmall,bank,anchored,all,all,1047,73955,73955,73955,73955,73955,0,0,73955,73955,0,0,0,0,0\nsmall,bank,anchored,a,1,,67440,67440,67440,67440,67440,0,0,67440,67440,0,0,0,0,0\nsmall,bank,anchored,b,1,,6515,6515,6515,6515,6515,0,0,6515,6515,0,0,0,0,0\nmedium,ledger,raw,all,all,0,10003656,10137613,10099993,9470174,9443080,27094,27094,9443080,9415986,0,27094,560576,508587,51989\nmedium,ledger,raw,ambiguous,0,,37620,37620,0,0,0,0,0,0,0,0,0,37620,0,37620\nmedium,ledger,raw,date_shifted,1,,152257,152257,152257,147575,147575,0,0,147575,147575,0,0,4682,4682,0\nmedium,ledger,raw,duplicate,1,,28248,28682,28682,54188,27094,27094,27094,27094,0,0,27094,1154,1154,0\nmedium,ledger,raw,exact,1,,4608907,4608907,4608907,4469222,4469222,0,0,4469222,4469222,0,0,139685,139685,0\nmedium,ledger,raw,fee_net,1,,2329520,2329520,2329520,2259340,2259340,0,0,2259340,2259340,0,0,70180,70180,0\nmedium,ledger,raw,fx,1,,2619193,2619193,2619193,2539849,2539849,0,0,2539849,2539849,0,0,79344,79344,0\nmedium,ledger,raw,missing_ref,1,,100898,102301,102301,0,0,0,0,0,0,0,0,100898,100898,0\nmedium,ledger,raw,one_to_many,1,,112644,259133,259133,0,0,0,0,0,0,0,0,112644,112644,0\nmedium,ledger,raw,unmatched,0,,14369,0,0,0,0,0,0,0,0,0,0,14369,0,14369\nmedium,ledger,unique,all,all,0,10003656,10137613,10099993,9415986,9415986,0,0,9415986,9415986,0,0,587670,535681,51989\nmedium,ledger,unique,ambiguous,0,,37620,37620,0,0,0,0,0,0,0,0,0,37620,0,37620\nmedium,ledger,unique,date_shifted,1,,152257,152257,152257,147575,147575,0,0,147575,147575,0,0,4682,4682,0\nmedium,ledger,unique,duplicate,1,,28248,28682,28682,0,0,0,0,0,0,0,0,28248,28248,0\nmedium,ledger,unique,exact,1,,4608907,4608907,4608907,4469222,4469222,0,0,4469222,4469222,0,0,139685,139685,0\nmedium,ledger,unique,fee_net,1,,2329520,2329520,2329520,2259340,2259340,0,0,2259340,2259340,0,0,70180,70180,0\nmedium,ledger,unique,fx,1,,2619193,2619193,2619193,2539849,2539849,0,0,2539849,2539849,0,0,79344,79344,0\nmedium,ledger,unique,missing_ref,1,,100898,102301,102301,0,0,0,0,0,0,0,0,100898,100898,0\nmedium,ledger,unique,one_to_many,1,,112644,259133,259133,0,0,0,0,0,0,0,0,112644,112644,0\nmedium,ledger,unique,unmatched,0,,14369,0,0,0,0,0,0,0,0,0,0,14369,0,14369\nmedium,ledger,eager,all,all,0,10003656,10137613,10099993,10025940,9997692,28248,28248,9850769,9822521,0,28248,152887,100898,51989\nmedium,ledger,eager,ambiguous,0,,37620,37620,0,0,0,0,0,0,0,0,0,37620,0,37620\nmedium,ledger,eager,date_shifted,1,,152257,152257,152257,152257,152257,0,0,152257,152257,0,0,0,0,0\nmedium,ledger,eager,duplicate,1,,28248,28682,28682,56930,28682,28248,28248,28248,0,0,28248,0,0,0\nmedium,ledger,eager,exact,1,,4608907,4608907,4608907,4608907,4608907,0,0,4608907,4608907,0,0,0,0,0\nmedium,ledger,eager,fee_net,1,,2329520,2329520,2329520,2329520,2329520,0,0,2329520,2329520,0,0,0,0,0\nmedium,ledger,eager,fx,1,,2619193,2619193,2619193,2619193,2619193,0,0,2619193,2619193,0,0,0,0,0\nmedium,ledger,eager,missing_ref,1,,100898,102301,102301,0,0,0,0,0,0,0,0,100898,100898,0\nmedium,ledger,eager,one_to_many,1,,112644,259133,259133,259133,259133,0,0,112644,112644,0,0,0,0,0\nmedium,ledger,eager,unmatched,0,,14369,0,0,0,0,0,0,0,0,0,0,14369,0,14369\nmedium,ledger,hold,all,all,0,10003656,10137613,10099993,9969010,9969010,0,0,9822521,9822521,0,0,181135,129146,51989\nmedium,ledger,hold,ambiguous,0,,37620,37620,0,0,0,0,0,0,0,0,0,37620,0,37620\nmedium,ledger,hold,date_shifted,1,,152257,152257,152257,152257,152257,0,0,152257,152257,0,0,0,0,0\nmedium,ledger,hold,duplicate,1,,28248,28682,28682,0,0,0,0,0,0,0,0,28248,28248,0\nmedium,ledger,hold,exact,1,,4608907,4608907,4608907,4608907,4608907,0,0,4608907,4608907,0,0,0,0,0\nmedium,ledger,hold,fee_net,1,,2329520,2329520,2329520,2329520,2329520,0,0,2329520,2329520,0,0,0,0,0\nmedium,ledger,hold,fx,1,,2619193,2619193,2619193,2619193,2619193,0,0,2619193,2619193,0,0,0,0,0\nmedium,ledger,hold,missing_ref,1,,100898,102301,102301,0,0,0,0,0,0,0,0,100898,100898,0\nmedium,ledger,hold,one_to_many,1,,112644,259133,259133,259133,259133,0,0,112644,112644,0,0,0,0,0\nmedium,ledger,hold,unmatched,0,,14369,0,0,0,0,0,0,0,0,0,0,14369,0,14369\nmedium,ledger,batch,all,all,0,10003656,10137613,10099993,9997606,9997606,0,0,9850683,9850683,0,0,152973,100984,51989\nmedium,ledger,batch,ambiguous,0,,37620,37620,0,0,0,0,0,0,0,0,0,37620,0,37620\nmedium,ledger,batch,date_shifted,1,,152257,152257,152257,152257,152257,0,0,152257,152257,0,0,0,0,0\nmedium,ledger,batch,duplicate,1,,28248,28682,28682,28596,28596,0,0,28162,28162,0,0,86,86,0\nmedium,ledger,batch,exact,1,,4608907,4608907,4608907,4608907,4608907,0,0,4608907,4608907,0,0,0,0,0\nmedium,ledger,batch,fee_net,1,,2329520,2329520,2329520,2329520,2329520,0,0,2329520,2329520,0,0,0,0,0\nmedium,ledger,batch,fx,1,,2619193,2619193,2619193,2619193,2619193,0,0,2619193,2619193,0,0,0,0,0\nmedium,ledger,batch,missing_ref,1,,100898,102301,102301,0,0,0,0,0,0,0,0,100898,100898,0\nmedium,ledger,batch,one_to_many,1,,112644,259133,259133,259133,259133,0,0,112644,112644,0,0,0,0,0\nmedium,ledger,batch,unmatched,0,,14369,0,0,0,0,0,0,0,0,0,0,14369,0,14369\nmedium,ledger,residual,all,all,0,10003656,10137613,10099993,10068951,10068951,0,0,9921055,9921055,0,0,82601,30612,51989\nmedium,ledger,residual,ambiguous,0,,37620,37620,0,0,0,0,0,0,0,0,0,37620,0,37620\nmedium,ledger,residual,date_shifted,1,,152257,152257,152257,152257,152257,0,0,152257,152257,0,0,0,0,0\nmedium,ledger,residual,duplicate,1,,28248,28682,28682,28596,28596,0,0,28162,28162,0,0,86,86,0\nmedium,ledger,residual,exact,1,,4608907,4608907,4608907,4608907,4608907,0,0,4608907,4608907,0,0,0,0,0\nmedium,ledger,residual,fee_net,1,,2329520,2329520,2329520,2329520,2329520,0,0,2329520,2329520,0,0,0,0,0\nmedium,ledger,residual,fx,1,,2619193,2619193,2619193,2619193,2619193,0,0,2619193,2619193,0,0,0,0,0\nmedium,ledger,residual,missing_ref,1,,100898,102301,102301,71345,71345,0,0,70372,70372,0,0,30526,30526,0\nmedium,ledger,residual,one_to_many,1,,112644,259133,259133,259133,259133,0,0,112644,112644,0,0,0,0,0\nmedium,ledger,residual,unmatched,0,,14369,0,0,0,0,0,0,0,0,0,0,14369,0,14369\nmedium,bank,amount,all,all,10551,654939,654939,654939,661075,654939,6136,6136,654939,648877,0,6062,0,0,0\nmedium,bank,amount,a,1,,598230,598230,598230,603887,598230,5657,5657,598230,592644,0,5586,0,0,0\nmedium,bank,amount,b,1,,56709,56709,56709,57188,56709,479,479,56709,56233,0,476,0,0,0\nmedium,bank,unique,all,all,10551,654939,654939,654939,648877,648877,0,0,648877,648877,0,0,6062,6062,0\nmedium,bank,unique,a,1,,598230,598230,598230,592644,592644,0,0,592644,592644,0,0,5586,5586,0\nmedium,bank,unique,b,1,,56709,56709,56709,56233,56233,0,0,56233,56233,0,0,476,476,0\nmedium,bank,reference,all,all,10551,654939,654939,654939,598230,598230,0,0,598230,598230,0,0,56709,56709,0\nmedium,bank,reference,a,1,,598230,598230,598230,598230,598230,0,0,598230,598230,0,0,0,0,0\nmedium,bank,reference,b,1,,56709,56709,56709,0,0,0,0,0,0,0,0,56709,56709,0\nmedium,bank,anchored,all,all,10551,654939,654939,654939,654939,654939,0,0,654939,654939,0,0,0,0,0\nmedium,bank,anchored,a,1,,598230,598230,598230,598230,598230,0,0,598230,598230,0,0,0,0,0\nmedium,bank,anchored,b,1,,56709,56709,56709,56709,56709,0,0,56709,56709,0,0,0,0,0\nlarge,ledger,raw,all,all,0,100053243,101391473,101011715,94708894,94438621,270273,270273,94438621,94168348,0,270273,5614622,5091323,523299\nlarge,ledger,raw,ambiguous,0,,379758,379758,0,0,0,0,0,0,0,0,0,379758,0,379758\nlarge,ledger,raw,date_shifted,1,,1675780,1675780,1675780,1624844,1624844,0,0,1624844,1624844,0,0,50936,50936,0\nlarge,ledger,raw,duplicate,1,,282185,286602,286602,540546,270273,270273,270273,270273,0,0,270273,11912,11912,0\nlarge,ledger,raw,exact,1,,49291585,49291585,49291585,47798135,47798135,0,0,47798135,47798135,0,0,1493450,1493450,0\nlarge,ledger,raw,fee_net,1,,24807644,24807644,24807644,24056130,24056130,0,0,24056130,24056130,0,0,751514,751514,0\nlarge,ledger,raw,fx,1,,21335348,21335348,21335348,20689239,20689239,0,0,20689239,20689239,0,0,646109,646109,0\nlarge,ledger,raw,missing_ref,1,,1012366,1027206,1027206,0,0,0,0,0,0,0,0,1012366,1012366,0\nlarge,ledger,raw,one_to_many,1,,1125036,2587550,2587550,0,0,0,0,0,0,0,0,1125036,1125036,0\nlarge,ledger,raw,unmatched,0,,143541,0,0,0,0,0,0,0,0,0,0,143541,0,143541\nlarge,ledger,unique,all,all,0,100053243,101391473,101011715,94168348,94168348,0,0,94168348,94168348,0,0,5884895,5361596,523299\nlarge,ledger,unique,ambiguous,0,,379758,379758,0,0,0,0,0,0,0,0,0,379758,0,379758\nlarge,ledger,unique,date_shifted,1,,1675780,1675780,1675780,1624844,1624844,0,0,1624844,1624844,0,0,50936,50936,0\nlarge,ledger,unique,duplicate,1,,282185,286602,286602,0,0,0,0,0,0,0,0,282185,282185,0\nlarge,ledger,unique,exact,1,,49291585,49291585,49291585,47798135,47798135,0,0,47798135,47798135,0,0,1493450,1493450,0\nlarge,ledger,unique,fee_net,1,,24807644,24807644,24807644,24056130,24056130,0,0,24056130,24056130,0,0,751514,751514,0\nlarge,ledger,unique,fx,1,,21335348,21335348,21335348,20689239,20689239,0,0,20689239,20689239,0,0,646109,646109,0\nlarge,ledger,unique,missing_ref,1,,1012366,1027206,1027206,0,0,0,0,0,0,0,0,1012366,1012366,0\nlarge,ledger,unique,one_to_many,1,,1125036,2587550,2587550,0,0,0,0,0,0,0,0,1125036,1125036,0\nlarge,ledger,unique,unmatched,0,,143541,0,0,0,0,0,0,0,0,0,0,143541,0,143541\nlarge,ledger,eager,all,all,0,100053243,101391473,101011715,100266694,99984509,282185,282185,98517578,98235393,0,282185,1535665,1012366,523299\nlarge,ledger,eager,ambiguous,0,,379758,379758,0,0,0,0,0,0,0,0,0,379758,0,379758\nlarge,ledger,eager,date_shifted,1,,1675780,1675780,1675780,1675780,1675780,0,0,1675780,1675780,0,0,0,0,0\nlarge,ledger,eager,duplicate,1,,282185,286602,286602,568787,286602,282185,282185,282185,0,0,282185,0,0,0\nlarge,ledger,eager,exact,1,,49291585,49291585,49291585,49291585,49291585,0,0,49291585,49291585,0,0,0,0,0\nlarge,ledger,eager,fee_net,1,,24807644,24807644,24807644,24807644,24807644,0,0,24807644,24807644,0,0,0,0,0\nlarge,ledger,eager,fx,1,,21335348,21335348,21335348,21335348,21335348,0,0,21335348,21335348,0,0,0,0,0\nlarge,ledger,eager,missing_ref,1,,1012366,1027206,1027206,0,0,0,0,0,0,0,0,1012366,1012366,0\nlarge,ledger,eager,one_to_many,1,,1125036,2587550,2587550,2587550,2587550,0,0,1125036,1125036,0,0,0,0,0\nlarge,ledger,eager,unmatched,0,,143541,0,0,0,0,0,0,0,0,0,0,143541,0,143541\nlarge,ledger,hold,all,all,0,100053243,101391473,101011715,99697907,99697907,0,0,98235393,98235393,0,0,1817850,1294551,523299\nlarge,ledger,hold,ambiguous,0,,379758,379758,0,0,0,0,0,0,0,0,0,379758,0,379758\nlarge,ledger,hold,date_shifted,1,,1675780,1675780,1675780,1675780,1675780,0,0,1675780,1675780,0,0,0,0,0\nlarge,ledger,hold,duplicate,1,,282185,286602,286602,0,0,0,0,0,0,0,0,282185,282185,0\nlarge,ledger,hold,exact,1,,49291585,49291585,49291585,49291585,49291585,0,0,49291585,49291585,0,0,0,0,0\nlarge,ledger,hold,fee_net,1,,24807644,24807644,24807644,24807644,24807644,0,0,24807644,24807644,0,0,0,0,0\nlarge,ledger,hold,fx,1,,21335348,21335348,21335348,21335348,21335348,0,0,21335348,21335348,0,0,0,0,0\nlarge,ledger,hold,missing_ref,1,,1012366,1027206,1027206,0,0,0,0,0,0,0,0,1012366,1012366,0\nlarge,ledger,hold,one_to_many,1,,1125036,2587550,2587550,2587550,2587550,0,0,1125036,1125036,0,0,0,0,0\nlarge,ledger,hold,unmatched,0,,143541,0,0,0,0,0,0,0,0,0,0,143541,0,143541\nlarge,ledger,batch,all,all,0,100053243,101391473,101011715,99984017,99984017,0,0,98517094,98517094,0,0,1536149,1012850,523299\nlarge,ledger,batch,ambiguous,0,,379758,379758,0,0,0,0,0,0,0,0,0,379758,0,379758\nlarge,ledger,batch,date_shifted,1,,1675780,1675780,1675780,1675780,1675780,0,0,1675780,1675780,0,0,0,0,0\nlarge,ledger,batch,duplicate,1,,282185,286602,286602,286110,286110,0,0,281701,281701,0,0,484,484,0\nlarge,ledger,batch,exact,1,,49291585,49291585,49291585,49291585,49291585,0,0,49291585,49291585,0,0,0,0,0\nlarge,ledger,batch,fee_net,1,,24807644,24807644,24807644,24807644,24807644,0,0,24807644,24807644,0,0,0,0,0\nlarge,ledger,batch,fx,1,,21335348,21335348,21335348,21335348,21335348,0,0,21335348,21335348,0,0,0,0,0\nlarge,ledger,batch,missing_ref,1,,1012366,1027206,1027206,0,0,0,0,0,0,0,0,1012366,1012366,0\nlarge,ledger,batch,one_to_many,1,,1125036,2587550,2587550,2587550,2587550,0,0,1125036,1125036,0,0,0,0,0\nlarge,ledger,batch,unmatched,0,,143541,0,0,0,0,0,0,0,0,0,0,143541,0,143541\nlarge,ledger,residual,all,all,0,100053243,101391473,101011715,100695126,100695126,0,0,99217971,99217971,0,0,835272,311973,523299\nlarge,ledger,residual,ambiguous,0,,379758,379758,0,0,0,0,0,0,0,0,0,379758,0,379758\nlarge,ledger,residual,date_shifted,1,,1675780,1675780,1675780,1675780,1675780,0,0,1675780,1675780,0,0,0,0,0\nlarge,ledger,residual,duplicate,1,,282185,286602,286602,286110,286110,0,0,281701,281701,0,0,484,484,0\nlarge,ledger,residual,exact,1,,49291585,49291585,49291585,49291585,49291585,0,0,49291585,49291585,0,0,0,0,0\nlarge,ledger,residual,fee_net,1,,24807644,24807644,24807644,24807644,24807644,0,0,24807644,24807644,0,0,0,0,0\nlarge,ledger,residual,fx,1,,21335348,21335348,21335348,21335348,21335348,0,0,21335348,21335348,0,0,0,0,0\nlarge,ledger,residual,missing_ref,1,,1012366,1027206,1027206,711109,711109,0,0,700877,700877,0,0,311489,311489,0\nlarge,ledger,residual,one_to_many,1,,1125036,2587550,2587550,2587550,2587550,0,0,1125036,1125036,0,0,0,0,0\nlarge,ledger,residual,unmatched,0,,143541,0,0,0,0,0,0,0,0,0,0,143541,0,143541\nlarge,bank,amount,all,all,53355,3594606,3594606,3594605,3744812,3594605,150206,150207,3594606,3451534,0,143072,0,0,0\nlarge,bank,amount,a,1,,3283061,3283061,3283061,3422187,3283061,139126,139126,3283061,3150624,0,132437,0,0,0\nlarge,bank,amount,b,0,,1,1,0,1,0,0,1,1,0,0,1,0,0,0\nlarge,bank,amount,b,1,,311544,311544,311544,322624,311544,11080,11080,311544,300910,0,10634,0,0,0\nlarge,bank,unique,all,all,53355,3594606,3594606,3594605,3451535,3451534,0,1,3451535,3451534,0,1,143071,143071,0\nlarge,bank,unique,a,1,,3283061,3283061,3283061,3150624,3150624,0,0,3150624,3150624,0,0,132437,132437,0\nlarge,bank,unique,b,0,,1,1,0,1,0,0,1,1,0,0,1,0,0,0\nlarge,bank,unique,b,1,,311544,311544,311544,300910,300910,0,0,300910,300910,0,0,10634,10634,0\nlarge,bank,reference,all,all,53355,3594606,3594606,3594605,3283061,3283061,0,0,3283061,3283061,0,0,311545,311544,1\nlarge,bank,reference,a,1,,3283061,3283061,3283061,3283061,3283061,0,0,3283061,3283061,0,0,0,0,0\nlarge,bank,reference,b,0,,1,1,0,0,0,0,0,0,0,0,0,1,0,1\nlarge,bank,reference,b,1,,311544,311544,311544,0,0,0,0,0,0,0,0,311544,311544,0\nlarge,bank,anchored,all,all,53355,3594606,3594606,3594605,3594606,3594605,0,1,3594606,3594605,0,1,0,0,0\nlarge,bank,anchored,a,1,,3283061,3283061,3283061,3283061,3283061,0,0,3283061,3283061,0,0,0,0,0\nlarge,bank,anchored,b,0,,1,1,0,1,0,0,1,1,0,0,1,0,0,0\nlarge,bank,anchored,b,1,,311544,311544,311544,311544,311544,0,0,311544,311544,0,0,0,0,0\n"]};
+"use strict";
+const $ = (s) => document.querySelector(s),
+  all = (s) => Array.from(document.querySelectorAll(s));
+const repo = "https://github.com/tryu-ai/same-total";
+const card =
+  "https://huggingface.co/datasets/end-close/recbench/blob/8cf65de21434a480cb3a499e3c39246c9e8b744a/README.md";
+const fmt = (n) => n.toLocaleString("en-US"),
+  pct = (a, b, d = 2) => ((a / b) * 100).toFixed(d) + "%";
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const api = globalThis.SameTotal,
+  samples = inputs.csv.slice(0, 2),
+  demo = api.compare(...samples);
+const main = $("#main"),
+  $foot = $("#footer");
+let zh = false,
+  section = "",
+  step = 0,
+  answer = [],
+  tier = "large",
+  kind = "ledger",
+  result = null,
+  source = "demo",
+  tab = "hidden",
+  page = 0,
+  revision = 0;
+const t = (en, cn) => (zh ? cn : en);
+const pages = ["play", "check", "study"];
+const hash = (x, c = zh) => "#" + (x === "play" ? "" : x + "-") + (c ? "zh" : "en");
+const curr = (key) => (section === key ? ' aria-current="page"' : "");
+const link = (key, label, cls = "") =>
+  `<a class="${cls}" href="${hash(key)}"${curr(key)}>${label}</a>`;
+const ext = (url, label) =>
+  `<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ↗</a>`;
+function save(name, content) {
+  const u = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = u;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 30000);
+}
+function nav() {
+  const h = location.hash.toLowerCase().slice(1);
+  const target = pages.find((k) => h.startsWith(k + "-") || h === k) || "play";
+  if (section === "check" && target !== "check") clearFiles();
+  revision++;
+  section = target;
+  zh = h ? h.endsWith("zh") : navigator.language.toLowerCase().startsWith("zh");
+  document.documentElement.lang = zh ? "zh-Hans" : "en";
+  document.title = t(
+    "Same Total · Equal amounts, different transactions",
+    "Same Total · 两份报表金额相同，明细也一样吗？",
+  );
+  $("#word").href = hash("play");
+  $("#nav").innerHTML = pages
+    .map((p, i) =>
+      link(
+        p,
+        [t("Challenge", "找不同"), t("CSV check", "检查报表"), t("100M study", "一亿笔实验")][i],
+      ),
+    )
+    .join("");
+  $("#opts").innerHTML =
+    `<a class="lang" href="${hash(section, !zh)}">${t("中文", "English")}</a>${ext(repo, "GitHub")}`;
+  $foot.innerHTML = `<div><b>Same Total</b> · tryu-ai · ${t("Built with AI assistance", "AI 辅助开发")}</div><div>${ext(repo + "/blob/main/NOTICE", t("Credits", "来源"))} ${ext(repo + "/blob/main/LICENSE", "Apache 2.0")}</div>`;
+  ({ play, check, study })[section]();
+  window.scrollTo(0, 0);
+}
+function label(str) {
+  return `<div class="eyebrow"><span class="dot"></span>${str}</div>`;
+}
+function lead(kicker, head, desc) {
+  return `<section class="lead">${label(kicker)}<h1>${head}</h1><p class="sub">${desc}</p></section>`;
+}
+function rows(file, p) {
+  const out = [];
+  api.read(file, "", (x) => {
+    if (x.p === p) out.push([x.id, x.v]);
+  });
+  return out;
+}
+const plays = [
+  ["P1", 0, ["T2", "T4"]],
+  ["P3", 1, ["T6", "T7"]],
+  ["P4", 2, ["T8", "T9"]],
+  ["P5", 3, []],
+];
+function cash(v, c) {
+  const s = api.display(v < 0n ? -v : v).split(".");
+  return (
+    (v < 0n ? "−" : "") +
+    s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
+    (c === "JPY" ? "" : "." + (s[1] || "").padEnd(2, "0"))
+  );
+}
+function play() {
+  const [code, solution, marked] = plays[step],
+    info = demo.groups.find((v) => v.p === code);
+  const ok = answer[step] === solution,
+    done = answer[step] !== undefined;
+  const score = answer.filter((a, i) => plays[i][1] === a).length;
+  const options = [
+    t("A different ID", "编号被换了"),
+    t("One ID twice", "有编号重复"),
+    t("Offsetting changes", "金额互相抵消"),
+    t("Identical details", "明细完全一致"),
+  ];
+  const explanation = [
+    t(
+      "T2 became T4. Both are worth 24.00. In the next payout T4 became T2. Even totals per ID across both payouts look right.",
+      "T2 换成了 T4，两笔都是 24.00。下一批里，T4 又换成了 T2。即使跨批次按每个编号求和，也看不出问题。",
+    ),
+    t(
+      "T6 appears twice in B and T7 is missing. Both are worth 18. Check both records before discarding anything.",
+      "右边有两笔 T6，少了一笔 T7，两笔都是 18。需核对原始记录，不能直接删一行。",
+    ),
+    t(
+      "T8 decreased by 2. The refund on T9 also shrank by 2. These changes cancel out in the total.",
+      "T8 少收 2，T9 少退 2。两行都变了，合计金额不变。",
+    ),
+    t(
+      "These four fields agree. Even a perfect comparison cannot detect a mistake shared by both files.",
+      "两份表的四个字段相同。如果两份表来自同一份有误的上游记录，仍然发现不了。",
+    ),
+  ];
+  const slips = samples
+    .map((s, i) => {
+      const items = rows(s, code),
+        v = items.reduce((n, x) => n + x[1], 0n);
+      return `<article class="slip"><div class="sliptop row"><b>${i ? "B" : "A"}</b><span>${code} · ${info.c}</span></div>
+  <div class="slipbody">${items.map(([id, amount]) => `<div class="line row ${done && marked.includes(id) ? "marked" : ""}"><span>${id}</span><span>${cash(amount, info.c)}</span></div>`).join("")}</div>
+  <div class="total row"><small>${items.length} ${t(items.length === 1 ? "row" : "rows", "笔")}</small><strong>${cash(v, info.c)}</strong></div><div class="stripe"></div></article>`;
+    })
+    .join("");
+  const finished = step === plays.length - 1;
+  main.innerHTML = `<section class="puzzle"><div class="intro">
+  ${label(t("Four rounds · Synthetic records", "四题挑战 · 虚构数据"))}
+  <h1>${t("Same total.<br><em>Same entries?</em>", "总额对上了。<br><em>明细也对吗？</em>")}</h1>
+  <p class="sub">${t("Both exports show the same number of transactions and the same net amount. What changed in batch " + code + "?", "两份报表的笔数和净额完全相同。看看 " + code + " 这一批，哪儿有变化？")}</p>
+  <div class="progress row" aria-label="${step + 1} / 4">${plays.map((v, i) => `<i class="${i === step ? "active" : ""} ${answer[i] !== undefined ? (answer[i] === v[1] ? "good" : "bad") : ""}"></i>`).join("")}<b>0${step + 1} / 04</b></div>
+  </div><div class="board"><div class="boardtop row"><span>${t("NET AMOUNT", "结算净额")}</span><span>${t("BATCH", "批次")}  ${code}</span></div><div class="slips">${slips}</div><div class="boardbottom">${t("ID at left · Net amount at right", "左侧为交易编号 · 负数冲减合计")}</div></div>
+  <div id="playbottom">
+   ${
+     done
+       ? `<div class="explain" role="status"><b class="${ok ? "teal" : "rust"}">${ok ? t("Correct", "答对了") : t("Look again", "再看一眼")} · ${options[solution]}</b><p>${explanation[step]}</p>
+    <div class="row actions"><button class="solid" id="next">${finished ? t("Play again", "再试一次") : t("Next pair →", "下一组 →")}</button>
+    <span>${t("Score", "答对")} ${score} / ${answer.length}</span>${finished ? link("check", t("Try the full file →", "核对整张表 →")) : ""}</div></div>`
+       : `<div class="choices">${options.map((x, i) => `<button data-choice="${i}"><span>${i + 1}</span>${x}</button>`).join("")}</div>`
+   }
+  </div></section>
+  <section class="paths">${link("check", `<span class="k">CSV / 01</span><h2>${t("Compare two exports", "检查两份报表")} <span>↗</span></h2><p>${t("Find shifted IDs, duplicates and offsetting amounts on your device. No sign-in.", "离线检查编号、批次和金额差异，导出复核行号。")}</p>`, "path")}
+  ${link("study", `<span class="k">DATA / 02</span><h2>${t("What did 100M rows reveal?", "一亿笔实验发现了什么？")} <span>↗</span></h2><p>${t("A separate synthetic study. An early rule made zero false links and still missed 934 pieces.", "独立合成实验。第一版规则没有一条错误链接，却少连了 934 笔明细。")}</p>`, "path")}</section>`;
+  all("[data-choice]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        answer[step] = +b.dataset.choice;
+        play();
+        $("#next").focus({ preventScroll: true });
+      }),
+  );
+  if (done)
+    $("#next").onclick = () => {
+      step = finished ? 0 : step + 1;
+      if (finished) answer = [];
+      play();
+      $("[data-choice]").focus({ preventScroll: true });
+    };
+}
+
+function clearFiles() {
+  revision++;
+  result = null;
+  source = "demo";
+  tab = "hidden";
+  page = 0;
+}
+function stat(value, title, cls = "") {
+  return `<div class="stat ${cls}"><strong>${value}</strong><span>${title}</span></div>`;
+}
+function caption(k) {
+  const labels = {
+    duplicate: ["Repeated ID", "编号重复"],
+    move: ["Changed payout", "批次改变"],
+    amount: ["Net changed", "净额改变"],
+    multiple: ["Multiple fields", "多项改变"],
+    currency: ["Currency changed", "币种改变"],
+    onlyA: ["Only in A", "仅 A 有"],
+    onlyB: ["Only in B", "仅 B 有"],
+    hidden: ["Equal totals, different rows", "总额相同，明细改变"],
+    review: ["Repeated key", "编号待核"],
+    clear: ["Same fields", "四项一致"],
+    visible: ["Count or total differs", "笔数或合计改变"],
+  };
+  return t(...labels[k]);
+}
+function check() {
+  main.innerHTML =
+    lead(
+      t("Local comparison · Two CSVs", "本机核对 · 两份 CSV"),
+      t("Did every entry <em>land in the right payout?</em>", "每笔钱的<em>批次都对吗？</em>"),
+      t(
+        "Compare two versions of the same automatic-payout export. Use one account, identical dates, the same scope and stable transaction IDs. This does not compare deposits with orders.",
+        "核对同一账户、同一时段、同一范围的两版自动打款明细。两边必须保留相同的余额流水编号。银行入账和订单不能直接使用。",
+      ),
+    ) +
+    `<div class="box inputbox">
+ <div class="row head"><strong>${t("Four fields only", "只接收四列")}</strong><div class="downloads"><button class="text" id="aFile">${t("Example A ↓", "样本 A ↓")}</button> <button class="text" id="bFile">${t("Example B ↓", "样本 B ↓")}</button></div></div>
+ <code class="columns">${api.columns.join(",")}</code>
+ <details><summary>${t("Format, limits & privacy", "字段说明、限制与隐私")}</summary>
+ <div class="help"><p>${t("The columns follow Stripe’s itemized payout reconciliation report v7. Use one full export and a second representation with the same IDs, for example before and after an import. Keep one row per balance movement. Do not use order IDs or recompute the reference from the file being checked.", "采用 Stripe 自动打款逐笔报表第 7 版的四个字段。可对照原始导出和导入后保留相同编号的表。每次余额变动占一行。订单号不能替代流水编号。基准表若从待查表反推，就无法独立复核。")}</p>
+ <p>${t("Two stable IDs, three currency letters and signed net in major currency units. Use a decimal point, no thousands separators and at most 8 decimals. IDs are case-sensitive ASCII letters or digits, then letters, digits, underscores or hyphens, at most 96 characters. UTF-8 CSV, comma, up to 100,000 rows and 12 MiB per file. Any column order. One line per record. Empty or extra columns are rejected.", "依次为打款编号、余额流水编号、三字母币种和带正负号的净额。按元等主单位，小数点后最多 8 位，不加千分位。编号区分大小写，限 96 位，首位为英文字母或数字，后续还可使用连字符或下划线。每份文件 UTF-8 逗号分隔，最多 10 万行、12 MiB。列序可换，每条记录占一行。多列或空项将整表退回。")}</p>
+ <p>${t("Save the standalone index.html from the repository, disconnect, then use authorized, redacted exports on a trusted device. Use project.py locally to remove extra columns and replace both ID columns consistently. Amounts remain sensitive. No upload, analytics or local storage. Extensions, screenshots, downloads and backups can retain data.", "可把仓库的 index.html 单独存到本机，断网后在可信设备打开。只用有权处理的脱敏表。project.py 可在本机同步替换两边编号，删除多余列。金额仍敏感。页面没有上传、分析脚本或本地存储，浏览器扩展、截图、下载和备份仍可能留下数据。")}</p>
+ <p>${ext("https://docs.stripe.com/reports/payout-reconciliation", t("Field source", "字段出处"))} · ${ext(repo + "/blob/main/project.py", t("Local projection script", "本地预处理"))}</p></div></details>
+ <div class="files">${["A", "B"].map((v, i) => `<label class="chooser"><b>${v}　${i ? t("After", "待查表") : t("Before", "基准表")}</b><input type="file" accept=".csv,text/csv" id="input${v}"></label>`).join("")}</div>
+ <div class="row actions"><button id="go" class="solid" disabled>${t("Compare on device →", "在本机比较 →")}</button>
+ <button id="demo">${t("Use sample", "载入示例")}</button><button id="clear" class="text">${t("Clear", "清空")}</button></div>
+ <p class="small">${t("Only redacted data. No upload. Switch tabs here to clear your inputs. This page never modifies a file.", "只选脱敏表，全程在本机核对，不改原件。切换到其他功能时清空输入。")}</p><div role="status" id="status"></div></div>
+ <section id="result"></section>
+ <p class="note">${t("Both exports can share the same mistake. Review repeated IDs at the source. Never delete entries or move money on the basis of this tool. The CSV check is independent of the synthetic matching study.", "两份报表可能同时出错。重复编号需要回到源头核实。请勿据此删账或转款。此处比较四个字段，与一亿笔合成研究使用的匹配规则各自独立。")}</p>`;
+  $("#aFile").onclick = () => save("example-a.csv", samples[0]);
+  $("#bFile").onclick = () => save("example-b.csv", samples[1]);
+  $("#clear").onclick = () => {
+    clearFiles();
+    source = "empty";
+    check();
+  };
+  $("#demo").onclick = () => {
+    clearFiles();
+    check();
+  };
+  const inputs = [$("#inputA"), $("#inputB")];
+  for (const box of inputs)
+    box.onchange = () => {
+      clearFiles();
+      source = "empty";
+      $("#result").replaceChildren();
+      $("#status").textContent = "";
+      $("#go").disabled = !inputs.every((v) => v.files.length === 1);
+    };
+  $("#go").onclick = async () => {
+    const files = inputs.map((x) => x.files[0]);
+    if (!files.every(Boolean)) return;
+    const run = ++revision;
+    source = "empty";
+    result = null;
+    $("#go").disabled = true;
+    $("#result").replaceChildren();
+    $("#status").textContent = t("Comparing…", "核对中…");
+    try {
+      const values = await Promise.all(
+        files.map(async (file, i) => {
+          const side = i ? "B" : "A";
+          if (file.size > api.maxBytes) throw new api.Fault("size", side);
+          return api.fromBytes(new Uint8Array(await file.arrayBuffer()), side);
+        }),
+      );
+      if (revision !== run) return;
+      result = api.compare(...values);
+      source = "file";
+      page = 0;
+      tab = result.totals.hidden ? "hidden" : result.findings.length ? "review" : "all";
+      $("#status").textContent = "";
+      renderResult();
+    } catch (e) {
+      if (revision !== run) return;
+      const msg = {
+        encoding: ["Use UTF-8", "请用 UTF-8"],
+        size: ["Over 100,000 rows or 12 MiB", "超过 10 万行或 12 MiB"],
+        empty: ["Header and at least one row required", "缺少表头或数据行"],
+        width: ["Keep exactly four columns", "请只保留四列"],
+        header: ["Use the four headers shown", "请检查四个表头"],
+        quotes: ["Malformed quotes", "引号不成对"],
+        currency: ["Use a three-letter currency", "请使用三字母币种"],
+        key: ["Missing or invalid ID", "编号缺失或不合规"],
+        amount: ["Check the net format", "请检查净额格式"],
+        row: ["Invalid or blank row", "空行或格式错误"],
+      };
+      const fault = e instanceof api.Fault;
+      $("#status").textContent =
+        t("No result. ", "本次没有结果。") +
+        (fault
+          ? e.side + " " + (e.row ? t("line ", "第 ") + e.row + " · " : "") + t(...msg[e.code])
+          : t("Read failed.", "读取失败。"));
+    } finally {
+      if (run === revision) $("#go").disabled = false;
+    }
+  };
+  if (source === "demo") result = demo;
+  if (result) renderResult();
+}
+function renderResult() {
+  const r = result;
+  const modes = [
+    ["hidden", t("Hidden changes", "隐蔽差异")],
+    ["review", t("All exceptions", "全部疑点")],
+    ["all", t("Payouts", "逐批汇总")],
+  ];
+  const forward = t("Next →", "后页 →"),
+    back = t("← Previous", "← 前页");
+  const isGroups = tab === "all";
+  const data = isGroups
+    ? r.groups
+    : tab === "hidden"
+      ? r.findings.filter((x) => x.hidden)
+      : r.findings;
+  const cap = 12,
+    count = Math.max(1, Math.ceil(data.length / cap));
+  page = Math.min(count - 1, Math.max(0, page));
+  function ids(xs) {
+    const one = (x) =>
+      `<div class="amount"><span>${t("Line", "行")} ${x.i} · ${esc(x.k)}</span><b>${api.display(x.v)}</b></div>`;
+    if (!xs.length) return "—";
+    return (
+      xs.slice(0, 3).map(one).join("") +
+      (xs.length > 3
+        ? `<small>+ ${fmt(xs.length - 3)} ${t("more in line report", "行见导出")}</small>`
+        : "")
+    );
+  }
+  function group(x) {
+    return `<tr><th scope="row">${esc(x.k)}</th><td><b class="${x.status === "clear" ? "teal" : "rust"}">${caption(x.status)}</b></td>${x.n.map((n, i) => `<td><div class="amount"><span>${fmt(n)} ${t(n === 1 ? "row" : "rows", "笔")}</span><b>${x.total[i]}</b></div></td>`).join("")}</tr>`;
+  }
+  function finding(x) {
+    return `<tr><th scope="row">${esc(x.id)}</th><td>${caption(x.issue)}${x.issue === "multiple" ? " · " + x.changed.map(caption).join(" / ") : ""}</td><td>${ids(x.a)}</td><td>${ids(x.b)}</td></tr>`;
+  }
+  const headings = [
+    isGroups ? t("Payout / unit", "批次 / 币种") : t("ID", "流水编号"),
+    t("Finding", "结果"),
+    "A",
+    "B",
+  ];
+  $("#result").innerHTML =
+    `<div class="row head"><h2>${source === "demo" ? t("Sample · invented data", "示例 · 虚构记录") : t("Local files", "本机文件")}</h2>
+ <button id="rows" ${r.findings.length ? "" : "disabled"}>${t("Line report ↓", "导出行号 ↓")}</button></div>
+ <div class="stats">${stat(fmt(r.totals.hidden) + " / " + fmt(r.groups.length), t("Groups with hidden changes", "有隐蔽差异的批次 / 币种组"), r.totals.hidden ? "warn" : "")}
+ ${stat(fmt(r.exact), t("Identical unique pairs", "唯一且相同的流水对"))}
+ ${stat(fmt(r.findings.length), t("IDs needing review", "需复核的编号"))}
+ ${stat(r.reviewRows.map(fmt).join(" / "), t("Review lines in A / B", "待核行数 A / B"))}</div>
+ <p class="small">${t("A and B have " + fmt(r.n[0]) + " and " + fmt(r.n[1]) + " rows. Hidden means equal counts and net per payout and currency, but different entries. IDs repeated anywhere are held even if identical on both sides.", "A 有 " + fmt(r.n[0]) + " 行，B 有 " + fmt(r.n[1]) + " 行。隐蔽差异指同一批次、同一币种、笔数和净额相同，但明细不同。任一边有重复编号就整组待核。")}</p>
+ <div class="row tabs">${modes.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</div>
+ <div class="tablewrap" tabindex="0"><table><thead><tr>${headings.map((s) => `<th scope="col">${s}</th>`).join("")}</tr></thead><tbody>${
+   data.length
+     ? data
+         .slice(page * cap, (page + 1) * cap)
+         .map(isGroups ? group : finding)
+         .join("")
+     : `<tr><td colspan="4">${t("No items in this view. Check the other tabs.", "当前分类没有条目，可切换其他分类。")}</td></tr>`
+ }</tbody></table></div>
+ <div class="row pager"><button id="prev" ${page ? "" : "disabled"}>${back}</button>${fmt(data.length)} · ${page + 1} / ${count}<button id="more" ${page + 1 < count ? "" : "disabled"}>${forward}</button></div>
+ <p class="small">${t("Download includes all exception groups, issue codes and line numbers in these four-column CSVs, including the header as line 1. No ID or amount. Groups may touch both hidden and visible differences.", "导出包含所有待核项、问题代码、分组序号和四列表中的行号。表头算第 1 行，不含原编号及金额。同一编号可能同时关联隐蔽和普通差异。")}</p>`;
+  $("#rows").onclick = () => save("review-lines.csv", api.details(result));
+  all("[data-tab]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        tab = b.dataset.tab;
+        page = 0;
+        renderResult();
+      }),
+  );
+  $("#prev").onclick = () => {
+    page--;
+    renderResult();
+  };
+  $("#more").onclick = () => {
+    page++;
+    renderResult();
+  };
+}
+
+function study() {
+  const isL = kind === "ledger",
+    data = inputs.data[tier],
+    methods = data[kind],
+    n = Object.values(methods)[0].n;
+  const h = methods.hold || methods.reference,
+    b = methods.batch || methods.anchored,
+    raw = methods.eager || methods.amount;
+  const menu = [
+    ["small-pilot", t("Pilot", "最初试跑")],
+    ["small", t("1M · dev", "百万 · 开发")],
+    ["medium", t("10M", "千万")],
+    ["large", t("100M", "一亿")],
+  ];
+  const title = isL
+    ? t("How many rows need <em>a second look?</em>", "有多少笔<em>要拿回来复核？</em>")
+    : t("Same date and amount.<br><em>Same deposit?</em>", "同日同额，<em>就是同一笔吗？</em>");
+  const names = isL
+    ? {
+        raw: t("Exact ID · all", "原始编号全收"),
+        unique: t("Exact ID · unique", "原始编号双向唯一"),
+        eager: t("All candidates", "候选全收"),
+        hold: t("Hold repeats", "重复先留待核"),
+        batch: t("Batch evidence", "加查批次"),
+        residual: t("Plus amount", "再补金额规则"),
+      }
+    : {
+        amount: t("All candidates", "候选全收"),
+        unique: t("One-to-one", "双向唯一"),
+        reference: t("Reference only", "仅完整参考号"),
+        anchored: t("Reference then unique", "参考号后补唯一项"),
+      };
+  const cols = [
+    t("Rule", "规则"),
+    t("With a proposal", "有提议"),
+    t("Entire set correct", "整组正确"),
+    t("Partial only", "仅部分"),
+    t("Group with bad link", "含无依据链接"),
+    t("Held", "待核"),
+    t("Bad links", "无依据链接"),
+    t("Link precision", "链接精确率"),
+  ];
+  const line = (k, v) =>
+    `<tr class="${v === b ? "focus" : ""}"><th scope="row">${names[k]}</th>${["covered", "complete", "incomplete", "wrong_groups", "held", "unsupported_links"].map((y) => `<td class="${(y === "wrong_groups" || y === "unsupported_links" || y === "incomplete") && v[y] > 0 ? "rust" : ""}">${fmt(v[y])}</td>`).join("")}<td>${v.unsupported_links === 0 ? "100%" : pct(v.supported_links, v.proposed_links, 6)}</td></tr>`;
+  const queue = h.held - b.held;
+  main.innerHTML =
+    lead(
+      t("Independent study · End Close RecBench v0.1.0", "独立实验 · End Close RecBench v0.1.0"),
+      title,
+      t(
+        "Synthetic data only. Test a matching rule that refuses uncertain duplicates, then let a balanced payout header break a tie. The CSV tool uses a separate comparison.",
+        "只用合成数据。先把无法确定的重复项交给人工，再比较用独立批次汇总辅助判断的结果。报表工具另用四列直接比对。",
+      ),
+    ) +
+    `<div class="selectors row"><div class="row tabs">${menu.map(([id, txt]) => `<button data-tier="${id}" aria-pressed="${id === tier}">${txt}</button>`).join("")}</div><div class="row tabs">${[
+      ["ledger", t("Ledger → lines", "账本 → 明细")],
+      ["bank", t("Payout → deposit", "批次 → 银行")],
+    ]
+      .map(([id, txt]) => `<button data-kind="${id}" aria-pressed="${id === kind}">${txt}</button>`)
+      .join("")}</div></div>
+ <div class="stats">${stat(fmt(n), isL ? t("Ledger transactions", "账本记录") : t("Available payout headers", "可见批次"))}
+ ${stat(fmt(queue), isL ? t("Fewer held vs holding repeats", "比搁置重复项少留") : t("Fewer held vs full reference", "比只用参考号少留"), "accent")}
+ ${stat(fmt(b.complete - h.complete), t("More fully correct groups", "新增整组正确"))}
+ ${stat(fmt(b.unsupported_links), t("Unsupported links in blue row", "蓝色行无依据链接"), b.unsupported_links ? "warn" : "")}</div>
+ <div class="insight">${isL ? `<b>${t("Review queue −", "待核清单减少 ")}${pct(queue, h.held, 2)}</b><p>${t("The batch rule reduced the queue from " + fmt(h.held) + " to " + fmt(b.held) + ". Taking every candidate covered " + fmt(raw.covered - b.covered) + " more transactions but proposed " + fmt(raw.unsupported_links) + " unsupported links.", "批次规则让待核数从 " + fmt(h.held) + " 降到 " + fmt(b.held) + "。候选全收可以再覆盖 " + fmt(raw.covered - b.covered) + " 笔，但会带来 " + fmt(raw.unsupported_links) + " 条缺少依据的链接。")}</p>` : `<b>${t("A missing header stays out", "缺失批次表头另计")}</b><p>${t(fmt(b.omitted_truth) + " published links have no visible payout header. They are excluded here. Requiring a full reference left " + fmt(h.held) + " visible payouts unresolved.", fmt(b.omitted_truth) + " 条已知链接没有可见批次记录，未列入本表。只认完整参考号时，另外有 " + fmt(h.held) + " 个可见批次待核。")}</p>`}</div>
+ <div class="tablewrap wide" tabindex="0"><table><thead><tr>${cols.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${Object.entries(
+   methods,
+ )
+   .map(([k, v]) => line(k, v))
+   .join("")}</tbody></table></div>
+ <p class="small">${t("Scroll the table sideways. Counts are separate per rule. A bad link disagrees with a recorded edge or is on an explicitly non-matchable item. Precision is supported links divided by all proposed links. Partial groups have valid links but miss at least one.", "表格可横向滚动，各规则独立计数。无依据链接包含与记录不符的链接，以及对明确不可判定项作出的链接。精确率按有依据的链接除以全部提议计算。仅部分表示已有链接正确，仍有漏项。")}</p>
+ <div class="row actions"><button id="counts" class="solid">${t("All 292 aggregate rows ↓", "全部 292 行汇总 ↓")}</button>${ext(repo + "/blob/main/STUDY.md", t("Methods & replication", "规则与复算"))} ${ext(card, t("Data card", "数据卡"))}</div>
+ <section class="lessons"><h2>${t("Three ways a perfect-looking score can fail", "高分容易掩盖的三件事")}</h2>
+ ${[
+   [
+     t("Zero false links. 934 incomplete sets.", "零条错链，仍漏了 934 组。"),
+     t(
+       "The pilot recognized only two parts of some three-part captures without gross values. We fixed this on the small tier, then froze the rules for the two larger tiers. They share the same synthetic generator.",
+       "试跑只认出了部分三段式扣款的前两段，恰好这些记录又没有总金额。只在小样本上改过规则，再固定到两档更大数据。三档来自同一合成生成器。",
+     ),
+   ],
+   [
+     t("One unsupported match.", "有一笔猜对也不算过。"),
+     t(
+       "At the largest scale the bank rule picked 3,594,606 recorded links. One had a non-matchable label. The rule matched the hidden choice but the evidence was insufficient.",
+       "在最大一档，银行补配规则选中了 3,594,606 条记录中的真实链接，其中一笔被标记为不可判定。即使猜中隐藏答案，也算证据不足。",
+     ),
+   ],
+   [
+     t("A faulty batch pointer.", "批次标记本身可能错。"),
+     t(
+       "In a separate invented test, a batch ID on the wrong copy still satisfies the exact count and sum. The batch rule selects the wrong row. Never use these results to post or delete entries.",
+       "在另造的反例里，批次编号被记在错误的副本上，金额和笔数仍对齐，规则会选错。请勿用这些分数自动入账或删账。",
+     ),
+   ],
+ ]
+   .map(([s, p]) => `<article><h3>${s}</h3><p>${p}</p></article>`)
+   .join("")}</section>
+ <p class="note">${t("Derived counts from End Close’s RecBench, CC BY 4.0. Independent scoring of two link tasks only. No official leaderboard, estimated hours saved or real-world accuracy. Source and changes in the study notes.", "汇总数来自 End Close 的 RecBench 数据，采用 CC BY 4.0。这里只独立核算两项关联任务，未参与官方排名，未估算节省工时和真实准确率。方法页列出来源与改动。")} ${ext("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}</p>`;
+  for (const attr of ["tier", "kind"]) {
+    all("[data-" + attr + "]").forEach(
+      (bt) =>
+        (bt.onclick = () => {
+          const key = bt.dataset[attr];
+          if (attr === "kind") kind = key;
+          else tier = key;
+          study();
+          $("[data-" + attr + '="' + key + '"]').focus({ preventScroll: true });
+        }),
+    );
+  }
+  $("#counts").onclick = () => save("same-total-counts.csv", inputs.csv[2]);
+}
+window.addEventListener("hashchange", nav);
+window.addEventListener("pagehide", () => {
+  if (section === "check") {
+    clearFiles();
+    source = "empty";
+    main.replaceChildren();
+  }
+});
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) nav();
+});
+nav();
+
+})();</script>
+</body>
+</html>

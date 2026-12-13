@@ -1,0 +1,23 @@
+Same Total
+© 2026 tryu-ai contributors
+Independent project developed with AI assistance.
+Original code, original examples and accompanying text use Apache License 2.0.
+
+The aggregate research counts (counts.csv and the derived numbers shown in
+the demo, README and study) credit End Close, RecBench: an open benchmark for
+financial transaction reconciliation (2026), synthetic version 0.1.0.
+https://endclose.com
+https://huggingface.co/datasets/end-close/recbench/tree/8cf65de21434a480cb3a499e3c39246c9e8b744a
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Changes by tryu-ai: new matching rules, independent measurements, slices,
+error summaries, translations and visual presentation. Aggregate research
+data are shared under CC BY 4.0. No source records, answer tables, labels
+or row-level predictions are in this repository. Handwritten example files
+do not come from RecBench.
+
+The four headers in the separate CSV tool identify fields from Stripe's
+itemized payout reconciliation report.
+https://docs.stripe.com/reports/payout-reconciliation
+All third-party product and organization names remain with their owners.
+No endorsement, official score, certification or affiliation is implied.
