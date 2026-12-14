@@ -70,7 +70,7 @@ function nav() {
     .join("");
   $("#opts").innerHTML =
     `<a class="lang" href="${hash(section, !zh)}">${t("中文", "English")}</a>${ext(repo, "GitHub")}`;
-  $foot.innerHTML = `<div><b>Same Total</b> · tryu-ai · ${t("Built with AI assistance", "AI 辅助开发")}</div><div><a id="renew" href="renew/${zh ? "zh/" : ""}index.html">${t("Check commissions and refunds", "核对分成和退款")} →</a></div><div>${ext(repo + "/blob/main/NOTICE", t("Credits", "来源"))} ${ext(repo + "/blob/main/LICENSE", "Apache 2.0")}</div>`;
+  $foot.innerHTML = `<div><b>Same Total</b> · tryu-ai · ${t("Built with AI assistance", "AI 辅助开发")}</div><div><a id="meter" href="tokens/${zh ? "zh/" : ""}index.html">${t("Compare Qwen migration costs", "复核千问换型成本")} →</a></div><div><a id="renew" href="renew/${zh ? "zh/" : ""}index.html">${t("Check commissions and refunds", "核对分成和退款")} →</a></div><div>${ext(repo + "/blob/main/NOTICE", t("Credits", "来源"))} ${ext(repo + "/blob/main/LICENSE", "Apache 2.0")}</div>`;
   ({ play, check, study })[section]();
   window.scrollTo(0, 0);
 }

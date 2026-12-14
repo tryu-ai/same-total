@@ -1,0 +1,172 @@
+{
+  "harvard": "f65ece8f88f53e3d4e86766b565b8bc3f79344b1",
+  "alibaba": "5f7439c51ec248a0c585f7d90a41a6f57773b912",
+  "weeks": [
+    {
+      "week": "2026-05-17_2026-05-23",
+      "bytes": 1125642,
+      "sha256": "d70242e451322b6970cc1ded7f3f9f24649f4e40bcb790b8ed098e84dcdf0190",
+      "manifestSize": 1394,
+      "manifestGit": "0a13dbb5cfb50c9bce9f3d3a47b98b1d8f3d89f5",
+      "tableGit": "d335c60dffb3dc93b647e212655fe5f24d9ec2a7",
+      "tableSize": 589
+    },
+    {
+      "week": "2026-05-24_2026-05-30",
+      "bytes": 1403236,
+      "sha256": "8ad64e1e3f13aa07edd571efe3b4951cdf9aa45b3a6c640217bfc76aa76d3466",
+      "manifestSize": 1396,
+      "manifestGit": "671ad15e6dbf15e932ca79eede8e4e2d30dfb214",
+      "tableGit": "7af3ecb481076cd540a943e3d5bd670b0ef20f26",
+      "tableSize": 589
+    },
+    {
+      "week": "2026-05-31_2026-06-06",
+      "bytes": 757426,
+      "sha256": "b6761f58fe3e98f6a586b2068cd6d20f0151310d6bcc0a47a6297e017036a97f",
+      "manifestSize": 1391,
+      "manifestGit": "afe0156d108ff0a22c10fe4a1398d7d37b5afeba",
+      "tableGit": "7d85dda297649d4ec7ec8f8a91f9ba511920f655",
+      "tableSize": 586
+    },
+    {
+      "week": "2026-06-07_2026-06-13",
+      "bytes": 745770,
+      "sha256": "da32659aea15c913abdc0b2f1b3d788d066695eee5ae384d01f14ad72b9c3242",
+      "manifestSize": 1392,
+      "manifestGit": "eb5bc5287b543e3388d95faa4e0adb51d41766a4",
+      "tableGit": "228d691d440d63a42d6df911ccf284d861487ee0",
+      "tableSize": 585
+    },
+    {
+      "week": "2026-06-14_2026-06-20",
+      "bytes": 3066511,
+      "sha256": "b4dc1da0d7ad56a382a99c8510d0a3358f8ba759861c8f65a3af7a14785ec8cb",
+      "manifestSize": 1455,
+      "manifestGit": "c83f4690f827ed8ca3e7ee888dadcd999e669699",
+      "tableGit": "cf58e03143a057a8b0d56c58b168f668efce964a",
+      "tableSize": 590
+    },
+    {
+      "week": "2026-06-21_2026-06-27",
+      "bytes": 4988500,
+      "sha256": "0a1a16d539539378d1eb1feb5e988365daf50eab85123b7d35e8b2f8fa4dba75",
+      "manifestSize": 1627,
+      "manifestGit": "6fb89f8f3834bfb5b5118502c2a3358b89ceab1e",
+      "tableGit": "0eb7c168ac06dd2cac623734a582b59d9203d347",
+      "tableSize": 591
+    },
+    {
+      "week": "2026-06-28_2026-07-04",
+      "bytes": 5179726,
+      "sha256": "48d4a70f706aa04dfa381e8058ffa86d1c181b04098809174c21d339e1dcfeb4",
+      "manifestSize": 1459,
+      "manifestGit": "46c8b8da0789b620dac19aafde4069b561d05eca",
+      "tableGit": "75289f90530c75a41b3955413059c1d461eb6dc6",
+      "tableSize": 591
+    },
+    {
+      "week": "2026-07-05_2026-07-11",
+      "bytes": 6711425,
+      "sha256": "b2bf420f882cbbf0d526051143038111030275393d851513eedec5b45f70c982",
+      "manifestSize": 1626,
+      "manifestGit": "44ad7b7dbeed461353c83d76db4467cb72bd9d43",
+      "tableGit": "75a3b984b343eb00e2be53fb29524cbf14959481",
+      "tableSize": 592
+    },
+    {
+      "week": "2026-07-12_2026-07-18",
+      "bytes": 7800022,
+      "sha256": "c5807bce3c9d129932ef1ddaa10223dc43a1ecca1d3c12daefe4b92143f28a6d",
+      "manifestSize": 1631,
+      "manifestGit": "f13d82ba5d6687a203534b94d70f55f7d196d78e",
+      "tableGit": "6ae93ff55b77dcaac83de8b919fa69b690836d5d",
+      "tableSize": 592
+    },
+    {
+      "week": "2026-07-19_2026-07-25",
+      "bytes": 8240524,
+      "sha256": "f4362b79ea559a4129e3462248c2519e80ffd01bc61ce64227a08d8089b77dc6",
+      "manifestSize": 1467,
+      "manifestGit": "9816be6a78befc96dc5966252f94978410d6fdb5",
+      "tableGit": "79c5f6d93a53e31f6a46666d2e571f8c22487e99",
+      "tableSize": 592
+    },
+    {
+      "week": "2026-07-26_2026-08-01",
+      "bytes": 9165927,
+      "sha256": "19d1051bc179b4607b1b36a4ff8728db3c6f06ba50bf7764e310ca8da8779f03",
+      "manifestSize": 1634,
+      "manifestGit": "35d2409cebfd449902480f9f2d516779274dffe5",
+      "tableGit": "118f59c2d3bd51126acbcdf8133093edb8567f7c",
+      "tableSize": 593
+    },
+    {
+      "week": "2026-08-02_2026-08-08",
+      "bytes": 8534495,
+      "sha256": "16e6ebc0ff92d95e25fb43363621069a1801f80e76c7ea2e260fd79cd53b3fe7",
+      "manifestSize": 1468,
+      "manifestGit": "89cd05a3fbccee8433a514cd5a6c628d3e0f69e3",
+      "tableGit": "3004134183be4b4172a8a9c7c3f51b1548400d7e",
+      "tableSize": 592
+    },
+    {
+      "week": "2026-08-09_2026-08-15",
+      "bytes": 16324367,
+      "sha256": "095f1602492671998aaf49b1b051f9c3346f355718e7a4736b932a4081b57039",
+      "manifestSize": 1641,
+      "manifestGit": "96afdb1ad4be5690639daf59adf0722a5801de52",
+      "tableGit": "acafaa3308b493638e27840e3ed6d2da84b90f29",
+      "tableSize": 596
+    },
+    {
+      "week": "2026-08-16_2026-08-22",
+      "bytes": 14722695,
+      "sha256": "c5d10e467e188975898bfd5d4b35f03cd4b16671054b7c8dd0b7c87534289c19",
+      "manifestSize": 1641,
+      "manifestGit": "93f9a2d35f30b0e03397d755ea4e8bf7a206fac6",
+      "tableGit": "1512cc758bd5d3d8fa112d74b3721a7bbf5dd3ad",
+      "tableSize": 596
+    },
+    {
+      "week": "2026-08-23_2026-08-29",
+      "bytes": 16182643,
+      "sha256": "dbd900226072343f23f45ec2d52d03c19eca31dabf0e99ab6265d7e958dcb93c",
+      "manifestSize": 1475,
+      "manifestGit": "90fd60b4026ebc8ed89e479e42b68be80b00ec03",
+      "tableGit": "29f00eb8392a49dede05d35c2f33c77de32f01f4",
+      "tableSize": 596
+    },
+    {
+      "week": "2026-08-30_2026-09-05",
+      "bytes": 19877091,
+      "sha256": "d02d2c5b76d118126a5885b1a8dd22cbfc070dd0b271444d3851a7a5a631d4f4",
+      "manifestSize": 1641,
+      "manifestGit": "ccb5586746039ead2366999eeb5b3d114902946d",
+      "tableGit": "41206cf3a3e346bbb1dbb713338340a144946409",
+      "tableSize": 596
+    }
+  ],
+  "traces": [
+    {
+      "trace": "traceA",
+      "sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+      "bytes": 56354493
+    },
+    {
+      "trace": "traceB",
+      "sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+      "bytes": 96209982
+    },
+    {
+      "trace": "thinking",
+      "sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+      "bytes": 27901454
+    },
+    {
+      "trace": "coder",
+      "sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+      "bytes": 132054902
+    }
+  ]
+}

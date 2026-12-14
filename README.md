@@ -4,6 +4,8 @@
 
 [Play four rounds](https://tryu-ai.github.io/same-total/#en) · [Check two CSVs](https://tryu-ai.github.io/same-total/#check-en) · [Explore 100M synthetic rows](https://tryu-ai.github.io/same-total/#study-en) · [中文](README.zh.md)
 
+**[Same 20% cache hit rate. Higher bill?](https://tryu-ai.github.io/same-total/tokens/)**　Reprice 16 weeks of public request lengths. A hypothetical cache allocation moves the modeled change from +12.78% to −5.46% at fixed weekly hit totals. [Check three rows](https://tryu-ai.github.io/same-total/tokens/#check) · [Methods and limits](tokens/README.md)
+
 **[Before you renew](https://tryu-ai.github.io/same-total/renew/)**　Both totals say 350. Find the two rows that differ, switch to post-refund fees, then check the extra sales needed to break even. Print a review offline. [Methods](renew/README.md)
 
 [![Two payout exports, equal totals but one transaction ID changes](preview.png)](https://tryu-ai.github.io/same-total/)

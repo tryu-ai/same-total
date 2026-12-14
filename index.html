@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9A0R8uZKR4bAXBfio9wDMd5QMVNPG4pEHRM+RrsYU/o='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QNpihpJg7wpJQ/O4Br/JXWc/awzmoc3UIhZ7kedREHk='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Two payouts can have the same amount and count but different transactions. Try four examples, compare two redacted CSVs offline and inspect an independent 100M-row synthetic experiment.">
 <meta name="theme-color" content="#fffdf7">
@@ -1367,7 +1367,7 @@ function nav() {
     .join("");
   $("#opts").innerHTML =
     `<a class="lang" href="${hash(section, !zh)}">${t("中文", "English")}</a>${ext(repo, "GitHub")}`;
-  $foot.innerHTML = `<div><b>Same Total</b> · tryu-ai · ${t("Built with AI assistance", "AI 辅助开发")}</div><div><a id="renew" href="renew/${zh ? "zh/" : ""}index.html">${t("Check commissions and refunds", "核对分成和退款")} →</a></div><div>${ext(repo + "/blob/main/NOTICE", t("Credits", "来源"))} ${ext(repo + "/blob/main/LICENSE", "Apache 2.0")}</div>`;
+  $foot.innerHTML = `<div><b>Same Total</b> · tryu-ai · ${t("Built with AI assistance", "AI 辅助开发")}</div><div><a id="meter" href="tokens/${zh ? "zh/" : ""}index.html">${t("Compare Qwen migration costs", "复核千问换型成本")} →</a></div><div><a id="renew" href="renew/${zh ? "zh/" : ""}index.html">${t("Check commissions and refunds", "核对分成和退款")} →</a></div><div>${ext(repo + "/blob/main/NOTICE", t("Credits", "来源"))} ${ext(repo + "/blob/main/LICENSE", "Apache 2.0")}</div>`;
   ({ play, check, study })[section]();
   window.scrollTo(0, 0);
 }

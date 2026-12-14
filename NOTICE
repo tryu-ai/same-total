@@ -29,3 +29,33 @@ Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008).
 https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html?m=0
 No individual source records, third-party software or pricing tables are
 included. No author or platform endorsement is implied.
+
+Qwen migration price exercise (tokens/)
+Original code, invented cases and text by tryu-ai contributors (2026).
+This is an independent study. No model provider verified these scenarios.
+
+Provider counts underlying the weekly tables, calculations and previews
+are filtered and aggregated from the FreeInference trace release (2026).
+William Nixon, Muxin Tian, Yunjia Zheng, Haryadi S. Gunawi and Juncheng Yang
+https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1
+https://arxiv.org/abs/2612.11778
+https://arxiv.org/abs/2608.13573
+The source and our derived FreeInference tables are licensed CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+We calculated new band totals, prices and cache-allocation scenarios.
+These are independent transformations, with no author endorsement.
+
+Comparison workloads from the Qwen-Bailian anonymous trace project.
+https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912
+Apache License 2.0. We extracted counts only and calculated new totals.
+No individual requests or third-party model files are included.
+
+Price inputs and service dates are facts from Alibaba Cloud, checked on
+December 14, 2026. The live price and schedule can change.
+https://www.aliyun.com/notice/118917
+https://help.aliyun.com/zh/model-studio/model-depreciation
+https://help.aliyun.com/zh/model-studio/model-pricing
+https://help.aliyun.com/zh/model-studio/qwen-plus
+https://help.aliyun.com/zh/model-studio/qwen3-7-plus
+https://help.aliyun.com/zh/model-studio/context-cache
+All marks belong to their respective owners.

@@ -4,6 +4,8 @@
 
 [四道找不同](https://tryu-ai.github.io/same-total/#zh) · [核对两份表](https://tryu-ai.github.io/same-total/#check-zh) · [一亿笔合成实验](https://tryu-ai.github.io/same-total/#study-zh) · [English](README.md)
 
+**[同样 20% 缓存命中，换型贵还是省？](https://tryu-ai.github.io/same-total/tokens/zh/)**　用 16 周公开请求长度试算两套千问价格。保持每周命中总量不变，费用变化可以从上涨 12.78% 变为下降 5.46%。[三行用量复算](https://tryu-ai.github.io/same-total/tokens/zh/#check) · [方法和局限](tokens/README.zh.md)
+
 **[续费前，先对账](https://tryu-ai.github.io/same-total/renew/zh/)**　实收分成合计都是 350，为什么有两笔不同？换成退款后计费，再算需要多少新增销售额。可在本地打印复核单。[方法与边界](renew/README.zh.md)
 
 ## 先试虚构样本
