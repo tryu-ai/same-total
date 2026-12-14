@@ -1,0 +1,18 @@
+{
+  "files": {
+    "LICENSE": "3a8dd81040d47fdbfbc56bd9d87de6293456044b72efd4d4618c83fb68734e0a",
+    "puzzle.json": "4e76c2a0648805ff9d275da6aac1318b570b78609083b0414887a4af34cbc32a",
+    "results/run-gemini-4-argon-high-1.json": "e050f3324418c9491f6096ac39d9d4e6c9db187b0eb40bc87f7866e1499098f2",
+    "results/run-gemini-4-argon-high-2.json": "1a62b5586e54c0138e0bc1a174e925b04da902340e057d6aa891ab59cc011ba3",
+    "results/run-gemini-4-argon-high-3.json": "7e4594158ed48f83b670a1cb5d5c7d0c3f7ffbb52b7daadbc54246d763f6317e",
+    "results/run-gemini-4-argon-high-4.json": "dadc36ebce7cbbf113f9ed39dd44d864cb99aa509df4572bbf68e8e94b5a71c6",
+    "results/run-gemini-4-argon-high-5.json": "e2759e9f5aae4db5b06f4b1cccc2257a1e5561fa66086ec1c9009783552ffb2c",
+    "results/run-gemini-4-carbon-high-1.json": "c0c83cc3a29a3c39caac8f7bd9b3cc5eaf1482338916ceabeafa71f56ee7b0bb",
+    "results/run-gemini-4-carbon-high-2.json": "0494322fdfb098affb55930d25ff3b30af52a96c6251f33533330ac055c92dea",
+    "results/run-gemini-4-carbon-high-3.json": "a95e8a833fd3355aca3000bc2958bf37b07eacaae5f7d66078a1ed5375d94e2c",
+    "results/run-gemini-4-carbon-high-4.json": "37182974f6abaae7d4e41a7293eb3dd388302c2a399ab207058b99d9226d5da6",
+    "results/run-gemini-4-carbon-high-5.json": "a913cd55c3bc08e505e0fc094be9ac5fb637cd95f1fd6cb3498479e0940fb1d3"
+  },
+  "name": "gnana70/gemini-4-carbon-sudoku-test",
+  "revision": "2bcf78f8a0d7dab5d4dc1fffb2ca9487533e0492"
+}

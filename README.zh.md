@@ -4,6 +4,8 @@
 
 [四道找不同](https://tryu-ai.github.io/same-total/#zh) · [核对两份表](https://tryu-ai.github.io/same-total/#check-zh) · [一亿笔合成实验](https://tryu-ai.github.io/same-total/#study-zh) · [English](README.md)
 
+**[Gemini 4 · 五次都答对，几次赶得上？](https://tryu-ai.github.io/same-total/tokens/switch/zh/)**　同一题重复十次，400 秒时按更新时间算是 1 比 3，按程序查到的时间算是 1 比 1。[看六个配对任务](https://tryu-ai.github.io/same-total/tokens/switch/zh/#demo-10000) · [本地验收](https://tryu-ai.github.io/same-total/tokens/switch/zh/#check) · [样本与局限](tokens/switch/README.zh.md)
+
 **[单次更贵，一周反而省钱？](https://tryu-ai.github.io/same-total/tokens/week/zh/)**　16 周公开请求中，单次费用与每个活跃账号周费用有 5 次反向变化。[固定同一批账号](https://tryu-ai.github.io/same-total/tokens/week/zh/#both) · [四行复核](https://tryu-ai.github.io/same-total/tokens/week/zh/#check) · [本地处理 Copilot AI 积分](tokens/week/README.zh.md)
 
 **[同样 20% 缓存命中，换型贵还是省？](https://tryu-ai.github.io/same-total/tokens/zh/)**　用 16 周公开请求长度试算两套千问价格。保持每周命中总量不变，费用变化可以从上涨 12.78% 变为下降 5.46%。[三行用量复算](https://tryu-ai.github.io/same-total/tokens/zh/#check) · [方法和局限](tokens/README.zh.md)

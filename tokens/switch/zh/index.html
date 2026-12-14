@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NwDl+JEU3u6gLwRUeC1Da0Zx2oNE9nWcBx0ZT2Lt6Hg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>五次都答对，几次赶得上？ · Gemini 4 / 交付线</title>
+<meta name="description" content="同一道数独，两款 Gemini 4 模型各答对五次。移动交付线，看看程序何时才收到结果。用同一批任务的两组记录复算，包含迟到和重试。"><link rel="canonical" href="https://tryu-ai.github.io/same-total/tokens/switch/zh/">
+<link rel="alternate" hreflang="zh-CN" href="https://tryu-ai.github.io/same-total/tokens/switch/zh/"><link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/same-total/tokens/switch/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tryu-ai.github.io/same-total/tokens/switch/zh/">
+<meta property="og:title" content="五次都答对，几次赶得上？"><meta property="og:description" content="同一道数独，两款 Gemini 4 模型各答对五次。移动交付线，看看程序何时才收到结果。用同一批任务的两组记录复算，包含迟到和重试。">
+<meta property="og:image" content="https://tryu-ai.github.io/same-total/tokens/switch/preview-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>:root{--bg:#f6f5ef;--ink:#142237;--navy:#14263e;--soft:#475469;--blue:#135aae;--green:#007456;--line:#c9ced2;--flash:#edff8b;font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.14;letter-spacing:-.05em;text-wrap:balance}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:-.025em;line-height:1.25}
+h1{font-size:clamp(2.1rem,5vw,4.2rem);margin:.16em 0}
+h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin:8px 0 18px}
+h3{font-size:1.28rem}
+a,.link{color:#104e93;text-underline-offset:.24em}
+a:hover,.link:hover{color:#033571}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d25f17;outline-offset:4px}
+.wrap{width:min(1100px,92%);margin:auto}
+.row,.top,.bar,nav,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row,.top{justify-content:space-between}
+.top{min-height:66px}
+.brand{font-size:1.14rem;font-weight:820;letter-spacing:-.03em}
+nav{gap:clamp(12px,2.8vw,32px);font-size:.9rem}
+header{border-bottom:1px solid var(--line)}
+nav a{font-weight:660;text-decoration:none;color:var(--ink)}
+.intro{padding-top:clamp(20px,3vw,38px)}
+.eyebrow,.badge,#kind,#tag{font-size:.8rem;font-weight:760}
+.eyebrow{letter-spacing:.09em;color:var(--blue)}
+.badge{background:#e0e9f6;color:#153e77;text-decoration:none;border-radius:30px;padding:5px 13px}
+.lead{font-size:clamp(1rem,1.6vw,1.18rem);color:var(--soft);margin-bottom:24px}
+.board{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:12px}
+.desk,.tickets{border-radius:20px}
+.desk{background:var(--navy);color:white;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;gap:12px}
+#kind{color:#e1ebff}
+#tag{border:1px solid #8395ae;border-radius:30px;padding:1px 11px;color:#f0f5ff}
+button,input{font:inherit}
+button{border:1px solid #98abc3;padding:9px 16px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:.93rem;font-weight:680;background:white;line-height:1.42;min-height:42px}
+button:hover{border-color:var(--blue);background:#eef5fc}
+button.link{border:none;border-radius:0;text-decoration:underline;padding-inline:0;background:none}
+button:disabled{opacity:.55;cursor:default}
+.desk button{background:transparent;color:white;font-size:.82rem;padding:6px 10px;min-height:38px}
+.desk button:hover{background:#234369}
+.desk :focus-visible{outline-color:white}
+#clock{display:flex;gap:3px;background:#07182c;padding:4px;border-radius:12px}
+#clock button{flex:1 1 0;border-color:transparent}
+#clock button[aria-pressed=true]{background:#f7fafc;color:#0f2841}
+.control{display:flex;align-items:baseline;gap:14px;justify-content:space-between}
+.control label{font-weight:680}
+#num{font-size:clamp(1.7rem,3.1vw,2.55rem);font-weight:750;line-height:1.1;color:var(--flash);letter-spacing:-.03em}
+input[type=range]{width:100%;accent-color:var(--flash);margin:0;height:28px;cursor:ew-resize}
+.limits{font-size:.76rem;color:#dce6f9;margin-top:-13px}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{flex:1 0 auto}
+.quick [aria-pressed=true],.quick [aria-pressed=true]:hover{color:var(--ink);border-color:var(--flash);background:var(--flash)}
+.small,.plain{font-size:.87rem;color:var(--soft)}
+#clocknote{color:#d9e4f4;font-size:.81rem}
+#precise{display:flex;align-items:center;justify-content:space-between;font-size:.87rem;flex-wrap:wrap;gap:8px}
+#ms{width:8rem;padding:5px 8px;color:var(--ink);border:0;border-radius:5px}
+.tickets{background:white;border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto;align-items:stretch;overflow:hidden}
+.receipt{padding:24px;display:flex;align-items:stretch;flex-direction:column;justify-content:space-evenly;gap:6px;--tone:var(--blue);color:var(--tone)}
+.receipt+.receipt{border-left:2px dashed #d3dae2;--tone:var(--green)}
+.receipt h2{letter-spacing:-.03em;margin:0;line-height:1.3;font-size:1.28rem}
+.big{font-size:clamp(3.4rem,6vw,5rem);font-weight:820;letter-spacing:-.045em;line-height:1.05}
+.big small{font-size:.42em;color:var(--soft);font-weight:640;letter-spacing:-.035em}
+.big.compact{font-size:clamp(1.35rem,3vw,2.5rem)}
+.tick{font-size:.86rem;margin-top:-4px;color:var(--soft)}
+.marks{display:flex;gap:5px;padding:8px 0}
+.marks span{flex:1;background:#fff;border:1px solid #a6b2be;height:19px;border-radius:4px}
+.marks .done{background:var(--tone);border-color:var(--tone)}
+.marks .late{background:repeating-linear-gradient(130deg,transparent,transparent 5px,var(--tone) 5px,var(--tone) 6px)}
+.rate{border-top:1px solid var(--line);font-size:.85rem;color:var(--soft);padding-top:13px;gap:4px}
+.rate strong{color:var(--ink);font-size:1.04rem}
+#answer{grid-column:1 / -1;text-align:center;padding:16px 12px;background:#e6ecf3;font-weight:710;font-size:.98rem}
+#basis{margin:14px 0}
+.actions .link{margin-left:auto}
+.actions a{font-size:.93rem;font-weight:660;margin-left:6px}
+#error{margin-top:12px;padding:14px;background:#ffe4df;color:#862f11}
+main>section+section{border-top:1px solid var(--line);margin-top:46px;padding-top:45px}
+.wide,.duo{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,65px)}
+.wide{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.side p,.duo p,.report p,#timeline p{margin-bottom:14px}
+#check p,#when p{margin-top:10px}
+.callout{background:#e6edd4;padding:16px 18px;border-left:4px solid var(--green);font-weight:680}
+#overlap{font-weight:680;color:var(--blue)}
+table{font-size:.92rem;width:100%;border-spacing:0;border-collapse:collapse;text-align:right;margin-bottom:14px}
+.report{padding:18px 22px 2px;background:white;border-radius:16px;border:1px solid var(--line)}
+table caption{text-align:left;font-size:.92rem;font-weight:700;margin:0 0 .65em}
+th,td{padding:8px 5px;border-bottom:1px solid #d7dce2}
+th:first-child{text-align:left}
+tbody th{font-weight:490}
+thead{font-size:.88rem;color:var(--blue)}
+.report tr:last-child td{font-weight:730}
+.trails{padding:21px 25px 13px;background:white;border:1px solid var(--line);border-radius:14px;margin:16px 0}
+.track{display:grid;align-items:center;gap:12px;grid-template-columns:80px minmax(0,1fr) 95px;min-height:32px;color:var(--blue);font-size:.86rem}
+.track.after{color:var(--green)}
+.track>div{background:#dce2e9;height:1px;position:relative}
+.track small{text-align:right;font-size:.89rem}
+.track span{position:absolute;height:4px;top:-2px;background:currentColor}
+.track span::before,.track span::after{position:absolute;content:"";height:8px;width:8px;border:2px solid currentColor;border-radius:30px;left:-6px;top:-4px;background:white}
+.track span::after{left:auto;right:-6px;background:currentColor}
+.track b{position:absolute;display:block;background:#ae541b;width:2px;top:-17px;height:34px}
+.axis{height:28px;margin:8px 107px 0 92px;position:relative;font-size:.91rem;color:var(--soft)}
+.axis small{transform:translateX(-50%);position:absolute;white-space:nowrap}
+details{margin-top:20px;border:1px solid var(--line);padding:14px 18px;border-radius:14px}
+summary{font-size:1rem;font-weight:730;cursor:pointer}
+details[open] summary{margin-bottom:18px}
+#cases{margin:0 0 14px;overflow-wrap:anywhere}
+code{display:block;padding:10px 12px;border-radius:6px;background:#e3e8ed;font-size:.91rem}
+li{margin-bottom:.45em}
+ul{padding-left:1.25rem}
+.drop{background:white;border:2px dashed #899aa9;border-radius:12px;padding:24px}
+.drop label{font-weight:700}
+.drop p{margin-bottom:0}
+#file{display:block;color:transparent;font-size:0;margin:12px 0;width:100%}
+#file::file-selector-button{font-size:16px;padding:.6em 1em;cursor:pointer;border:1px solid var(--navy);color:white;background:var(--navy);border-radius:8px}
+footer{margin-top:60px;font-size:.88rem;background:var(--navy);color:white;padding:32px 0}
+footer a{color:white}
+footer a:hover{color:var(--flash)}
+@media(max-width:960px){
+ :root{font-size:16px}
+ .board{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
+ .desk,.receipt{padding:18px}
+ .receipt .row{flex-direction:column;align-items:flex-start;gap:2px}
+ .desk button{padding:6px 8px}
+ .report{padding:15px 13px 2px}
+ .wide,.duo{gap:24px}
+}
+@media(max-width:760px){
+ .wrap{width:min(92%,570px)}
+ .top{min-height:54px}
+ .brand{font-size:1rem;gap:5px}
+ .brand svg{width:27px}
+ nav{font-size:.82rem}
+ h1{font-size:clamp(1.65rem,7.5vw,2.45rem)}
+ .lead{font-size:.97rem;margin-bottom:14px}
+ .intro{gap:7px}
+ .intro .eyebrow,.badge{font-size:.7rem;letter-spacing:0}
+ .badge{padding:4px 8px}
+ .board,.duo,.wide{grid-template-columns:minmax(0,1fr)}
+ .board{gap:8px}
+ .desk,.receipt{padding:14px 16px}
+ .desk{gap:9px}
+ .limits{margin-top:-11px}
+ .desk button{min-height:36px}
+ #clocknote{font-size:.8rem}
+ #clock button{font-size:.81rem}
+ .receipt{gap:4px}
+ .receipt h2{font-size:1.13rem}
+ .receipt .row{flex-direction:row;align-items:center;gap:4px}
+ .row.rate{flex-direction:column;align-items:flex-start;padding-top:6px;line-height:1.35;font-size:.79rem}
+ .rate strong{font-size:1rem}
+ .marks{padding:4px 0;gap:3px}
+ .marks span{height:14px}
+ .big{font-size:3rem}
+ .receipt .plain{font-size:.77rem}
+ .tick{font-size:.8rem}
+ #answer{font-size:.86rem;padding:10px 7px}
+ .plain{font-size:.84rem}
+ main>section+section{margin-top:28px;padding-top:28px}
+ #basis{margin:9px 0}
+ .trails{padding:12px}
+ .track{grid-template-columns:59px minmax(0,1fr) 75px;font-size:.77rem;gap:8px}
+ .track small{font-size:.74rem}
+ .axis{margin:8px 83px 0 67px;font-size:.73rem}
+ .axis small:nth-child(3){display:none}
+ table,.report table{font-size:.84rem}
+ th,td{padding:8px 3px}
+ table th{font-size:.82rem}
+ .drop,details{padding:14px}
+}
+@media(max-width:390px){
+ .desk,.receipt{padding:12px}
+ .receipt .row{flex-direction:column;align-items:flex-start}
+ .intro .eyebrow{font-size:.64rem}
+ .desk button{padding:5px}
+ .desk #clocknote{font-size:.76rem}
+ .axis small:nth-child(2){display:none}
+ .wrap{width:94%}
+ nav{font-size:.76rem;gap:8px}
+ #answer{font-size:.81rem}
+ th,td,.report table,table th{font-size:.75rem}
+}
+@page{size:A4;margin:16mm}
+@media print{
+ :root{font-size:11.5pt;color:black;background:white}
+ body>*{display:none!important}
+ body>#sheet[hidden]{display:block!important}
+ #sheet p{margin-bottom:10pt}
+ #sheet table{font-size:11pt}
+ #sheet .report{margin-bottom:14pt}
+}</style></head>
+<body><header><div class="wrap top">
+<span class="brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 7h22M12 19h22" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="7" r="5" fill="#1259b2"/><circle cx="10" cy="19" r="5" fill="#00815e"/></svg>交付线</span>
+<nav><a href="#check">复算自己的任务</a><a href="https://github.com/tryu-ai/same-total/blob/main/tokens/switch/README.zh.md">GitHub</a><a href="../index.html" hreflang="en">EN</a></nav></div></header>
+<main class="wrap">
+<div id="live" role="status" class="sr"></div>
+<noscript>请开启 JavaScript 进行试算，也可直接核对下方区间表。</noscript>
+<section id="play" aria-labelledby="title">
+<div class="row intro"><p class="eyebrow">GEMINI 4　/　ARGON → CARBON</p>
+<a class="badge" href="#when">2026.12.15　自动切换 ↘</a></div>
+<h1 id="title">五次都答对，几次赶得上？</h1>
+<p class="lead" id="lead">同一道数独，每款模型各试五次。移动交付线，再换一种计时方式。</p>
+<div class="board">
+<div class="desk">
+<div class="row"><span id="kind"></span><span id="tag"></span></div>
+<div id="clock" role="group" aria-label="计时方式">
+<button data-clock="update_ms">服务端更新</button>
+<button data-clock="elapsed_ms">程序查到结果</button>
+</div>
+<div class="control">
+<label for="seconds">交付线</label><strong id="num"></strong>
+</div>
+<input type="range" id="seconds" min="350" max="900" value="400" step="1">
+<div class="row limits" aria-hidden="true"><span id="low"></span><span id="high"></span></div>
+<div class="quick" id="presets"></div>
+<div id="precise" hidden><label for="ms">精确到毫秒</label><input type="text" id="ms" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+<p class="small" id="clocknote"></p>
+</div>
+<div class="tickets"><section class="receipt" aria-labelledby="side0">
+<div class="row"><h2 id="side0"></h2><span class="plain" id="pass0"></span></div>
+<div class="big" id="del0"></div><p class="tick" id="label0"></p>
+<div class="marks" id="marks0" aria-hidden="true"></div>
+<div class="row rate"><span>每次按时合格成本</span><strong id="unit0"></strong></div>
+</section><section class="receipt" aria-labelledby="side1">
+<div class="row"><h2 id="side1"></h2><span class="plain" id="pass1"></span></div>
+<div class="big" id="del1"></div><p class="tick" id="label1"></p>
+<div class="marks" id="marks1" aria-hidden="true"></div>
+<div class="row rate"><span>每次按时合格成本</span><strong id="unit1"></strong></div>
+</section><p id="answer"></p></div>
+</div>
+<p class="plain" id="basis"></p>
+<div class="bar actions">
+<button id="demo">试试六个配对任务</button>
+<a href="#check">复算自己的任务 ↓</a>
+<a id="link" href="#poll-400">示例链接 ↗</a>
+<button class="link" id="reset" hidden>清除并回到数独</button>
+</div>
+<p id="error" role="alert" hidden></p>
+</section>
+<section class="wide" id="detail" aria-labelledby="detailTitle">
+<div class="side">
+<p class="eyebrow">01　/　验收</p>
+<h2 id="detailTitle">交付一次花多少？</h2>
+<p>失败、重试、迟到都算钱。把整批费用除以按时合格的任务数。一次都没按时交付时，单位成本无定义。</p>
+<p id="match" class="callout"></p>
+<p id="overlap"></p>
+<details id="cases" hidden><summary>在本机查看任务序号</summary>
+<p id="lost"></p><p id="won"></p><p class="small">每组最多 50 个，下载和打印不含这些序号。</p></details>
+<div class="bar"><button id="save">下载汇总</button><button id="print">打印</button></div>
+</div>
+<div class="report">
+<table><caption id="caption"></caption><thead><tr><th scope="col">指标</th><th scope="col" id="col0"></th><th scope="col" id="col1"></th></tr></thead><tbody><tr><th scope="row">任务或作答次数</th><td id="tasks0"></td><td id="tasks1"></td></tr><tr><th scope="row">计入的调用次数</th><td id="attempts0"></td><td id="attempts1"></td></tr><tr><th scope="row">全部费用 · 美元</th><td id="sum0"></td><td id="sum1"></td></tr><tr><th scope="row">思考占费用比</th><td id="share0"></td><td id="share1"></td></tr><tr><th scope="row">不限时合格</th><td id="ok0"></td><td id="ok1"></td></tr><tr><th scope="row">合格但迟到</th><td id="late0"></td><td id="late1"></td></tr><tr><th scope="row">未通过</th><td id="fails0"></td><td id="fails1"></td></tr><tr><th scope="row">按时合格</th><td id="hit0"></td><td id="hit1"></td></tr><tr><th scope="row">每次按时合格 · 美元</th><td id="mean0"></td><td id="mean1"></td></tr></tbody></table>
+<p class="small">按 2026 年 12 月 Standard 文本原价复算。没有发出模型请求，不含工具、折扣或 1 月的写入加价。显示金额经舍入。</p>
+</div>
+</section>
+<section id="timeline" aria-labelledby="history">
+<p class="eyebrow">02　/　两种时钟</p>
+<h2 id="history">程序什么时候才知道？</h2>
+<p>每行一次后台请求。空心点是服务端更新时间，实心点是程序第一次轮询得到结果。两者从同一提交时刻起算。</p>
+<div class="trails" id="trails" aria-hidden="true"></div>
+<p id="sweepnote">400 秒是看过数据后挑的例子。1 到 900 秒中，有 110 个整秒会因计时口径改变至少一边的数量。各条交付线重复使用同一批记录，彼此不独立。</p>
+<details><summary>展开全部区间和十条记录</summary>
+<div class="duo">
+<table><caption>按时合格次数 · Argon / Carbon</caption>
+<thead><tr><th scope="col">秒</th><th scope="col">更新</th><th scope="col">查到</th></tr></thead>
+<tbody><tr><th scope="row">1–380</th><td>0 · 0</td><td>0 · 0</td></tr><tr><th scope="row">381–381</th><td>0 · 1</td><td>0 · 0</td></tr><tr><th scope="row">382–387</th><td>1 · 1</td><td>0 · 0</td></tr><tr><th scope="row">388–388</th><td>1 · 1</td><td>0 · 1</td></tr><tr><th scope="row">389–389</th><td>1 · 1</td><td>1 · 1</td></tr><tr><th scope="row">390–394</th><td>1 · 2</td><td>1 · 1</td></tr><tr><th scope="row">395–401</th><td>1 · 3</td><td>1 · 1</td></tr><tr><th scope="row">402–403</th><td>2 · 3</td><td>1 · 1</td></tr><tr><th scope="row">404–413</th><td>2 · 3</td><td>1 · 2</td></tr><tr><th scope="row">414–414</th><td>2 · 3</td><td>2 · 2</td></tr><tr><th scope="row">415–485</th><td>2 · 3</td><td>2 · 3</td></tr><tr><th scope="row">486–492</th><td>2 · 4</td><td>2 · 3</td></tr><tr><th scope="row">493–497</th><td>3 · 4</td><td>2 · 3</td></tr><tr><th scope="row">498–503</th><td>3 · 4</td><td>2 · 4</td></tr><tr><th scope="row">504–551</th><td>3 · 4</td><td>3 · 4</td></tr><tr><th scope="row">552–562</th><td>4 · 4</td><td>3 · 4</td></tr><tr><th scope="row">563–575</th><td>4 · 4</td><td>4 · 4</td></tr><tr><th scope="row">576–582</th><td>4 · 5</td><td>4 · 4</td></tr><tr><th scope="row">583–810</th><td>4 · 5</td><td>4 · 5</td></tr><tr><th scope="row">811–851</th><td>5 · 5</td><td>4 · 5</td></tr><tr><th scope="row">852–900</th><td>5 · 5</td><td>5 · 5</td></tr></tbody></table>
+<div><table id="ten"><caption>自提交起的秒数</caption><thead><tr><th scope="col">次数</th><th scope="col">更新</th><th scope="col">查到</th></tr></thead><tbody></tbody></table>
+<p class="small">更新时间跨两台时钟，服务端时间戳只有秒级精度。轮询间隔、队列、网络和时钟差都可能影响观察，无法单独推断服务器速度。</p></div></div>
+</details>
+</section>
+
+<section id="check" aria-labelledby="own">
+<p class="eyebrow">03　/　仅本地处理</p>
+<h2 id="own">复算自己的任务</h2>
+<div class="duo">
+<div>
+<p>两轮合用一个 CSV，每次计费的文本调用占一行。两边用同一套数字任务序号，重试也记上。请勿放真实身份标识、密钥或提示词。</p>
+<p>页面加载后不主动联网，可先保存网页再断网打开。离开前可点清除。下载和打印包含金额及合格率，请妥善保管。</p>
+<div class="bar"><button id="template">下载示例 CSV</button><button id="try">载入示例</button></div>
+</div>
+<div class="drop">
+<label for="file">选择配对 CSV</label>
+<input id="file" type="file" accept=".csv,text/csv">
+<p class="small">4 MB · 10 万行 · UTF-8。不含引号、空格、公式或多余列。无法识别两边一起漏掉的任务或没有记下的费用。</p>
+<button id="clear" class="link">清除本地结果</button>
+</div></div>
+<details open><summary>字段和重试规则</summary>
+<code>run,task,attempt,elapsed_ms,input,cached,output,thinking,ok</code>
+<ul><li>run 填 before 或 after，task 用正整数。每个任务的 attempt 从 1 连续递增。elapsed_ms 是从任务开始算起的毫秒，含等待和重试，不能倒退。ok 为 1 即通过，之后不能再试，未通过填 0。刚好踩线也合格。</li>
+<li>每次调用都填已知 token 数。input 包含 cached，output 不含 thinking。保留迟到记录。工具、并行重试、批量和特殊价要分开处理。拖动仅重算合格数，未模拟取消请求。</li>
+<li>测试前写下验收条件和期限，固定任务并另外保存实际模型版本。真正改变超时及重试策略需要重测。</li></ul>
+<p><a href="https://github.com/tryu-ai/same-total/blob/main/tokens/switch/README.zh.md">本地转换用量元数据</a> · <a href="https://tryu-ai.github.io/one-more-number/zh/lab/#score">另测一套 144 题推理任务</a></p>
+</details></section>
+<section id="when" aria-labelledby="policy">
+<p class="eyebrow">04　/　适用范围</p>
+<h2 id="policy">12 月 15 日，变的是什么？</h2>
+<div class="duo"><div>
+<h3>原价相同，路由改变</h3>
+<p>按 Google 公告，2026 年 12 月 15 日起，gemini-4-argon 请求自动路由至 gemini-4-carbon。请保留旧记录，核验实际模型版本、思考档位、输出上限、重试与超时设置。之后只看请求名称已无法识别旧模型。</p>
+<p>两款模型的优惠期都在 11 月 30 日结束。这里每百万 token 按普通输入 4 美元、缓存读取 0.20 美元、含思考的输出 20 美元计算。2027 年 1 月 12 日另有缓存写入规则变化。</p>
+<p class="refs"><a href="https://ai.google.dev/gemini-api/docs/changelog">公告</a> · <a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon">迁移</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">价格</a> · <a href="https://ai.google.dev/gemini-api/docs/caching">缓存</a></p>
+</div><div>
+<h3>一题不足以排名</h3>
+<p>11 月 10 日，gnana70 以高思考档做了十次后台调用。我们独立求解并核验十份答案，按 12 月的价格复算记录中的用量。同一道题重复多次，不能当成五组独立任务。</p>
+<p>本题 Carbon 的中位时间更短。Plotly 的 43 道数据分析题中，Carbon 的中位时间为 93 秒，Argon 为 23 秒。两组任务和运行条件不同，也不能从中位数还原按时合格数。</p>
+<p class="refs"><a href="https://github.com/gnana70/gemini-4-carbon-sudoku-test/tree/2bcf78f8a0d7dab5d4dc1fffb2ca9487533e0492">gnana70 · MIT</a> · <a href="https://plotly.com/blog/gemini-4-carbon-plotly-data-analytics-bench/">Plotly</a> · <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/switch/README.zh.md">复算与局限</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap row"><span>独立研究 · 2026.12.14</span><a href="../../zh/index.html">千问迁移</a><a href="../../week/zh/index.html">账号周成本</a></div></footer>
+<section id="sheet" hidden aria-label="打印汇总"></section>
+<script>'use strict';
+const ledger = (() => {
+  "use strict";
+  const header = "run,task,attempt,elapsed_ms,input,cached,output,thinking,ok";
+  const names = header.split(",");
+  const sides = ["before", "after"];
+  const limits = [[1,99999999],[1,1000],[0,86400000],[1,2000000],
+                  [0,2000000],[0,2000000],[0,2000000],[0,1]];
+  const fail = code => { throw new Error(code); };
+  function parse(text) {
+    if (text.length > 4000000) fail("size");
+    const lines = text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").split("\n");
+    if (lines[lines.length-1] === "") lines.pop();
+    if (lines.shift() !== header) fail("header");
+    if (lines.length < 2 || lines.length > 100000) fail("size");
+    const entries = [];
+    const tasks = [new Map(), new Map()];
+    for (const line of lines) {
+      if (line.length > 128 || !/^(?:before|after)(?:,(?:0|[1-9][0-9]{0,7})){8}$/.test(line)) fail("shape");
+      const parts = line.split(",");
+      const col = sides.indexOf(parts[0]);
+      const r = {run: parts[0]};
+      for(let j=1;j<names.length;j++){
+        const v = Number(parts[j]);
+        if(v < limits[j-1][0] || v > limits[j-1][1]) fail("range");
+        r[names[j]] = v;
+      }
+      if(r.cached > r.input || (r.ok && !r.output)) fail("range");
+      const prev = tasks[col].get(r.task);
+      if(r.attempt !== 1+(prev?.attempt || 0) ||
+         (prev && (prev.ok || prev.elapsed_ms > r.elapsed_ms))) fail("chain");
+      tasks[col].set(r.task,r);
+      entries.push(r);
+    }
+    if(tasks[0].size !== tasks[1].size ||
+       [...tasks[0].keys()].some(id=>!tasks[1].has(id))) fail("pairs");
+    return entries;
+  }
+
+  function totals(records, clock) {
+    return sides.map(run=>{
+      let total_units=0,thinking_units=0,attempts=0;
+      const tasks = new Map();
+      for (const r of records) {
+        if(r.run !== run) continue;
+        total_units += 40*(r.input-(r.cached||0))+2*(r.cached||0)+200*(r.output+r.thinking);
+        thinking_units += 200*r.thinking;
+        attempts++;
+        tasks.set(r.task,r.ok?r[clock]:Infinity);
+      }
+      const times = [...tasks.values()].filter(Number.isFinite).sort((a,b)=>a-b);
+      return {tasks:tasks.size, attempts,total_units,thinking_units,accepted:times.length,times,byId:tasks};
+    });
+  }
+  function count(times,cut){
+    let low=0, high=times.length;
+    while(low<high){
+      const i=(low+high)>>>1;
+      if(times[i]<=cut) low=i+1;
+      else high=i;
+    }
+    return low;
+  }
+  function compare(t,ms,paired){
+    const info={deadline_ms:ms,currency:"USD",price_basis:"Gemini 4 Argon/Carbon Standard, 2026-12-14",cost_scale:10000000};
+    for (const [i,k] of sides.entries()) {
+      const {times,byId,...data}=t[i];
+      info[k]={...data,delivered:count(times,ms)};
+    }
+    const a=info.before, b=info.after;
+    if(paired){
+      let both=0;
+      for(const [id,time] of t[0].byId) if(time<=ms && t[1].byId.get(id)<=ms) both++;
+      info.both=both;
+      info.before_only=a.delivered-both;
+      info.after_only=b.delivered-both;
+      info.neither=a.tasks-(a.delivered+b.delivered-both);
+    }
+    const old=BigInt(a.total_units),now=BigInt(b.total_units);
+    info.after_needed_to_match_unit_cost=a.delivered ? Number((now*BigInt(a.delivered)+old-1n)/old) : null;
+    return info;
+  }
+  return {parse,totals,compare,count};
+})();
+const ZH = true;
+const TRACE = [{"run":"before","task":1,"update_ms":492600,"elapsed_ms":503100,"input":33090,"output":94,"thinking":49065,"ok":1,"usd_micros":1115540},{"run":"before","task":2,"update_ms":381800,"elapsed_ms":388100,"input":33086,"output":94,"thinking":39146,"ok":1,"usd_micros":917144},{"run":"before","task":3,"update_ms":810200,"elapsed_ms":851900,"input":91020,"output":94,"thinking":60029,"ok":1,"usd_micros":1566540},{"run":"before","task":4,"update_ms":551300,"elapsed_ms":562800,"input":33092,"output":94,"thinking":50188,"ok":1,"usd_micros":1138008},{"run":"before","task":5,"update_ms":401900,"elapsed_ms":414000,"input":33085,"output":94,"thinking":41373,"ok":1,"usd_micros":961680},{"run":"after","task":1,"update_ms":389600,"elapsed_ms":414800,"input":33091,"output":94,"thinking":43067,"ok":1,"usd_micros":995584},{"run":"after","task":2,"update_ms":380500,"elapsed_ms":387800,"input":33090,"output":94,"thinking":41189,"ok":1,"usd_micros":958020},{"run":"after","task":3,"update_ms":394200,"elapsed_ms":403800,"input":33088,"output":94,"thinking":41413,"ok":1,"usd_micros":962492},{"run":"after","task":4,"update_ms":485400,"elapsed_ms":497700,"input":33087,"output":94,"thinking":51608,"ok":1,"usd_micros":1166388},{"run":"after","task":5,"update_ms":575300,"elapsed_ms":583000,"input":90243,"output":94,"thinking":57006,"ok":1,"usd_micros":1502972}];
+const DEMO = "run,task,attempt,elapsed_ms,input,cached,output,thinking,ok\nbefore,1,1,5600,8192,4096,650,600,1\nbefore,2,1,4900,5200,0,340,358,1\nbefore,3,1,6300,10000,0,800,1700,1\nbefore,4,1,17000,7800,0,100,2250,0\nbefore,5,1,24500,6130,4096,600,2048,1\nbefore,6,1,8200,8200,0,340,199,1\nafter,1,1,4500,8192,4096,530,500,1\nafter,2,1,7900,5200,0,180,1200,0\nafter,2,2,19600,5300,4096,380,1400,1\nafter,3,1,6500,10000,8192,700,790,1\nafter,4,1,9200,7800,0,530,910,1\nafter,5,1,11900,6130,4096,490,1090,1\nafter,6,1,13400,8200,0,403,1200,1";
+(() => {
+  const $ = id => document.getElementById(id);
+  const T = (en,zh) => ZH?zh:en;
+  const put = (id,s) => $(id).textContent=s;
+  const fmt = x=>x.toLocaleString(ZH?"zh-CN":"en-US");
+  const usd = n => "$"+n.toFixed(n>=1?4:7);
+  const secs = ms=>fmt(ms/1000)+T(" s"," 秒");
+  const el = (name,txt="")=>{const x=document.createElement(name); x.textContent=txt; return x;};
+  let state="trace", method="elapsed_ms", t, report, cut=400000, ticket=0;
+  const range=$("seconds"), file=$("file"), exact=$("ms");
+  const trace={elapsed_ms:ledger.totals(TRACE,"elapsed_ms"),update_ms:ledger.totals(TRACE,"update_ms")};
+  const labels = ()=>state==="trace"?["Argon","Carbon"]:[T("Before","切换前"),T("After","切换后")];
+  const badge = ()=> state==="trace"?T("One puzzle · 10 runs","一题 · 十次作答"): state==="demo"?T("Invented example","虚构样本"):T("Your local CSV","本地 CSV");
+  const clockLabel = ()=>state==="trace"?(method==="elapsed_ms"?T("First observed","首次查到"):T("Server update","服务端更新")):T("Task elapsed time","任务累计耗时");
+  const info = ()=>badge()+"　/　"+clockLabel()+" ≤ "+secs(cut);
+  const percent = (a,b)=>(100*a/b).toFixed(2)+"%";
+  const sign = n=>n>0?"+":n<0?"−":"";
+  const drift = (a,b)=>sign(b-a)+percent(Math.abs(b-a),a);
+  const err = {
+    size:T("Use at most 4 MB and 2 to 100,000 data rows.","上限 4 MB，需 2 到 10 万行数据。"),
+    header:T("Use the exact nine-column header in the example.","请使用示例中的九列表头和顺序。"),
+    shape:T("Use before or after and eight unsigned decimal integers. No spaces, blank rows or padded zeros.","每行填 before 或 after 和八个非负整数，去掉空格、空行和前导零。"),
+    range:T("Check limits, accepted outputs and cached counts.","请核对数值范围、合格回答的输出和命中数。"),
+    chain:T("Check retry numbers, cumulative times and attempts after acceptance.","请核对重试编号、累计耗时，合格后不能再试。"),
+    pairs:T("Both sides must have exactly the same task numbers.","两轮必须使用完全相同的任务序号。"),
+    io:T("Cannot read this UTF-8 file.","无法读取，请核对 UTF-8 编码。"),
+    time:T("Use an integer cutoff of 1 to 86,400,000 ms.","请输入 1 到 86,400,000 的整数毫秒。")
+  };
+
+  function marks(d,i) {
+    const n=$(`marks${i}`);
+    n.replaceChildren();
+    if(d.tasks<=12){
+      for(let j=0;j<d.tasks;j++){
+        const dot=el("span");
+        dot.className=j<d.delivered?"done":j<d.accepted?"late":"failed";
+        n.append(dot);
+      }
+    }else{
+      for (const [c,v] of [["done",d.delivered],["late",d.accepted-d.delivered],["failed",d.tasks-d.accepted]]){
+        if(!v)continue;
+        const dot=el("span");dot.className=c;dot.style.flex=String(v);
+        n.append(dot);
+      }
+    }
+  }
+
+  function warnings(problem){
+    const valid=!problem;
+    $("error").hidden=valid;
+    put("error",valid?"":problem);
+    for(const id of ["save","print"])$(id).disabled=!valid;
+    $("sheet").replaceChildren();
+    put("won","");put("lost","");
+    $("cases").hidden=true;
+    $("link").hidden=true;
+    $("link").removeAttribute("href");
+    if(valid)return;
+    report=null;
+    for (const k of ["num","answer","clocknote","caption","basis","match","overlap","live"])put(k,"");
+    for (const k of ["del","unit","pass","label","marks"])for(const i of [0,1])put(k+i,"—");
+    for (const n of document.querySelectorAll(".report td"))n.textContent="—";
+  }
+  function draw(){
+    if(!t)return;
+    warnings("");
+    const names=labels(),paired=state!=="trace";
+    report=ledger.compare(t,cut,paired);
+    const a=report.before,b=report.after;
+    if(state!=="local"){
+      const slug=state==="demo"?"demo-"+cut:(method==="elapsed_ms"?"poll-":"update-")+cut/1000;
+      $("link").href="#"+slug;
+      $("link").hidden=false;
+    }
+    if(paired && (report.before_only||report.after_only)){
+      $("cases").hidden=false;
+      const lost=[],won=[];
+      for(const [id,ms] of t[0].byId){
+        const hit=ms<=cut,other=t[1].byId.get(id)<=cut;
+        if(hit&&!other&&lost.length<50)lost.push(id);
+        if(other&&!hit&&won.length<50)won.push(id);
+      }
+      put("lost",T("Lost · ","丢掉　")+(lost.join(", ")||"—"));
+      put("won",T("Gained · ","补回　")+(won.join(", ")||"—"));
+    }else $("cases").open=false;
+    put("num",secs(cut));
+    range.value=paired?cut:cut/1000;
+    range.setAttribute("aria-valuetext",secs(cut));
+    for (const n of document.querySelectorAll("[data-time]"))n.setAttribute("aria-pressed",String(+n.dataset.time===cut));
+    for (const n of document.querySelectorAll("[data-clock]"))n.setAttribute("aria-pressed",String(n.dataset.clock===method));
+    for (const [i,d] of [a,b].entries()){
+      const unit=d.delivered?usd(d.total_units/10000000/d.delivered):"—";
+      put("side"+i,names[i]);put("col"+i,names[i]);
+      put("pass"+i,T(`${fmt(d.accepted)} passed`,`合格 ${fmt(d.accepted)}`));
+      const del=$("del"+i);
+      del.replaceChildren(el("span",fmt(d.delivered)),el("small"," / "+fmt(d.tasks)));
+      if(d.tasks>=100)del.classList.add("compact");else del.classList.remove("compact");
+      put("label"+i,T("accepted on time","按时合格"));
+      marks(d,i);
+      put("unit"+i,unit);
+      put("tasks"+i,fmt(d.tasks)); put("attempts"+i,fmt(d.attempts));
+      put("sum"+i,usd(d.total_units/10000000));
+      put("share"+i,percent(d.thinking_units,d.total_units));
+      put("ok"+i,fmt(d.accepted));put("late"+i,fmt(d.accepted-d.delivered));
+      put("fails"+i,fmt(d.tasks-d.accepted));put("hit"+i,fmt(d.delivered));
+      put("mean"+i,unit);
+    }
+    put("caption",info());
+    const diff=drift(a.total_units,b.total_units);
+    const per=a.delivered&&b.delivered?drift(a.total_units/a.delivered,b.total_units/b.delivered):"—";
+    const money=T(`Total ${diff} · Cost / on time ${per}`,`总费用 ${diff}　每次按时合格成本 ${per}`);
+    if(!paired){
+      const count=k=>trace[k].map(s=>ledger.count(s.times,cut));
+      const [x,y]=count("update_ms"),[u,v]=count("elapsed_ms");
+      put("answer",T(`Updated by cutoff　${x} vs ${y}　→　Observed　${u} vs ${v}`,`按更新算　${x} 比 ${y}　→　按查到算　${u} 比 ${v}`));
+      put("clocknote",method==="elapsed_ms"?T("Counts when the polling program first saw a finished result.","用轮询程序第一次拿到完整结果的时间。"):T("Server timestamp, measured from client submission. Clock offsets can matter.","由提交算到服务端更新，可能受机器时钟差影响。"));
+      put("basis",T("Real public runs, November 10, 2026. The 400 s example was chosen afterwards. All ten passed eventually. See the full sweep below.","2026 年 11 月 10 日公开实测。十次最终都答对。400 秒是事后挑的例子，完整区间见下。"));
+      put("overlap",money);
+      updateTrails();
+    } else {
+      put("answer",money);
+      put("clocknote",T("A result counts only when accepted by the cutoff. Costs stay fixed.","只计期限内合格的任务，所有已发生的调用费用保持不变。"));
+      put("basis",T("Each colored segment is an on-time result. Stripes show accepted late results. An empty segment means failure. Above 12 tasks, lengths show proportions.","实色为按时合格，斜线为合格但迟到，空白为未通过。超过 12 个任务时改按比例展示。"));
+      put("overlap",T(`On time on both sides ${fmt(report.both)} · Lost ${fmt(report.before_only)} · Gained ${fmt(report.after_only)} · Neither ${fmt(report.neither)}`,
+          `两轮都按时合格 ${fmt(report.both)}　丢掉 ${fmt(report.before_only)}　补回 ${fmt(report.after_only)}　两轮都没赶上 ${fmt(report.neither)}`));
+    }
+    const need=report.after_needed_to_match_unit_cost;
+    let note=need===null?T("No on-time result in the first group. Unit costs cannot be compared.","第一组没有按时合格的结果，无法比较单位成本。"):
+       T(`At this spend, ${names[1]} needs ${fmt(need)} on-time passes to match or beat ${names[0]} on unit cost.`,
+         `保持这批费用，${names[1]}至少要按时合格 ${fmt(need)} 次，单位成本才不高于${names[0]}。`);
+    if(need!==null && need>b.accepted)note+=" "+T("Even all its accepted results would fall short.","即使所有已合格结果都赶上，也不够。");
+    else if(need && need>b.delivered)note+=" "+T(`Short by ${fmt(need-b.delivered)}.`,`当前还差 ${fmt(need-b.delivered)} 次。`);
+    put("match",note);
+    put("live",info()+T(`. ${a.delivered} vs ${b.delivered}.`,`。按时合格 ${a.delivered} 比 ${b.delivered}。`));
+  }
+
+  function start(mode,records,focus=true){
+    ticket++;
+    $("cases").open=false;
+    state=mode;method="elapsed_ms";file.value="";
+    const paired=mode!=="trace";
+    t=paired?ledger.totals(records,"elapsed_ms"):trace[method];
+    $("timeline").hidden=paired;$("clock").hidden=paired;
+    $("precise").hidden=!paired;
+    $("reset").hidden=!paired;$("demo").hidden=mode==="demo";
+    put("title",paired?T("How many tasks made it?", "多少任务按时交付？"):T("Five correct. How many on time?","五次都答对，几次赶得上？"));
+    put("lead",paired?T("Move the deadline. Compare accepted work per dollar, with all billed attempts included.","移动交付线，看每次按时合格要花多少钱。包含所有已计费的调用。"):T("One Sudoku, five tries per model. Move the cutoff. Then switch clocks.","同一道数独，每款模型各试五次。移动交付线，再换一种计时方式。"));
+    put("kind",badge());put("tag",paired?T("Paired","配对"):T("Unpaired","不配对"));
+    const max=paired?records.reduce((m,r)=>Math.max(m,r.elapsed_ms),1):900000;
+    cut=paired?(mode==="demo"?10000:max):400000;
+    range.min=paired?1:350; range.max=paired?Math.max(1000,max):900;
+    put("low",secs(paired?1:350000));put("high",secs(paired?+range.max:900000));
+    exact.value=paired?String(cut):"";
+    $("presets").replaceChildren();
+    const prefs=!paired?[390000,400000,420000,600000,900000]:mode==="demo"?[10000,12000,20000,max]:[Math.max(1,Math.floor(max/2)),max];
+    for(const ms of new Set(prefs)){
+      const n=el("button",secs(ms));n.dataset.time=ms;
+      n.onclick=()=>{cut=ms;exact.value=ms;draw();};
+      $("presets").append(n);
+    }
+    draw();
+    if (focus)goTop();
+  }
+  function goTop(){
+    $("play").scrollIntoView({block:"start"});
+    range.focus({preventScroll:true});
+  }
+  function loadDemo(){start("demo",ledger.parse(DEMO));}
+  $("demo").onclick=$("try").onclick=loadDemo;
+  $("clear").onclick=$("reset").onclick=()=>start("trace");
+  for (const n of document.querySelectorAll("[data-clock]"))n.onclick=()=>{
+    if(state!=="trace")return;
+    method=n.dataset.clock;t=trace[method];draw();
+  };
+  range.oninput=()=>{cut=+range.value*(state==="trace"?1000:1);exact.value=cut;draw();};
+  exact.oninput=()=>{
+    if(state==="trace")return;
+    if(!/^[1-9][0-9]{0,7}$/.test(exact.value)||+exact.value>86400000){warnings(err.time);return;}
+    cut=+exact.value;
+    if(+range.max<cut){range.max=cut;put("high",secs(cut));}
+    draw();
+  };
+
+file.onchange=async()=>{
+    const input=file.files[0]; if(!input)return;
+    const stamp=++ticket;
+    t=null;warnings(T("Reading locally…","正在本机读取…"));
+    try{
+      if(input.size>4000000)throw new Error("size");
+      const raw=new TextDecoder("utf-8",{fatal:true}).decode(await input.arrayBuffer());
+      if(stamp!==ticket)return;
+      start("local",ledger.parse(raw));
+    }catch(e){
+      if(stamp!==ticket)return;
+      start("trace",null,false);
+      warnings((Object.hasOwn(err,e.message)?err[e.message]:err.io)+" "+T("No data imported. Change the cutoff to return to the puzzle.","未导入，移动交付线可回到数独。"));
+      goTop();
+    }
+  };
+  function download(text,mime,name){
+    const url=URL.createObjectURL(new Blob([text],{type:mime}));
+    const a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  $("template").onclick=()=>download(DEMO+"\n","text/csv;charset=utf-8","paired-attempts.csv");
+  $("save").onclick=()=>{
+    if(!report)return;
+    const out={...report,source:state,paired:state!=="trace",clock:method,
+       labels:state==="trace"?["Argon","Carbon"]:["before","after"],
+       scope:"Text only. Includes all recorded attempts. No January cache-write premium."};
+    download(JSON.stringify(out,null,2)+"\n","application/json","deadline-summary.json");
+  };
+
+  function sheet(){
+    const page=$("sheet");page.replaceChildren();
+    if(!report)return;
+    const note=el("p",info());
+    const remit=el("p",T("Same cost basis across all calls. USD per million tokens: input 4, cached input 0.20, output including thought 20. No tool fees. Reclassification, not a rerun.","计入整批调用。每百万 token 美元原价为输入 4、命中 0.20、含思考输出 20。未含工具费用。调节交付线只重分类。"));
+    const caution=el("p",state==="trace"?T("One public Sudoku repeated. 400 s chosen afterwards. Server timing crosses two clocks. Source gnana70, MIT.","一题重复作答，400 秒为事后举例，更新口径跨两台时钟。来源 gnana70，MIT。"):T("Confirm identical tasks, acceptance rules, versions and all retries before using results.","请核对任务、验收、实际版本和全部重试。"));
+    const table=document.querySelector(".report").cloneNode(true);
+    for(const node of table.querySelectorAll("[id]"))node.removeAttribute("id");
+    page.append(el("h2",T("Deadline · Gemini 4","交付线 · Gemini 4")),note,table,
+      el("p",$("match").textContent),el("p",$("overlap").textContent),remit,caution,
+      el("p","tryu-ai.github.io/same-total/tokens/switch/　·　2026.12.14"));
+  }
+  addEventListener("beforeprint",sheet);
+  addEventListener("afterprint",()=>$("sheet").replaceChildren());
+  $("print").onclick=()=>{if(report){sheet();window.print();}};
+
+  const xPct=ms=>(ms-350000)*100/550000;
+  function initTrails(){
+    const box=$("trails");
+    const body=$("ten").querySelector("tbody");
+    for (const r of TRACE){
+      const name=(r.run==="before"?"Argon":"Carbon")+" "+r.task;
+      const tr=el("tr"),th=el("th",name);th.scope="row";
+      tr.append(th,el("td",(r.update_ms/1000).toFixed(1)),el("td",(r.elapsed_ms/1000).toFixed(1)));
+      body.append(tr);
+      const row=el("div");row.className="track "+r.run;
+      const rail=el("div"), bar=el("span"), marker=el("b"),label=el("strong",name);
+      bar.style.left=xPct(r.update_ms)+"%";
+      bar.style.width=(xPct(r.elapsed_ms)-xPct(r.update_ms))+"%";
+      rail.append(bar,marker);
+      row.append(label,rail,el("small",secs(r.elapsed_ms)));
+      box.append(row);
+    }
+    const axis=el("div");axis.className="axis";
+    for(const ms of [350000,500000,700000,900000]){
+      const a=el("small",secs(ms));a.style.left=xPct(ms)+"%";axis.append(a);
+    }
+    box.append(axis);
+  }
+  function updateTrails(){
+    const rows=$("trails").querySelectorAll(".track");
+    rows.forEach((row,i)=>{
+      const r=TRACE[i];
+      row.querySelector("b").style.left=xPct(cut)+"%";
+      row.querySelector("small").textContent=(r[method]<=cut?"✓ ":"")+secs(r[method]);
+    });
+  }
+
+  function jump(){
+    const m=/^#(demo|poll|update)-([1-9][0-9]{0,7})$/.exec(location.hash);
+    if(!m||state==="local")return;
+    const value=+m[2];
+    if(m[1]==="demo" && value<=86400000){
+      start("demo",ledger.parse(DEMO),false); exact.value=value; exact.oninput();
+    }else if(m[1]!=="demo"&&value>=350&&value<=900){
+      start("trace",null,false);
+      method=m[1]==="update"?"update_ms":"elapsed_ms"; t=trace[method];
+      cut=value*1000;draw();
+    }
+  }
+  initTrails();
+  start("trace",null,false);
+  jump();
+  addEventListener("hashchange",jump);
+  addEventListener("pagehide",()=>{if(state==="local")start("trace",null,false);});
+})();</script>
+</body></html>

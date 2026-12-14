@@ -67,3 +67,20 @@ https://help.aliyun.com/zh/model-studio/qwen-plus
 https://help.aliyun.com/zh/model-studio/qwen3-7-plus
 https://help.aliyun.com/zh/model-studio/context-cache
 All marks belong to their respective owners.
+
+Deadline (tokens/switch/)
+The Sudoku observations derive from the November 10, 2026 experiment by
+gnana70, Copyright (c) 2026 gnana70. MIT License, see tokens/switch/LICENSE-source.
+https://github.com/gnana70/gemini-4-carbon-sudoku-test/tree/2bcf78f8a0d7dab5d4dc1fffb2ca9487533e0492
+Independent solution checks, time comparisons, December price conversions
+and visualizations by tryu-ai. The separate six-task example is invented.
+Service dates, text rates and field definitions checked December 14, 2026
+against the Gemini Developer API documentation. Prices are subject to change.
+https://ai.google.dev/gemini-api/docs/changelog
+https://ai.google.dev/gemini-api/docs/pricing
+https://ai.google.dev/gemini-api/docs/caching
+https://ai.google.dev/api/interactions
+https://ai.google.dev/api/generate-content
+The Plotly analytics comparison is a separate published observation.
+https://plotly.com/blog/gemini-4-carbon-plotly-data-analytics-bench/
+No provider, author or third-party endorsement is implied.
