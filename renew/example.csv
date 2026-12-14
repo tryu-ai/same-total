@@ -1,0 +1,9 @@
+unit,arm,sales,refunds,variable_costs,fees
+A01,T,30,5,15,2
+A02,T,0,0,0,0
+A03,T,0,0,1,0
+A04,T,10,10,2,0
+B01,C,17,0,6,0
+B02,C,9,2,4,0
+B03,C,0,0,0,0
+B04,C,0,0,0,0

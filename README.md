@@ -4,6 +4,8 @@
 
 [Play four rounds](https://tryu-ai.github.io/same-total/#en) · [Check two CSVs](https://tryu-ai.github.io/same-total/#check-en) · [Explore 100M synthetic rows](https://tryu-ai.github.io/same-total/#study-en) · [中文](README.zh.md)
 
+**[Before you renew](https://tryu-ai.github.io/same-total/renew/)**　Both totals say 350. Find the two rows that differ, switch to post-refund fees, then check the extra sales needed to break even. Print a review offline. [Methods](renew/README.md)
+
 [![Two payout exports, equal totals but one transaction ID changes](preview.png)](https://tryu-ai.github.io/same-total/)
 
 ## Try it first

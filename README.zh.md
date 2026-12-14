@@ -4,6 +4,8 @@
 
 [四道找不同](https://tryu-ai.github.io/same-total/#zh) · [核对两份表](https://tryu-ai.github.io/same-total/#check-zh) · [一亿笔合成实验](https://tryu-ai.github.io/same-total/#study-zh) · [English](README.md)
 
+**[续费前，先对账](https://tryu-ai.github.io/same-total/renew/zh/)**　实收分成合计都是 350，为什么有两笔不同？换成退款后计费，再算需要多少新增销售额。可在本地打印复核单。[方法与边界](renew/README.zh.md)
+
 ## 先试虚构样本
 
 把 [index.html](https://raw.githubusercontent.com/tryu-ai/same-total/main/index.html) 另存到本机，用现代浏览器打开，可断网运行。无需注册和上传。比较[样本 A](example-a.csv) 与[样本 B](example-b.csv)，六个批次与币种组合里，四组的合计和笔数都相同，逐笔看却不同。有两笔同额交易交换了结算批次，即使按流水号跨批汇总也会漏掉。

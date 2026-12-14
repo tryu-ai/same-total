@@ -1,0 +1,1878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-/c5+c9pJAJtT7O5l9Gzr2Glr+F/ulqwHPw/h+Poi7A4='; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'; img-src data:">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="分成合计对得上，逐单可能还有差。核收费，算回本线，检查随机留出组。数据留在浏览器。">
+<title>Same Total · 分成账单对吗？还值得续费吗？</title>
+<link rel="canonical" href="https://tryu-ai.github.io/same-total/renew/zh/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/same-total/renew/">
+<link rel="alternate" hreflang="zh-CN" href="https://tryu-ai.github.io/same-total/renew/zh/">
+<meta name="theme-color" content="#f6f5f0">
+<meta property="og:title" content="Same Total · 分成账单对吗？还值得续费吗？">
+<meta property="og:type" content="website">
+<meta property="og:description" content="分成合计对得上，逐单可能还有差。核收费，算回本线，检查随机留出组。数据留在浏览器。">
+<meta property="og:url" content="https://tryu-ai.github.io/same-total/renew/zh/">
+<meta property="og:image" content="https://tryu-ai.github.io/same-total/renew/preview-zh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232244ad'/%3E%3Cpath d='M6 11h20M6 21h20M21 5L11 27' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>:root {
+  color-scheme: light;
+  --ink: #1a2538;
+  --muted: #526078;
+  --blue: #2349b0;
+  --bg: #f6f5f0;
+  --line: #dadde3;
+  --soft: #f3f6fb;
+  --paper: #fff;
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dt,
+dd,
+dl,
+fieldset,
+legend,
+ul {
+  margin: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+input,
+textarea {
+  min-width: 0;
+  border: 0;
+  display: block;
+  outline: 0;
+  background: white;
+  box-shadow: none;
+  width: 100%;
+  border-radius: 7px;
+}
+:focus-visible {
+  outline: 3px solid #b8591c;
+  outline-offset: 3px;
+}
+input:focus-visible {
+  outline: none;
+}
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--blue);
+}
+h2:focus {
+  outline: none;
+}
+button,
+.next {
+  border: none;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 17px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 1px 0 #0a1e540d;
+  text-decoration: none;
+  line-height: 1.35;
+}
+button:hover,
+.next:hover {
+  background: #163478;
+}
+.ghost,
+.chips button {
+  color: var(--ink);
+  border: 1px solid #bfc7d4;
+  background: #fff;
+}
+.ghost:hover,
+.chips button:hover {
+  background: #eef3ff;
+  color: var(--blue);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -10rem;
+  padding: 8px;
+  background: white;
+  z-index: 2;
+}
+.skip:focus {
+  top: 1rem;
+}
+[hidden],
+.live {
+  display: none !important;
+}
+.running .live {
+  display: block !important;
+}
+.wrap {
+  margin-inline: auto;
+  width: min(1090px, 92%);
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: #ffffffbd;
+}
+.top,
+.brand,
+.mast,
+.priv,
+.deck,
+.tools,
+.actions,
+.action,
+.chips,
+footer {
+  display: flex;
+  align-items: center;
+}
+.top {
+  min-height: 65px;
+  gap: 20px;
+  font-size: 14px;
+}
+.top a {
+  text-decoration: none;
+}
+.brand {
+  letter-spacing: -0.7px;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 760;
+  color: var(--ink);
+}
+.brand b {
+  background: var(--blue);
+  color: #fff;
+  border-radius: 8px;
+  font: 650 23px/33px Arial;
+  text-align: center;
+  width: 33px;
+}
+.trail {
+  margin: 0 auto 0 -6px;
+  padding-left: 15px;
+  border-left: 1px solid #bdc4d3;
+  color: var(--muted);
+}
+.lang,
+.source {
+  font-weight: 650;
+}
+.source {
+  color: var(--ink);
+}
+.mast {
+  padding: 32px 0 24px;
+  justify-content: space-between;
+  gap: 10px;
+}
+h1 {
+  font-size: clamp(33px, 4.5vw, 50px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+h1:lang(zh) {
+  letter-spacing: -0.035em;
+}
+.mast p,
+.intro {
+  color: var(--muted);
+  margin-top: 7px;
+}
+.priv {
+  font-size: 13px;
+  color: #116343;
+  white-space: nowrap;
+  gap: 8px;
+  border: 1px solid #c3dacf;
+  background: #ebf6ee;
+  padding: 6px 13px;
+  border-radius: 50px;
+}
+.priv i {
+  display: block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #148057;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #bdc5d1;
+  scroll-margin-top: 12px;
+}
+nav a {
+  padding: 14px 4px;
+  text-align: center;
+  text-decoration: none;
+  color: #536079;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 680;
+  line-height: 1.4;
+}
+nav a[aria-current],
+nav a:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.deck {
+  justify-content: space-between;
+  padding: 27px 0 20px;
+  gap: 12px;
+}
+.micro {
+  display: none;
+}
+h2 {
+  font-size: clamp(23px, 2.5vw, 29px);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+}
+.intro {
+  font-size: 15px;
+  max-width: 53em;
+}
+.reset {
+  flex-shrink: 0;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+.pad,
+.receipt,
+.tinytable {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 2px 4px #10285205;
+}
+.tools {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.tag {
+  font-weight: 650;
+  color: #4b5870;
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 12px;
+  background: #edf0f5;
+  white-space: nowrap;
+}
+.choice {
+  border-radius: 9px;
+  display: flex;
+  background: #edeff4;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.choice label {
+  position: relative;
+  cursor: pointer;
+  width: 50%;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.choice span {
+  font-size: 14px;
+  text-align: center;
+  display: block;
+  padding: 8px 3px;
+  font-weight: 600;
+}
+.choice :checked + span {
+  background: #fff;
+  box-shadow: 0 1px 5px #2535551f;
+  color: var(--blue);
+  border-radius: 7px;
+}
+.choice :focus-visible + span {
+  outline: 2px solid var(--blue);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.field,
+.sheetlabel {
+  font-size: 14px;
+  font-weight: 620;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+.input,
+textarea {
+  border: 1px solid #a2afc1;
+  overflow: hidden;
+  box-shadow: 0 1px 2px #28365306;
+}
+.input {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.field input,
+textarea,
+.input b {
+  font:
+    500 17px/1.45 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.field input {
+  padding: 8px 10px;
+}
+.input b {
+  padding-right: 12px;
+  color: var(--muted);
+}
+.input:focus-within,
+textarea:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2546a324;
+  outline: none;
+}
+.input:has([aria-invalid="true"]),
+textarea[aria-invalid="true"] {
+  border-color: #b53824;
+}
+.sheetlabel {
+  margin-top: 17px;
+}
+.colnames {
+  color: var(--blue);
+  font-size: 13px;
+  margin: 1px 0 6px;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  padding: 10px 12px;
+  font-size: 16px;
+  min-height: 112px;
+  line-height: 1.55;
+  background: #f8fafc;
+  overflow: auto;
+  white-space: pre;
+}
+.hint,
+details,
+footer,
+.actions p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.hint,
+.note {
+  margin-top: 9px;
+}
+.action,
+.chips {
+  gap: 9px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+.action > * {
+  flex: auto;
+}
+.chips button {
+  flex: auto;
+  min-height: 39px;
+  padding: 7px 10px;
+}
+.chips [aria-pressed="true"] {
+  color: var(--blue);
+  background: #eef2ff;
+  border-color: var(--blue);
+}
+.rule {
+  border-top: 1px dashed #b3bbc6;
+  margin: 17px 0;
+}
+.error,
+.problems {
+  font-size: 14px;
+  color: #972d1f;
+  margin-top: 10px;
+}
+.problems {
+  padding-left: 1.1rem;
+}
+.receipt {
+  position: relative;
+  padding: 0 26px 30px;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 0;
+  box-shadow: 0 6px 12px #18284609;
+}
+.receipt::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto -1px -8px;
+  height: 9px;
+  background:
+    linear-gradient(-45deg, transparent 6px, #fff 6px) 0 0/18px 9px,
+    linear-gradient(45deg, transparent 6px, #fff 6px) 9px 0/18px 9px;
+  filter: drop-shadow(0 1px 0 #19284517);
+}
+.result {
+  color: var(--blue);
+  padding: 24px 26px 21px;
+  border-radius: 13px 13px 0 0;
+  margin: 0 -26px 15px;
+  background: #e8efff;
+}
+.result.warm {
+  color: #942d0b;
+  background: #ffeadc;
+}
+.result.green {
+  color: #13553e;
+  background: #dff1e9;
+}
+.result p {
+  font-size: 15px;
+  font-weight: 580;
+}
+.result strong {
+  display: block;
+  font-size: clamp(31px, 4vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1.28;
+  font-weight: 720;
+  margin: 2px 0;
+}
+.result .tight {
+  font-size: clamp(20px, 2.5vw, 30px);
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 15px;
+}
+.item dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+.item dt {
+  color: #40516a;
+}
+.item.strong {
+  padding: 13px 0;
+  font-size: 17px;
+}
+.item.strong dt,
+.item.strong dd {
+  color: var(--ink);
+  font-weight: 700;
+}
+.receipt .note {
+  margin-top: 14px;
+}
+.note,
+.story p,
+#from-fees {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.placeholder {
+  font-size: 19px;
+  font-weight: 700;
+  padding-top: 24px;
+}
+.next {
+  margin-top: 20px;
+  width: 100%;
+}
+.meter {
+  height: 10px;
+  border-radius: 5px;
+  position: relative;
+  background: #e5e7ec;
+  margin: 26px 0 16px;
+}
+.meter div {
+  height: 100%;
+  background: var(--blue);
+  border-radius: inherit;
+}
+.meter i {
+  position: absolute;
+  height: 22px;
+  width: 3px;
+  top: -6px;
+  background: #132033;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px #fff;
+}
+fieldset,
+legend {
+  border: 0;
+  padding: 0;
+}
+fieldset {
+  min-width: 0;
+  margin: 16px 0;
+  border-top: 1px solid var(--line);
+}
+legend {
+  padding-right: 12px;
+  font-size: 15px;
+  font-weight: 690;
+  line-height: 1.3;
+}
+fieldset .grid {
+  margin-top: 12px;
+}
+#p-split .field {
+  font-size: 13px;
+}
+#p-split .field input {
+  font-size: 16px;
+}
+.checks {
+  margin-bottom: 0;
+}
+.tick {
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 11px;
+}
+.tick input {
+  accent-color: var(--blue);
+  flex-shrink: 0;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+#from-fees {
+  margin: 0 0 15px;
+  background: #edf2ff;
+  color: var(--blue);
+  padding: 8px 11px;
+}
+.tinytable {
+  margin-top: 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 12px;
+  font-size: 15px;
+}
+td,
+th {
+  text-align: right;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child {
+  text-align: left;
+  width: 15%;
+}
+th {
+  font-size: 13px;
+}
+td:last-child {
+  font-weight: 620;
+}
+details {
+  margin-top: 24px;
+  line-height: 1.75;
+  padding: 0 1px;
+}
+summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 640;
+  color: var(--blue);
+}
+details p,
+.story p {
+  margin-top: 9px;
+  max-width: 76ch;
+}
+.actions {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #cad0d8;
+}
+.story {
+  max-width: 815px;
+  padding: 27px 0 40px;
+}
+.story h2 {
+  font-size: 21px;
+}
+.story p {
+  font-size: 15px;
+}
+.story p + h2 {
+  margin-top: 23px;
+}
+footer {
+  gap: 7px 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid #cad0d8;
+  padding: 18px 0 32px;
+}
+footer span {
+  margin-left: auto;
+}
+
+@media screen and (min-width: 830px) and (min-height: 700px) {
+  .receipt {
+    position: sticky;
+    top: 14px;
+  }
+}
+@media screen and (max-width: 830px) {
+  .wrap {
+    width: min(620px, 91%);
+  }
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .receipt {
+    order: -1;
+    margin-bottom: 10px;
+  }
+  .result {
+    margin-bottom: 8px;
+  }
+  .item {
+    padding: 6px 0;
+  }
+  .mast {
+    padding: 22px 0 14px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .priv {
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+  .deck {
+    padding: 21px 0 16px;
+    align-items: flex-start;
+    flex-direction: column;
+    position: relative;
+  }
+  .deck h2 {
+    padding-right: 106px;
+  }
+  .reset {
+    position: absolute;
+    right: 0;
+    top: 17px;
+    font-size: 13px;
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+  .intro,
+  .mast p {
+    font-size: 14px;
+  }
+  .deck .intro {
+    margin-top: 12px;
+  }
+  .top {
+    min-height: 56px;
+    gap: 14px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+  footer span {
+    margin: 0;
+  }
+}
+@media screen and (max-width: 530px) {
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .brand b {
+    width: 29px;
+    line-height: 29px;
+  }
+  .trail {
+    display: none;
+  }
+  .lang {
+    margin-left: auto;
+  }
+  .mast p {
+    margin-top: 6px;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 11px 0;
+  }
+  .pad,
+  .tinytable {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .receipt {
+    padding: 0 16px 18px;
+  }
+  .result {
+    margin: 0 -16px 7px;
+    padding: 17px 16px 15px;
+  }
+  .result strong {
+    font-size: 37px;
+  }
+  .result .tight {
+    font-size: 22px;
+  }
+  .result p,
+  .item,
+  .tick {
+    font-size: 14px;
+  }
+  .item.strong {
+    font-size: 15px;
+    padding: 9px 0;
+  }
+  .receipt .note {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .grid,
+  .chips,
+  .action {
+    gap: 10px;
+  }
+  .field {
+    font-size: 13px;
+  }
+  .field input {
+    font-size: 16px;
+    padding: 6px;
+  }
+  .trio {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trio .field:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .field .input b {
+    font-size: 14px;
+    padding-right: 8px;
+  }
+  .actions button {
+    flex: auto;
+  }
+  .intro {
+    font-size: 13px;
+  }
+  .next {
+    margin-top: 13px;
+  }
+  .choices span {
+    font-size: 12px;
+  }
+  table {
+    font-size: 13px;
+  }
+  th {
+    font-size: 12px;
+  }
+  td,
+  th {
+    padding: 6px 2px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .actions button {
+    min-height: 44px;
+  }
+}
+@media screen and (max-width: 360px) {
+  .chips button {
+    padding-inline: 8px;
+  }
+  nav a {
+    font-size: 12px;
+  }
+  .deck h2 {
+    font-size: 19px;
+  }
+}
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  :root {
+    background: #fff;
+    color: black;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .top {
+    min-height: 36px;
+  }
+  .top > a:not(.brand),
+  .priv,
+  .mast p,
+  .mast,
+  nav,
+  .actions,
+  .action,
+  .chips,
+  .skip,
+  button,
+  .next,
+  details,
+  .story,
+  footer a,
+  .deck .intro,
+  .hint,
+  .sheetlabel,
+  .colnames,
+  textarea {
+    display: none !important;
+  }
+  .trail {
+    display: block;
+  }
+  .brand {
+    font-size: 14pt;
+  }
+  .brand b {
+    color: #1243aa;
+    background: white;
+  }
+  .deck {
+    padding: 15px 0;
+  }
+  .deck h2 {
+    font-size: 18pt;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  #p-split .work {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .pad,
+  .receipt,
+  .tinytable {
+    padding: 13px;
+    border: 1px solid #adb5c1;
+    box-shadow: none;
+    border-radius: 8px;
+  }
+  .receipt {
+    order: 1;
+  }
+  .receipt::after {
+    display: none;
+  }
+  .result {
+    margin: 0 0 6px;
+    padding: 0 0 10px;
+    background: white !important;
+  }
+  .result strong,
+  .result .tight {
+    font-size: 19pt;
+  }
+  .item,
+  .item.strong,
+  .note,
+  .tick,
+  .result p,
+  th,
+  td {
+    font-size: 10pt;
+    padding: 5px 0;
+  }
+  .item {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+  .grid,
+  .trio {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .input {
+    border: 0;
+    box-shadow: none;
+    min-height: 0;
+    text-align: right;
+  }
+  .field {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2px;
+    align-items: center;
+  }
+  .input input,
+  .input b,
+  .field,
+  #p-split .field,
+  #p-split .field input {
+    font-size: 9pt;
+    font-family: inherit;
+    text-align: right;
+    padding: 1px;
+  }
+  .field span:first-child {
+    text-align: left;
+  }
+  .choice {
+    margin: 0;
+  }
+  .choice label {
+    width: auto;
+  }
+  .choice label:has(:not(:checked):is(input)) {
+    display: none;
+  }
+  .choice input:checked + span {
+    box-shadow: none;
+  }
+  .tools {
+    margin-bottom: 8px;
+  }
+  .rule,
+  .tinytable,
+  fieldset {
+    margin: 9px 0;
+  }
+  .tick {
+    margin: 5px 0 0;
+    padding: 0;
+  }
+  .tick input {
+    width: 12px;
+    height: 12px;
+  }
+  .hint,
+  .note,
+  #from-fees {
+    font-size: 9pt;
+  }
+  fieldset .grid {
+    margin-top: 6px;
+  }
+  footer {
+    margin-top: 12px;
+    font-size: 9pt;
+  }
+  .meter {
+    display: none;
+  }
+  .receipt .note {
+    margin-top: 7px;
+  }
+}
+
+.float {
+  display: none;
+}
+@media screen and (max-width: 830px) {
+  .float {
+    position: fixed;
+    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 5;
+    left: 50%;
+    max-width: 92vw;
+    width: max-content;
+    padding: 11px 19px;
+    display: block;
+    white-space: normal;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 650;
+    border-radius: 24px;
+    box-shadow: 0 3px 19px #10275d36;
+  }
+  .receipt {
+    scroll-margin: 12px;
+  }
+  html {
+    scroll-padding-bottom: 72px;
+  }
+}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到工具</a>
+<header><div class="wrap top">
+<a class="brand" href="../../index.html#zh"><b>≠</b>Same Total</a>
+<span class="trail">销售分成</span>
+<a class="lang" id="lang" href="../index.html" hreflang="en" lang="en">English</a>
+<a class="source" href="https://github.com/tryu-ai/same-total/tree/main/renew">GitHub ↗</a>
+</div></header>
+<main id="main" class="wrap">
+<div class="mast"><div><h1>续费前，先对账</h1>
+<p>逐笔看分成收得对不对，再算有多少生意必须是新增的。</p></div>
+<div class="priv"><i aria-hidden="true"></i>仅在本页计算 · 不上传</div></div>
+<div class="live">
+<nav aria-label="复核表">
+<a href="#fees" data-link="fees">01　核对分成</a>
+<a href="#bill" data-link="bill">02　算回本线</a>
+<a href="#split" data-link="split">03　看随机对照</a>
+</nav>
+<section class="pane" id="p-fees" aria-labelledby="h-fees" hidden><div class="deck"><div><p class="micro">01 / 03</p><h2 tabindex="-1" id="h-fees">合计相同，逐笔也对吗？</h2><p class="intro">先看这四笔订单。把计费口径改为退款后，观察差异出在哪几笔。</p></div><button class="reset ghost" data-kind="fees">恢复示例</button></div><div class="work">
+<div class="pad">
+<div class="tools"><h3>计费规则</h3><span class="tag" id="state-fees">示例</span></div>
+<div class="choice">
+<label><input type="radio" name="basis" id="pre" value="gross" checked><span>退款前</span></label>
+<label><input type="radio" name="basis" id="post" value="net"><span>退款后</span></label></div>
+<div class="grid">
+<label class="field" for="rate"><span>分成比例（%）</span><span class="input"><input id="rate" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="3.5"><b>%</b></span></label>
+<label class="field" for="cap"><span>每笔封顶，0 为不限</span><span class="input"><input id="cap" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="0"></span></label>
+</div>
+<label for="orders" class="sheetlabel">逐单金额 · 只贴数字，不加表头</label>
+<p class="colnames" id="columns">退款前销售额，退款额，实收分成</p>
+<textarea spellcheck="false" autocorrect="off" autocomplete="off" id="orders" aria-describedby="columns rowhint" rows="5" maxlength="1000001">2500,1000,87.50
+1500,0,62.50
+3000,0,95
+3000,0,105</textarea>
+<p class="hint" id="rowhint">每行一笔符合计费条件的订单。用英文逗号或制表符分隔。去掉姓名、单号、货币符号和千位分隔符。</p>
+<p class="error" hidden id="err-fees" role="alert"></p>
+<div class="action"><button class="primary" id="use">带入实收金额 →</button>
+<button class="ghost" id="export">导出差异 CSV</button></div>
+</div>
+<article class="receipt" aria-live="polite" aria-atomic="true" id="r-fees" aria-label="分成复核结果"></article>
+</div>
+<div id="rows"></div>
+<details><summary>什么样的账单可以查？</summary>
+<p>仅适合同一账期、同一币种的已结订单。先核实归因、计税和计费资格。每单按选定销售额乘比例，四舍五入到分再封顶。差异需要结合合同复核。</p>
+<p>不适用阶梯、抵扣、免佣额度、整月取整、负分成或拆付。退款要属于同一订单，需先在本地查重和补漏。最多 2 万行、100 万字符，各列和计算合计不超过 10 亿。</p>
+</details></section>
+
+<section class="pane" id="p-bill" aria-labelledby="h-bill" hidden><div class="deck"><div><p class="micro">02 / 03</p><h2 tabindex="-1" id="h-bill">多少销售额必须是新增的？</h2><p class="intro">只有归因订单时，可以反推回本条件。实际新增了多少，还要看对照。</p></div><button class="reset ghost" data-kind="bill">恢复示例</button></div><div class="work">
+<div class="pad">
+<div class="tools"><h3>同一周期，统一币种</h3><span class="tag" id="state-bill">示例</span></div>
+<p id="from-fees" hidden>只复制本次的销售额、退款和实收分成。改用自己的账单时，需另填其他数字。后续更改不会自动同步。</p>
+<div class="grid">
+<label class="field" for="gross"><span>归因销售额，退款前</span><span class="input"><input id="gross" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="10000"></span></label>
+<label class="field" for="refunds"><span>对应退款</span><span class="input"><input id="refunds" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="1000"></span></label>
+<label class="field" for="variable"><span>实收分成</span><span class="input"><input id="variable" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="350"></span></label>
+<label class="field" for="fixed"><span>订阅费</span><span class="input"><input id="fixed" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="250"></span></label>
+<label class="field" for="ops"><span>额外人力等成本</span><span class="input"><input id="ops" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="0"></span></label>
+<label class="field" for="margin"><span>付费前贡献率（%）</span><span class="input"><input id="margin" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="25"><b>%</b></span></label>
+</div>
+<p class="hint">贡献率按新增净销售额计算，先扣货品与随销量变化的履约成本。折扣只扣一次，分成、订阅费、额外人力不重复扣。</p>
+<div class="rule"></div>
+<label class="field" for="share"><span>假定其中这部分是新增（%）</span><span class="input"><input id="share" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="20"><b>%</b></span></label>
+<div class="chips" id="shares"><button data-number="0">0%</button><button data-number="20">20%</button><button data-number="40">40%</button><button data-number="100">100%</button></div>
+<p class="error" hidden id="err-bill" role="alert"></p>
+</div>
+<article class="receipt" aria-live="polite" aria-atomic="true" id="r-bill" aria-label="回本结果"></article>
+</div>
+<details><summary>怎么算这条线？</summary>
+<p>把需覆盖的三项费用相加，除以贡献率，得到所需新增销售额。再除以扣退款后的归因销售额，得到回本比例。最低要求向上取整，可承受金额向下取整。输入的新增占比是假设。</p>
+<p>假设在这批销量下费额和贡献率不变，暂不计商品替代、节省客服工时和归因以外的影响。若这些很重要，需统计所有随机分配对象的结果。续费时只算还能避免的支出，已经付掉且不能收回的成本不计。</p>
+</details></section>
+<section class="pane" id="p-split" aria-labelledby="h-split" hidden><div class="deck"><div><p class="micro">03 / 03</p><h2 tabindex="-1" id="h-split">新增贡献够付固定费吗？</h2><p class="intro">比较两组独立随机分配的顾客。没访问、没聊天或没购买的人都留下。</p></div><button class="reset ghost" data-kind="split">恢复示例</button></div><div class="work">
+<div class="pad">
+<div class="tools"><h3>每名分配对象一个结果</h3><span class="tag" id="state-split">示例</span></div>
+<div class="chips variants"><button id="loud">示例 · 波动大</button><button id="quiet">相同合计 · 波动小</button></div>
+<p class="hint">净贡献为退款后销售额扣去随量成本和逐笔分成。每人一项，未购买也计入。固定费另填。样本标准差使用 n − 1 作分母。</p>
+<fieldset><legend>启用组</legend><div class="grid trio">
+          <label class="field" for="tn"><span>分配人数</span><span class="input"><input id="tn" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" value="20000"></span></label>
+          <label class="field" for="ts"><span>净贡献合计</span><span class="input"><input id="ts" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="21300"></span></label>
+          <label class="field" for="td"><span>样本标准差</span><span class="input"><input id="td" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="3.40"></span></label>
+        </div></fieldset>
+<fieldset><legend>对照组</legend><div class="grid trio">
+          <label class="field" for="cn"><span>分配人数</span><span class="input"><input id="cn" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" value="20000"></span></label>
+          <label class="field" for="cs"><span>净贡献合计</span><span class="input"><input id="cs" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="20000"></span></label>
+          <label class="field" for="cd"><span>样本标准差</span><span class="input"><input id="cd" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="3.30"></span></label>
+        </div></fieldset>
+<div class="grid trio">
+<label class="field" for="plan"><span>计划启用占比（%）</span><span class="input"><input id="plan" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="50"><b>%</b></span></label>
+<label class="field" for="future"><span>下期计划人数</span><span class="input"><input id="future" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" value="20000"></span></label>
+<label class="field" for="extra"><span>下期新增固定费</span><span class="input"><input id="extra" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="600"></span></label>
+</div>
+<fieldset class="checks"><legend>换用自己数字时，请逐项核实</legend>
+<label class="tick"><input id="assignment" type="checkbox" checked><span>确实随机、对象独立、分组之间不互相影响</span></label>
+<label class="tick"><input id="complete" type="checkbox" checked><span>全量分配记录，观察期相同，退款已结清</span></label>
+<label class="tick"><input id="costs" type="checkbox" checked><span>随量成本完整，固定成本只扣一次</span></label>
+<label class="tick"><input id="stable" type="checkbox" checked><span>预先指定一次比较，无中途择时，事件充足、客群稳定、极端值不主导结果</span></label>
+</fieldset>
+<p class="error" hidden id="err-split" role="alert"></p>
+</div>
+<article class="receipt" aria-live="polite" aria-atomic="true" id="r-split" aria-label="随机对照复核结果"></article>
+</div>
+<details><summary>计算、样本检查与局限</summary>
+<p>点估计为两组人均净贡献之差乘下期计划人数，再减新增固定成本。大样本近似 95% 区间在点估计两侧加减约 1.96 × 计划人数 × √(SD₁²/n₁ + SD₀²/n₀)。它描述假设成立时均值的抽样不确定性，不能预测下一期现金波动。</p>
+<p>缺任一确认、任一组实际或计划期望人数小于 500、标准差为零或分配比例检查 χ² ≥ 10.828（1 个自由度）时，不给下期推算。人数限制只是初筛，无法排除购买太少、选择性漏报或极端值。</p>
+<p>按门店分组、反复查看结果、多方案筛选、分流比例变化或事件稀少时，应另行设计分析。不要靠删数据配平。可用本地 Python 工具生成六个分组数字。 <a href="https://github.com/tryu-ai/same-total/blob/main/renew/README.zh.md">本地流程 ↗</a></p>
+</details></section>
+<button hidden id="back" class="float"></button>
+<div class="actions"><button id="print">打印当前复核单</button><button class="ghost" id="wipe">清空全部输入</button>
+<p>无需账号，无跟踪。切换语言会重置数字。请妥善保管导出的内容。</p></div>
+</div>
+<noscript>
+<h2>用纸笔试一例</h2>
+<p>启用脚本后可改数复算。</p>
+</noscript>
+<aside class="story" id="example">
+<h2>合计相同，为什么仍有差异？</h2>
+<p>四笔虚构销售额为 2,500、1,500、3,000 和 3,000。实收分成为 87.50、62.50、95 和 105。按 3.5% 收取，合计都是 350。第二笔比公式多 10，第三笔少 10。第一笔退了 1,000，若约定在退款后计费，应收合计降到 315。</p>
+<p>留下 9,000 销售额，实收分成 350，另付 250 订阅费。按 25% 贡献率，至少要有 2,400 属于新增。若新增占 20%，则差 150。换成 40%，则余 300。这张账单本身无法告诉我们实际新增了多少。</p>
+<h2>一场 64,000 人的实验，为什么换个分母就改了选择？</h2>
+<p>在 2008 年的随机邮件实验里，女装邮件的购买者客单价更高，男装邮件按全体分配人数算的平均增收更高。购买发生在分组之后。比较时保留没购买的顾客，才不会漏掉邮件改变谁来下单的影响。</p>
+<p>上面的示例账单和费用均为虚构。历史实验不能说明今天的 AI 导购能赚多少钱。 <a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html?m=0">原题 ↗</a> · <a href="https://github.com/tryu-ai/same-total/blob/main/renew/README.zh.md">复算方法 ↗</a></p>
+</aside>
+</main>
+<footer class="wrap">Same Total · tryu-ai　<a href="https://github.com/tryu-ai/same-total/tree/main/renew">源码与适用边界 ↗</a><span>用于探索。实际结算请复核约定和原始记录。</span></footer>
+<script>"use strict";
+
+/* Money fields enter in whole currency units. Convert to cents before comparing
+   thresholds. No parsing of grouping marks or automatic rounding of inputs. */
+const Recheck = (() => {
+  const rules = {
+    amount: [0, 1000000000, 2],
+    net: [-1000000000, 1000000000, 2],
+    count: [1, 100000000, 0],
+    margin: [0.01, 100, 2],
+    share: [0, 100, 2],
+    plan: [0.01, 99.99, 2],
+    sd: [0, 10000000, 6],
+  };
+  const fields = {
+    bill: {
+      gross: "amount",
+      refunds: "amount",
+      margin: "margin",
+      variable: "amount",
+      fixed: "amount",
+      ops: "amount",
+      share: "share",
+    },
+    split: {
+      tn: "count",
+      ts: "net",
+      td: "sd",
+      cn: "count",
+      cs: "net",
+      cd: "sd",
+      plan: "plan",
+      future: "count",
+      extra: "amount",
+    },
+  };
+  const presets = {
+    bill: {
+      gross: "10000",
+      refunds: "1000",
+      margin: "25",
+      variable: "350",
+      fixed: "250",
+      ops: "0",
+      share: "20",
+    },
+    split: {
+      tn: "20000",
+      ts: "21300",
+      td: "3.40",
+      cn: "20000",
+      cs: "20000",
+      cd: "3.30",
+      plan: "50",
+      future: "20000",
+      extra: "600",
+    },
+  };
+  function read(kind, raw) {
+    if (!Object.hasOwn(fields, kind) || !raw) throw Error("unknown worksheet");
+    const values = {},
+      bad = [];
+    for (const [key, token] of Object.entries(fields[kind])) {
+      const s = typeof raw[key] === "string" ? raw[key].trim() : "";
+      const [min, max, places] = rules[token];
+      const re = new RegExp(
+        "^" +
+          (min < 0 ? "-?" : "") +
+          "[0-9]+" +
+          (places ? "(?:\\.[0-9]{1," + places + "})?" : "") +
+          "$",
+      );
+      if (s.length > 24 || !re.test(s) || Number(s) < min || Number(s) > max) bad.push(key);
+      else values[key] = Number(s);
+    }
+    if (kind === "bill" && values.refunds > values.gross) bad.push("refunds");
+    return bad.length ? { bad } : { values };
+  }
+
+  const cents = (x) => BigInt(Math.round(x * 100));
+  const up = (n, d) => (n + d - 1n) / d;
+  // floor in cents even for a negative number, used for upper limits.
+  const floor = (n, d) => (n < 0n ? -up(-n, d) : n / d);
+  const from = (n, d = 1n) => Number(n) / Number(d) / 100;
+  function bill(v) {
+    const sales = cents(v.gross) - cents(v.refunds);
+    const other = cents(v.variable) + cents(v.ops);
+    const fees = other + cents(v.fixed);
+    const margin = cents(v.margin),
+      pct = cents(v.share);
+    const take = sales * margin * pct;
+    const net = take - fees * 100000000n;
+    const room = take - other * 100000000n;
+    const need = up(fees * 10000n, margin);
+    // Compare integers, quantize upward only when displaying a minimum.
+    const cut = sales > 0n ? from(up(fees * 100000000n, sales * margin)) : null;
+    return {
+      sales: from(sales),
+      fees: from(fees),
+      need: from(need),
+      cut,
+      short: fees * 10000n > sales * margin,
+      fraction: sales > 0n ? Number(fees * 10000n) / Number(sales * margin) : null,
+      keep: from(take, 100000000n),
+      net: from(net, 100000000n),
+      max: room >= 0n ? from(room / 100000000n) : null,
+      status: net > 0n ? "over" : net < 0n ? "under" : "equal",
+      rate: sales > 0n ? (100 * Number(cents(v.variable))) / Number(sales) : null,
+    };
+  }
+  const Z = 1.959963984540054;
+  // df=1 chi-squared, p=.001. A flag calls for investigation, not data deletion.
+  const CHI = 10.827566170662733;
+  function split(v, attest) {
+    const errors = [];
+    const n = v.tn + v.cn,
+      p = v.plan / 100;
+    const score = (v.tn - n * p) ** 2 / (n * p * (1 - p));
+    if (!attest?.assignment) errors.push("assignment");
+    if (!attest?.complete) errors.push("complete");
+    if (!attest?.costs) errors.push("costs");
+    if (!attest?.stable) errors.push("stable");
+    if (Math.min(n * p, n * (1 - p), v.cn, v.tn) < 500) errors.push("small");
+    if (score >= CHI) errors.push("ratio");
+    if (!v.td || !v.cd) errors.push("variation");
+    const out = { errors, score, observed: (v.tn / n) * 100, tm: v.ts / v.tn, cm: v.cs / v.cn };
+    if (errors.length) return out;
+    const denom = BigInt(v.tn) * BigInt(v.cn);
+    const diff = cents(v.ts) * BigInt(v.cn) - cents(v.cs) * BigInt(v.tn);
+    const period = diff * BigInt(v.future);
+    const delta = from(diff, denom);
+    const se = Math.hypot(v.td / Math.sqrt(v.tn), v.cd / Math.sqrt(v.cn));
+    const est = from(period - cents(v.extra) * denom, denom);
+    const half = Z * se * v.future;
+    const lo = est - half,
+      hi = est + half;
+    const limit = floor(period, denom);
+    return {
+      ...out,
+      delta,
+      se,
+      est,
+      lo,
+      hi,
+      room: limit >= 0n ? from(limit) : null,
+      lowRoom: lo + v.extra,
+      status: lo > 0 ? "above" : hi < 0 ? "below" : "across",
+    };
+  }
+  function calculate(kind, raw, attest = {}) {
+    const checked = read(kind, raw);
+    if (checked.bad) return checked;
+    return {
+      ...checked,
+      result: kind === "bill" ? bill(checked.values) : split(checked.values, attest),
+    };
+  }
+  return Object.freeze({ calculate, presets, fields, rules });
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Recheck;
+"use strict";
+/* No headers, no IDs. Each nonempty line represents one independently priced
+   order. Use row numbers only. Round once per line to the nearest cent, half up. */
+const Charges = (() => {
+  const example = "2500,1000,87.50\n1500,0,62.50\n3000,0,95\n3000,0,105";
+  const cash = (s) => {
+    if (!/^\d{1,10}(?:\.\d{1,2})?$/.test(s)) return null;
+    const [whole, decimal = ""] = s.split(".");
+    const v = BigInt(whole) * 100n + BigInt(decimal.padEnd(2, "0"));
+    return v > 100000000000n ? null : v;
+  };
+  const review = (text, rate, cap, basis) => {
+    if (
+      typeof text !== "string" ||
+      typeof rate !== "string" ||
+      typeof cap !== "string" ||
+      (basis !== "gross" && basis !== "net")
+    )
+      return { error: "spec" };
+    const pct = cash(rate.trim()),
+      limit = cash(cap.trim());
+    if (pct === null || pct > 10000n || limit === null) return { error: "spec" };
+    if (!text.trim() || text.length > 1000000) return { error: "length" };
+    const lines = text.replace(/\r\n?/g, "\n").split("\n");
+    if (lines.at(-1).trim() === "") lines.pop();
+    if (lines.length > 20000) return { error: "length" };
+    const totals = { gross: 0n, refunds: 0n, variable: 0n, expected: 0n, above: 0n, below: 0n };
+    const diffs = [];
+    for (let i = 0; i < lines.length; i++) {
+      const parts = lines[i].trim().split(/[,\t]/);
+      const [g, r, f] = parts.map((s) => cash(s.trim()));
+      if (parts.length !== 3 || g === null || r === null || f === null || r > g)
+        return { error: "line", row: i + 1 };
+      const raw = ((basis === "gross" ? g : g - r) * pct + 5000n) / 10000n;
+      const target = limit > 0n && raw > limit ? limit : raw;
+      const gap = f - target;
+      totals.gross += g;
+      totals.refunds += r;
+      totals.variable += f;
+      totals.expected += target;
+      if (gap > 0n) totals.above += gap;
+      if (gap < 0n) totals.below -= gap;
+      if (gap !== 0n)
+        diffs.push({ row: i + 1, actual: Number(f), expected: Number(target), gap: Number(gap) });
+    }
+    if (Object.values(totals).some((x) => x > 100000000000n)) return { error: "length" };
+    // The UI uses currency units. Preserve integer cents for CSV downloads.
+    const summary = Object.fromEntries(
+      Object.entries(totals).map(([k, v]) => [k, Number(v) / 100]),
+    );
+    return {
+      ...summary,
+      total: lines.length,
+      diffs,
+      gap: Number(totals.variable - totals.expected) / 100,
+    };
+  };
+  // A signed number in fixed notation, no formulas or original strings.
+  const rows = (r) =>
+    [
+      "line,billed_fee,formula_fee,billed_minus_formula",
+      ...r.diffs.map((d) =>
+        [d.row, ...[d.actual, d.expected, d.gap].map((n) => (n / 100).toFixed(2))].join(","),
+      ),
+    ].join("\r\n") + "\r\n";
+  return Object.freeze({ example, review, rows });
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Charges;
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const all = (q) => [...document.querySelectorAll(q)];
+  const zh = document.documentElement.lang.startsWith("zh"),
+    t = (a, b) => (zh ? b : a);
+  const fmt = (x, d = 2) =>
+    Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const val = (x, d = 2, sign = false) => {
+    if (!Number.isFinite(x)) return "—";
+    const v = Math.abs(x) > 0 && Math.abs(x) < 10 ** -d ? "<" + fmt(10 ** -d, d) : fmt(x, d);
+    return (x < 0 ? "−" : sign && x > 0 ? "+" : "") + v;
+  };
+  const signed = (x) => val(x, 2, true);
+  const between = (l, h) => `${val(l)} … ${val(h)}`;
+  const link = (k, s) => `<a href="#${k}" data-link="${k}" class="next">${s} →</a>`;
+  const row = (a, b, em = false) =>
+    `<div class="item${em ? " strong" : ""}"><dt>${a}</dt><dd>${b}</dd></div>`;
+  const rows = (...pairs) => `<dl>${pairs.map((x) => row(...x)).join("")}</dl>`;
+  const note = (s) => `<p class="note">${s}</p>`;
+  const highlight = (label, n, label2, theme = "blue") =>
+    `<div class="result ${theme}"><p>${label}</p><strong class="${n.length >= 12 ? "tight" : ""}">${n}</strong><p>${label2}</p></div>`;
+  const status = (id, ex) => {
+    $("state-" + id).textContent = ex ? t("Example", "示例") : t("Edited", "已修改");
+  };
+  const empty = (k, msg) => {
+    $("r-" + k).innerHTML =
+      `<p class="placeholder">${t("No result yet", "暂不计算")}</p>${note(msg)}`;
+  };
+  const message = (id, s = "") => {
+    const el = $("err-" + id);
+    el.textContent = s;
+    el.hidden = !s;
+  };
+  const states = ["fees", "bill", "split"];
+  const verify = ["assignment", "complete", "costs", "stable"];
+  const nums = (k) =>
+    Object.fromEntries(Object.keys(Recheck.fields[k]).map((f) => [f, $(f).value]));
+  const same = (a, b) => Object.keys(a).every((k) => a[k] === b[k]);
+  let saved = null,
+    mode = "fees",
+    touched = false,
+    splitDemo = true,
+    blank = false;
+  const keyList =
+    "rate cap orders gross refunds margin variable fixed ops share tn ts td cn cs cd plan future extra".split(
+      " ",
+    );
+  function fees() {
+    const basis = $("post").checked ? "net" : "gross";
+    const source = $("orders").value;
+    status(
+      "fees",
+      source === Charges.example && $("rate").value === "3.5" && $("cap").value === "0",
+    );
+    const x = Charges.review(source, $("rate").value, $("cap").value, basis);
+    $("rows").replaceChildren();
+    saved = null;
+    $("use").disabled = $("export").disabled = true;
+    const metric = x.error === "spec",
+      badsource = x.error && !metric;
+    for (const key of ["rate", "cap"]) $(key).setAttribute("aria-invalid", String(metric));
+    $("orders").setAttribute("aria-invalid", String(Boolean(badsource)));
+    if (x.error) {
+      const msg =
+        x.error === "line"
+          ? t(
+              `Check row ${x.row}. Use three nonnegative numbers with up to two decimals. Refund ≤ sale.`,
+              `第 ${x.row} 行有误。每行三个非负数字，最多两位小数。退款不能超过同笔销售额。`,
+            )
+          : metric
+            ? t(
+                "Check the rate (0 to 100) and cap (0 or higher). Two decimals at most.",
+                "请核对分成比例（0 至 100）与封顶金额（不小于 0），最多两位小数。",
+              )
+            : t(
+                "Check the size. Enter 1 to 20,000 rows, up to 1 million characters and 1 billion per total.",
+                "请填 1 至 2 万行，最多 100 万字符，每项合计不超过 10 亿。",
+              );
+      message("fees", blank ? "" : msg);
+      empty(
+        "fees",
+        blank
+          ? t("Enter a rule and three amounts per row.", "请输入计费规则，每行填三个金额。")
+          : msg,
+      );
+      return;
+    }
+    message("fees");
+    saved = x;
+    $("use").disabled = false;
+    $("export").disabled = !x.diffs.length;
+    const equal = x.gap === 0,
+      hits = x.diffs.length;
+    $("r-fees").innerHTML =
+      highlight(
+        equal ? t("Totals match", "两边合计一致") : t("Billed minus formula", "实收减公式应收"),
+        equal ? val(x.variable) : signed(x.gap),
+        hits
+          ? t(`${hits} of ${x.total} rows differ`, `${x.total} 笔中有 ${hits} 笔与公式不符`)
+          : t("All supplied rows match the rule", "已输入的每笔都符合公式"),
+        hits ? "warm" : "green",
+      ) +
+      rows(
+        [t("Billed commission", "实收分成"), val(x.variable)],
+        [
+          basis === "net"
+            ? t("After-refund formula", "退款后公式应收")
+            : t("Before-refund formula", "退款前公式应收"),
+          val(x.expected),
+        ],
+        [t("Above formula", "高于公式的金额合计"), val(x.above)],
+        [t("Below formula", "低于公式的金额合计"), val(x.below)],
+        [t("Net difference", "合计差异"), signed(x.gap), true],
+      ) +
+      note(
+        equal && hits
+          ? t(
+              "Higher and lower charges cancel out. Check individual rows.",
+              "多收和少收刚好抵消了。请逐行核实。",
+            )
+          : t(
+              "A match cannot establish which orders should count or which were incremental.",
+              "公式只能核算金额。订单是否该计入、是否新增，仍需分别验证。",
+            ),
+      );
+    if (!hits) return;
+    const headings = zh
+      ? ["行号", "实收", "公式应收", "差异"]
+      : ["Row", "Billed", "Formula", "Gap"];
+    $("rows").innerHTML = `<div class="tinytable"><h3>${t("Rows to check", "需要复核的行")}</h3>
+       <table><thead><tr>${headings.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+       <tbody>${x.diffs
+         .slice(0, 8)
+         .map(
+           (r) =>
+             `<tr><th scope="row">${r.row}</th><td>${val(r.actual / 100)}</td><td>${val(r.expected / 100)}</td><td>${signed(r.gap / 100)}</td></tr>`,
+         )
+         .join("")}</tbody>
+       </table>${hits > 8 ? note(t("Showing eight rows. The CSV includes all differences.", "只预览前八笔。CSV 包含全部差异。")) : ""}</div>`;
+  }
+  function summary(k) {
+    const values = nums(k);
+    const checks = Object.fromEntries(verify.map((f) => [f, $(f).checked]));
+    const out = Recheck.calculate(k, values, checks);
+    const demo = k === "split" ? splitDemo : same(values, Recheck.presets.bill);
+    status(k, demo);
+    for (const f of Object.keys(values))
+      $(f).setAttribute("aria-invalid", String(Boolean(out.bad?.includes(f))));
+    if (out.bad) {
+      if (k === "bill") all("#shares button").forEach((b) => b.removeAttribute("aria-pressed"));
+      const labels = out.bad
+        .map((f) => $(f).closest("label").firstElementChild.textContent)
+        .join(zh ? "、" : ", ");
+      const issue =
+        k === "bill"
+          ? t(
+              "Use nonnegative amounts, a margin of 0.01–100%, a share of 0–100% and refunds up to sales. At most two decimals.",
+              "金额非负，贡献率 0.01 至 100%，新增比例 0 至 100%，退款不超过销售额。最多两位小数。",
+            )
+          : t(
+              "Use positive whole counts, a planned share of 0.01–99.99% and nonnegative SDs. Up to six decimals for SDs and two for other amounts.",
+              "人数为正整数。计划比例 0.01 至 99.99%，标准差非负。标准差最多六位小数，其余金额两位。",
+            );
+      const msg = t(`Check ${labels}. ${issue}`, `请检查${labels}。${issue}`);
+      message(k, blank ? "" : msg);
+      empty(k, blank ? t("Enter the inputs to calculate.", "请填入数字。") : issue);
+      return;
+    }
+    message(k);
+    if (k === "bill") receipt(out.result, out.values);
+    else report(out.result, out.values);
+  }
+  function receipt(r, v) {
+    const pct = r.cut === null ? "—" : r.short ? ">100%" : fmt(r.cut) + "%";
+    const quiet = r.sales === 0;
+    const tail = quiet
+      ? t("No retained attributed sales to divide by.", "没有可作分母的归因净销售额。")
+      : r.short
+        ? t("Even 100% would fall short in this scenario.", "即使全部属于新增，在此口径下仍不够。")
+        : t("of retained attributed sales must be new", "扣退款后，至少这部分销售额需要是新增的");
+    const need = r.sales > 0 && r.fraction <= 1 ? 100 * r.fraction : null;
+    const at = v.share;
+    const meter = quiet
+      ? ""
+      : `<div class="meter" aria-hidden="true"><div style="width:${at}%"></div>${need !== null ? `<i style="left:${need}%"></i>` : ""}</div>`;
+    const label =
+      r.net > 0
+        ? t("Surplus", "结余")
+        : r.net === 0
+          ? t("Break-even", "正好覆盖")
+          : t("Shortfall", "缺口");
+    $("r-bill").innerHTML =
+      highlight(
+        t("Break-even share", "回本所需新增比例"),
+        pct,
+        tail,
+        r.short || quiet ? "warm" : "blue",
+      ) +
+      meter +
+      rows(
+        [t("Retained sales", "归因净销售额"), val(r.sales)],
+        [t("Costs to cover", "需覆盖的成本"), val(r.fees)],
+        [t("New sales required", "所需新增销售额"), val(r.need)],
+        [t(`Contribution at ${at}%`, `按 ${at}% 新增的贡献`), val(r.keep)],
+        [label, signed(r.net), true],
+        [
+          t("Subscription ceiling", "能承担的订阅费上限"),
+          r.max === null ? t("None feasible", "免订阅费也不够") : val(r.max),
+        ],
+      ) +
+      note(
+        t(
+          "Hypothesis only. The bar shows your assumed share. A tick marks break-even when reachable.",
+          "这是假设。色条表示你设定的新增比例，可以回本时竖线标出回本点。",
+        ),
+      ) +
+      link("split", t("Check an experiment", "有随机对照，继续算"));
+    all("#shares button").forEach((b) =>
+      b.setAttribute("aria-pressed", String(Number(b.dataset.number) === at)),
+    );
+  }
+
+  function report(r, v) {
+    const err = {
+      assignment: t("Verify independent random assignment.", "核实独立随机分配。"),
+      complete: t("Keep everyone assigned and settle refunds.", "补齐所有分配对象，结清退款。"),
+      costs: t("Check costs in both arms, without duplication.", "核实两组成本，避免重复。"),
+      stable: t(
+        "Check the analysis plan, event count, tails and population mix.",
+        "核实分析计划、事件数、极端值和人群构成。",
+      ),
+      small: t("An observed or expected group is under 500.", "有组实际或期望人数不足 500。"),
+      variation: t("Zero spread needs investigation.", "标准差为零，请核实口径。"),
+      ratio: t(
+        "Unexpected group sizes. Check logging and allocation before analyzing.",
+        "分配比例异常，先查分流与记录。",
+      ),
+    };
+    const diag = rows(
+      [t("Planned vs observed", "计划 / 实际启用占比"), `${v.plan}% / ${fmt(r.observed)}%`],
+      [t("Allocation χ²", "分配比例 χ²"), val(r.score, 3)],
+    );
+    if (r.errors.length) {
+      $("r-split").innerHTML =
+        `<p class="placeholder">${t("Hold the estimate", "先不下结论")}</p>${diag}<ul class="problems">${r.errors.map((e) => `<li>${err[e]}</li>`).join("")}</ul>` +
+        note(
+          t(
+            "No estimate until every check passes. Do not discard observations to make the split fit.",
+            "核实完再估算。不要通过删记录配平。",
+          ),
+        );
+      return;
+    }
+    const [line, tone] = {
+      above: [t("Interval above zero", "区间在零以上"), "green"],
+      below: [t("Interval below zero", "区间在零以下"), "warm"],
+      across: [t("Interval includes zero", "区间包含零，盈亏未定"), "blue"],
+    }[r.status];
+    $("r-split").innerHTML =
+      highlight(t("Projected net change", "假设下期净增"), signed(r.est), line, tone) +
+      rows(
+        [
+          t("Per assigned unit · on / off", "人均净贡献 · 启用 / 对照"),
+          `${val(r.tm, 4)} / ${val(r.cm, 4)}`,
+        ],
+        [t("Mean difference", "人均差"), val(r.delta, 4, true)],
+        [t("Approx. 95% interval", "近似 95% 区间"), between(r.lo, r.hi), true],
+        [
+          t("Fee ceiling · estimate", "固定费上限 · 点估计"),
+          r.room === null ? t("None feasible", "零固定费也不够") : val(r.room),
+        ],
+      ) +
+      diag +
+      note(
+        t(
+          "For the planned volume, holding mix and costs constant. The range reflects uncertainty in the estimated mean only.",
+          "按所填下期人数推算，假设客群和成本不变。区间只反映对均值的估计误差。",
+        ),
+      );
+  }
+  function start(k, write = true) {
+    blank = false;
+    if (k === "bill") $("from-fees").hidden = true;
+    if (k === "fees") {
+      $("orders").value = Charges.example;
+      $("pre").checked = true;
+      $("rate").value = "3.5";
+      $("cap").value = "0";
+      if (write) fees();
+    } else {
+      for (const [f, v] of Object.entries(Recheck.presets[k])) $(f).value = v;
+      if (k === "split") {
+        verify.forEach((f) => ($(f).checked = true));
+        splitDemo = true;
+        touched = false;
+      }
+      if (write) summary(k);
+    }
+  }
+  function activate(next, focus = false) {
+    mode = states.includes(next) ? next : "fees";
+    for (const k of states) $("p-" + k).hidden = k !== mode;
+    for (const a of all("nav a")) {
+      if (a.dataset.link === mode) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    $("lang").hash = mode;
+    if (focus) $("h-" + mode).focus({ preventScroll: true });
+    window.requestAnimationFrame(refresh);
+  }
+  for (const k of states) {
+    start(k);
+    $("p-" + k).addEventListener("input", (e) => {
+      blank = false;
+      if (k === "fees") fees();
+      else {
+        if (k === "split") {
+          if (!verify.includes(e.target.id) && !touched) {
+            verify.forEach((f) => ($(f).checked = false));
+            touched = true;
+          }
+          splitDemo = false;
+        }
+        summary(k);
+      }
+    });
+  }
+  all(".reset").forEach((b) => b.addEventListener("click", () => start(b.dataset.kind)));
+  for (const button of all("#shares button"))
+    button.addEventListener("click", () => {
+      blank = false;
+      $("share").value = button.dataset.number;
+      summary("bill");
+    });
+  function mock(quiet) {
+    start("split", false);
+    if (quiet) {
+      $("td").value = "1.10";
+      $("cd").value = "1.20";
+    }
+    summary("split");
+  }
+  $("loud").addEventListener("click", () => mock(false));
+  $("quiet").addEventListener("click", () => mock(true));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-link]");
+    if (a && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      if (a.dataset.link === location.hash.slice(1)) activate(a.dataset.link, true);
+    }
+  });
+  window.addEventListener("hashchange", () => activate(location.hash.slice(1), true));
+  $("use").addEventListener("click", () => {
+    if (!saved) return;
+    const genuine =
+      $("orders").value !== Charges.example || $("rate").value !== "3.5" || $("cap").value !== "0";
+    if (genuine) {
+      for (const key of ["share", "margin", "ops", "fixed"]) $(key).value = "";
+      all("#shares button").forEach((b) => b.removeAttribute("aria-pressed"));
+    }
+    for (const k of ["gross", "refunds", "variable"]) $(k).value = saved[k].toFixed(2);
+    summary("bill");
+    $("from-fees").hidden = false;
+    location.hash = "bill";
+    document.querySelector("nav").scrollIntoView({ block: "start" });
+  });
+  $("export").addEventListener("click", () => {
+    if (!saved || !saved.diffs.length) return;
+    const a = document.createElement("a");
+    const u = URL.createObjectURL(
+      new Blob([Charges.rows(saved)], { type: "text/csv;charset=utf-8" }),
+    );
+    a.href = u;
+    a.download = "fee-differences.csv";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 5000);
+  });
+  $("wipe").addEventListener("click", () => {
+    blank = true;
+    touched = true;
+    splitDemo = false;
+    for (const k of keyList) $(k).value = "";
+    $("pre").checked = true;
+    verify.forEach((k) => ($(k).checked = false));
+    $("from-fees").hidden = true;
+    all("#shares button").forEach((b) => b.removeAttribute("aria-pressed"));
+    fees();
+    summary("bill");
+    summary("split");
+    activate(mode, true);
+  });
+  $("print").addEventListener("click", () => window.print());
+  activate(location.hash.slice(1));
+  const back = $("back");
+  let frame;
+  function refresh() {
+    frame = 0;
+    const card = $("r-" + mode);
+    const result = card.querySelector(".result");
+    const visible =
+      window.innerWidth <= 830 &&
+      card.getBoundingClientRect().bottom < 45 &&
+      $("p-" + mode).getBoundingClientRect().bottom > 80;
+    back.hidden = !visible;
+    if (!visible) return;
+    const line = result
+      ? mode === "fees"
+        ? result.lastElementChild.textContent
+        : mode === "bill"
+          ? card.querySelector(".item.strong").innerText.replace(/\s+/g, " ")
+          : result.lastElementChild.textContent
+      : card.firstElementChild?.textContent;
+    back.textContent = t("↑ Result  ·  ", "↑ 看结果  ·  ") + line;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(refresh);
+  }
+  back.addEventListener("click", () => {
+    $("r-" + mode).scrollIntoView({ block: "start" });
+    $("h-" + mode).focus({ preventScroll: true });
+  });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  for (const k of states) new MutationObserver(schedule).observe($("r-" + k), { childList: true });
+  document.documentElement.classList.add("running");
+})();</script>
+</body>
+</html>
