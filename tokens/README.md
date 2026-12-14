@@ -4,6 +4,8 @@
 
 **[Gemini 4 · Five correct. How many on time?](https://tryu-ai.github.io/same-total/tokens/switch/)**　One public Sudoku at 400 seconds. Server timestamps give 1 vs 3, the first completed polls give 1 vs 1. [Compare six paired tasks](https://tryu-ai.github.io/same-total/tokens/switch/#demo-10000) · [Check your own](https://tryu-ai.github.io/same-total/tokens/switch/#check) · [Sources and limits](switch/README.md)
 
+**[Gemini 4 · Same hit rate. Should both write?](https://tryu-ai.github.io/same-total/tokens/cache/)**　A hypothetical change to prefix sharing flips the coding result from −6.91% to +3.99%. [Check two columns](https://tryu-ai.github.io/same-total/tokens/cache/#check) · [Replay and limits](cache/README.md)
+
 **[Pricier calls. A cheaper week?](https://tryu-ai.github.io/same-total/tokens/week/)**　On a 16-week trace, modeled cost per call and per active account diverged in 5 of 15 comparisons. [Hold accounts fixed](https://tryu-ai.github.io/same-total/tokens/week/#both) · [Check four rows](https://tryu-ai.github.io/same-total/tokens/week/#check) · [Prepare Copilot credits offline](week/README.md)
 
 Applying two Qwen price schedules to the same public lengths, a hypothetical 20% weekly input hit rate can mean a **12.78% increase** or a **5.46% decrease**. The missing number is how many implicit cache hits came from calls with more than 256,000 input tokens.

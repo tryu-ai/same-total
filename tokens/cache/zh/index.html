@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ePgwXwQ89xMJmfPmkNH40MpC0FxYT//hNtDHY0QucIw='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>同样命中 25%，都该写缓存吗？ · Gemini 4</title>
+<meta name="description" content="同样的输入、命中和写入数，哪边值得付费写入？拖动一个数字，用公开序列复算，再在本机比较你自己的两列用量。">
+<link rel="canonical" href="https://tryu-ai.github.io/same-total/tokens/cache/zh/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/same-total/tokens/cache/"><link rel="alternate" hreflang="zh-CN" href="https://tryu-ai.github.io/same-total/tokens/cache/zh/">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website"><meta property="og:title" content="同样命中 25%，都该写缓存吗？"><meta property="og:description" content="同样的输入、命中和写入数，哪边值得付费写入？拖动一个数字，用公开序列复算，再在本机比较你自己的两列用量。">
+<meta property="og:url" content="https://tryu-ai.github.io/same-total/tokens/cache/zh/"><meta property="og:image" content="https://tryu-ai.github.io/same-total/tokens/cache/preview-zh.png"><meta name="twitter:card" content="summary_large_image">
+<style>:root{--ink:#172d2f;--muted:#455c5b;--paper:#f4f5ee;--soft:#f1f5ef;--teal:#065f59;--leaf:#cdee82;--bronze:#91431b;--sand:#ffe3ae;--edge:#cad5cd;--dark:#102f31;
+  font:17px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.8vw,3.9rem);margin:12px 0}
+h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:12px 0 16px}
+h3{font-size:1.36rem}
+:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) h3{line-height:1.24;letter-spacing:-.022em}
+a{color:#065c59;text-underline-offset:.25em;font-weight:660}
+a:hover{color:#843e17}
+button,input,select{font:inherit;color:inherit;max-width:100%}
+button,select{font-weight:650;border-radius:11px;padding:9px 16px;background:white;border:1px solid #99afa4;font-size:.93rem;line-height:1.3;cursor:pointer;min-height:43px}
+button:hover{border-color:var(--teal);background:#f3f8e8}
+button[aria-pressed=true],#load,#download{color:#fff;background:var(--teal);border-color:var(--teal)}
+button:disabled{opacity:.55;cursor:default}
+:is(button,select,input,a,summary):focus-visible{outline:3px solid #bb521a;outline-offset:4px}
+.wrap{width:min(1070px,92%);margin:auto}
+.row,.pair,.top,nav,.brand,.scenario,.out{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pair,.top,.spec,.out{justify-content:space-between}
+.top{min-height:68px;border-bottom:1px solid var(--edge)}
+.brand{font-weight:840;letter-spacing:-.025em;font-size:1.13rem}
+nav{gap:clamp(12px,2.6vw,32px);font-size:.87rem}
+nav a{text-decoration:none;color:var(--ink)}
+main>section{padding-top:47px}
+main>section+section{margin-top:50px;border-top:1px solid var(--edge)}
+.kicker,.headline a{font-size:.82rem;letter-spacing:.08em;font-weight:740;color:var(--teal)}
+.headline a{letter-spacing:0}
+#twins{padding-top:clamp(26px,3.8vw,42px)}
+.dek{font-size:clamp(1.04rem,1.64vw,1.25rem);max-width:940px;color:var(--muted);margin-bottom:24px}
+.note{font-size:.88rem;color:var(--muted);line-height:1.55}
+#footnote{margin:14px 0 0}
+.fixture{background:white;overflow:hidden;border-radius:24px;border:1px solid var(--edge)}
+.spec,.strips{background:var(--dark);color:#fff;padding:22px 32px 0}
+.spec span{color:#d0dbd4;font-size:.87rem}
+.strips{padding-top:16px;display:grid;gap:9px;padding-bottom:24px}
+.strips>div{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:10px}
+.strips>div>span{font-size:.9rem;color:#dfebe3}
+.strip{display:flex;border-radius:7px;overflow:hidden;line-height:1.2}
+.strip>span{flex:1;text-align:center;color:var(--dark);font-size:1.03rem;font-weight:700;padding:11px 3px;background:var(--sand)}
+.strip .read{background:repeating-linear-gradient(120deg,var(--leaf),var(--leaf) 7px,#d9f498 7px,#d9f498 11px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards>div{--tone:var(--teal);padding:26px 32px;display:flex;flex-direction:column;align-items:flex-start}
+.cards>div+div{--tone:var(--bronze);border-left:2px dashed var(--edge)}
+.cards h2{margin:0;font-size:clamp(1.22rem,2.15vw,1.55rem)}
+.letter{border-radius:40px;display:inline-grid;place-items:center;width:34px;height:34px;line-height:1;background:var(--tone);color:white;font-weight:750}
+.cards p{margin:12px 0 16px;max-width:490px;color:var(--muted)}
+.cards button{border-color:var(--tone);color:var(--tone);font-size:.88rem;padding:7px 13px}
+.out{width:100%;font-size:1.05rem;gap:4px 13px;color:var(--tone);font-weight:660;margin:auto 0 13px}
+.out strong{font-size:clamp(2.5rem,4.1vw,3.5rem);font-weight:780;letter-spacing:-.05em;line-height:1.08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5.7vw,74px);align-items:start}
+.grid p{margin-bottom:15px}
+.formula{font-size:1.17rem;font-weight:730;line-height:1.55;border-left:4px solid var(--teal);padding:8px 0 8px 18px}
+.meter{padding:26px 28px;background:var(--dark);color:white;border-radius:20px}
+.meter label{font-size:1.08rem;font-weight:670}
+.meter #count{font-size:1.46rem;color:var(--leaf)}
+.meter input{width:100%;height:32px;margin:10px 0 0;accent-color:var(--leaf);cursor:ew-resize}
+.meter .pair{font-size:.92rem}
+.snaps{margin:16px 0 8px;gap:7px}
+.snaps button{flex:1 0 auto;padding:8px 10px;color:white;background:transparent;font-size:.92rem}
+.snaps button[aria-pressed=true],.snaps button:hover{color:var(--dark);background:var(--leaf)}
+.meter :is(button,input):focus-visible{outline-color:white}
+.meter .note{color:#d7e8e2;margin:16px 0 0}
+#result{font-size:1.46rem;line-height:1.28;font-weight:720;color:var(--leaf);padding:14px 0 0}
+#result.high{color:var(--sand)}
+#sets,.tabs{gap:8px}
+#sets{scroll-margin-top:12px}
+.studybox,.import,.numbers,.estimate{background:white;border:1px solid var(--edge);border-radius:18px;padding:26px 30px}
+.studybox{margin:13px 0 18px}
+.studybox>p{margin-top:10px}
+.pick span{margin-right:.8em;font-weight:620;font-size:.87rem}
+.comparison{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:36px;padding:22px 0;margin-top:16px;border-block:1px solid var(--edge)}
+.deltaBox{font-size:.93rem}
+#change{font-size:clamp(2.4rem,4vw,3.5rem);letter-spacing:-.04em;color:var(--teal);line-height:1.25}
+#change.high{color:var(--bronze)}
+#why{font-size:.9rem}
+.bars p{margin-bottom:9px;font-size:.88rem;color:var(--muted)}
+.bar{display:grid;align-items:center;gap:10px;grid-template-columns:98px minmax(0,1fr) 62px;font-size:.94rem;min-height:32px}
+.bar strong{text-align:right}
+.bar>div,.bar b{height:15px;border-radius:3px;background:#edf2ed}
+.bar b{display:block;background:#56777a}
+#coldBar{background:#7d8c89}
+#defaultBar{background:var(--teal)}
+#waitBar{background:#d67637}
+#flip{margin-top:16px}
+details{margin-top:22px;padding:16px 20px;border-radius:16px;border:1px solid var(--edge)}
+details[open] summary{margin-bottom:20px}
+summary{cursor:pointer;font-weight:700}
+details p{font-size:.94rem}
+table{text-align:right;width:100%;border-collapse:collapse;font-size:.91rem}
+table th:first-child{text-align:left}
+table td,th{border-bottom:1px solid var(--edge);padding:6px}
+table caption{text-align:left;font-weight:680;color:var(--teal);margin-bottom:12px}
+.checkgrid{gap:16px;margin:14px 0}
+.numbers>label,.filegrid label{display:block;font-size:.93rem;font-weight:660;margin-bottom:5px}
+.numbers input,.numbers select{display:block;background:#fff;border:1px solid #829e92;width:100%;border-radius:8px;padding:8px 12px;margin:0 0 12px;font-weight:570}
+.numbers select{margin-bottom:0}
+#sourceLabel{color:var(--teal);font-size:.89rem;font-weight:720}
+#capNote{margin-top:-6px}
+.estimate{background:#e6eddf;position:sticky;top:14px}
+#verdict{margin-top:5px;font-size:1.53rem}
+.gap{font-size:1.35rem;color:var(--teal);line-height:1.32;font-weight:750;margin:9px 0}
+#reason,#step{font-size:.95rem}
+dl{border-bottom:1px solid #b0c0b4;margin:10px 0 16px;font-size:.91rem}
+dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:8px 0;border-top:1px solid #b0c0b4}
+dd{margin-left:auto;font-weight:690}
+#error{color:#7f3400;font-weight:720}
+.import p{margin-top:12px}
+.filegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 150px;align-items:end;gap:18px;margin:16px 0}
+.filegrid input{color:transparent;font-size:0;max-width:100%}
+.filegrid input::file-selector-button{padding:10px 14px;font-size:16px;border:1px solid var(--teal);color:var(--teal);background:var(--soft);border-radius:10px;cursor:pointer}
+.samples{margin-top:15px;font-size:.9rem}
+.samples button{padding:6px 11px;font-size:.87rem}
+#fileState{color:#7b350d;font-weight:650}
+code{display:block;background:#e5eee5;font-size:.9rem;color:var(--teal);padding:12px 18px;border-radius:8px;margin-bottom:14px}
+footer{margin-top:43px;padding:30px 0;font-size:.89rem;color:#e7f2e9;background:var(--dark)}
+footer a{color:white}
+footer p+p{margin-top:7px}
+@media(max-width:950px){
+  :root{font-size:16px}
+  .spec,.strips,.cards>div,.studybox,.import,.meter,.estimate,.numbers{padding-inline:21px}
+  .grid{gap:27px}
+  .checkgrid{gap:12px}
+  .comparison{gap:22px}
+  .bar{grid-template-columns:80px minmax(0,1fr) 54px;gap:7px}
+}
+@media(max-width:730px){
+  .top{min-height:57px;gap:8px}
+  nav{gap:10px;font-size:.81rem}
+  .brand{font-size:1rem;gap:7px}
+  .brand svg{width:24px}
+  .wrap{width:min(92%,580px)}
+  h1{font-size:clamp(1.8rem,7.55vw,2.45rem);margin:10px 0}
+  h2{font-size:1.67rem}
+  .headline{gap:6px}
+  .headline .kicker,.headline a{font-size:.72rem;letter-spacing:0}
+  .dek{font-size:1rem;margin-bottom:17px}
+  main>section+section{margin-top:30px}
+  main>section,#twins{padding-top:26px}
+  .fixture{border-radius:16px}
+  .spec,.strips{padding-inline:15px}
+  .spec{padding-top:14px;gap:0}
+  .spec strong{font-size:.96rem}
+  .spec span{font-size:.79rem}
+  .strips{padding-block:9px 16px;gap:6px}
+  .strips>div{grid-template-columns:45px minmax(0,1fr);gap:6px}
+  .strips>div>span{font-size:.8rem}
+  .strip>span{font-size:.82rem;padding:8px 2px}
+  .cards>div{padding:15px 12px}
+  .scenario{gap:5px}
+  .letter{font-size:.85rem;width:24px;height:24px}
+  .scenario h2{font-size:1.02rem;letter-spacing:0}
+  .cards p{font-size:.88rem;line-height:1.47;margin:8px 0}
+  .out{flex-direction:column;align-items:flex-start;font-size:.91rem;margin-bottom:10px}
+  .out strong{font-size:clamp(1.65rem,7.3vw,2.4rem)}
+  .cards button{font-size:.82rem;padding:6px 8px;min-height:39px}
+  .grid,.comparison,.filegrid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tabs button{font-size:.88rem;padding:7px 10px}
+  .meter,.studybox,.numbers,.import,.estimate{padding:18px 16px}
+  .bar{font-size:.86rem;grid-template-columns:75px minmax(0,1fr) 51px;min-height:31px}
+  .bars p,.note,#why{font-size:.84rem}
+  .pick span{display:block;margin-bottom:4px}
+  .comparison{padding:16px 0}
+  details{padding:13px}
+  table,details p{font-size:.86rem}
+  th,td{padding:5px 3px}
+  .estimate{position:static}
+  .filegrid button{width:100%}
+}
+@media(max-width:385px){
+  .wrap{width:94%}
+  nav{gap:7px;font-size:.76rem}
+  .scenario{display:block}
+  .letter{margin-bottom:6px}
+  .headline .kicker,.headline a{font-size:.68rem}
+  .cards>div{padding:13px 10px}
+  .cards p{font-size:.84rem}
+  .cards button{font-size:.76rem}
+  .cards h2{min-height:2.4em}
+  .strip>span{font-size:.79rem}
+}
+@page{size:A4;margin:16mm}
+@media print{
+  :root{font-size:11pt;background:white;color:#122}
+  body>*{display:none!important}
+  body>#paper[hidden]{display:block!important}
+  #paper h2,#paper p{margin-bottom:10pt}
+  #paper h3{font-size:15pt}
+  #paper .gap{font-size:14pt}
+}</style></head>
+<body><header class="wrap top"><span class="brand"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M1 4h28M1 13h20M1 22h12" stroke="#0c6262" stroke-width="6"/></svg>缓存写入</span>
+<nav><a href="#study">公开回放</a><a href="#check">本地试算</a><a href="https://github.com/tryu-ai/same-total/blob/main/tokens/cache/README.zh.md">GitHub</a><a id="swap" hreflang="en" href="../index.html">EN</a></nav></header>
+<main class="wrap">
+<noscript>下方逐周表可直接查看。交互试算需要启用 JavaScript。</noscript>
+<section id="twins">
+<div class="pair headline"><p class="kicker">GEMINI 4　/　输入成本</p>
+<a href="#rules">2027 年 1 月 12 日 · 预告规则 ↘</a></div>
+<h1>同样命中 25%，都该写缓存吗？</h1>
+<p class="dek">关闭新写入后，已有的缓存依然能读。两组任务的差别，就在还能读到多少。</p>
+<div class="fixture">
+<div class="spec row"><strong>两次请求，各输入 16,384 个 token</strong><span>构造示例 · 只算输入</span></div>
+<div class="strips" role="img" aria-label="开写入时，首次写入 16,384，第二次读取 8,192，写入 8,192。两种情况的这些计数相同。">
+<div><span>第一次</span><div class="strip"><span>写入 16,384</span></div></div>
+<div><span>第二次</span><div class="strip"><span class="read">读取 8,192</span><span>写入 8,192</span></div></div>
+</div>
+<div class="cards">
+<div><div class="scenario"><span class="letter">A</span><h2>第一次写入才有命中</h2></div>
+<p>两次请求共用开头。关掉写入，第二次能读到的数量降到零。</p>
+<div class="out"><span>开写入省</span><strong id="coldValue">5.00%</strong></div>
+<button id="cold">看这一笔 ↘</button></div>
+<div><div class="scenario"><span class="letter">B</span><h2>命中来自别处</h2></div>
+<p>第二次请求的开头已由同项目的其他调用写入。关掉这两次写入，仍能读到 8,192 个。</p>
+<div class="out"><span>开写入贵</span><strong id="warmValue">24.59%</strong></div>
+<button id="warm">看这一笔 ↘</button></div>
+</div></div>
+<p class="note" id="footnote">按同一组两次请求开写入相对关闭的差异，假定能写的未命中部分全部写入。没有向 Gemini 发请求。</p>
+</section>
+<section id="ruler">
+<div class="kicker">01　/　保本线</div>
+<div class="grid">
+<div><h2>额外读到多少才值得写？</h2>
+<p>每写一个 token 多付原价的 0.25，每多读到一个省 0.95。先扣掉关写入后还能命中的部分。</p>
+<p class="formula">写 19 个，额外读 5 个保本。多读到第 6 个才省钱。</p>
+<p id="threshold"></p>
+<p class="note">这里按 token 计，不按请求数计。写入量变了，分界也会变。真实前缀可能按块变化。</p></div>
+<div class="meter">
+<div class="pair"><label for="survive">关闭后仍命中的 token</label><strong id="count"></strong></div>
+<input type="range" id="survive" value="0" min="0" max="8192" step="1">
+<div class="pair"><span>A　0</span><span>8,192　B</span></div>
+<div class="row snaps"><button data-stay="0">A</button><button data-stay="1724">1,724</button><button data-stay="1725">1,725</button><button data-stay="8192">B</button></div>
+<p id="result" role="status"></p>
+<div class="pair"><span>开启写入</span><strong id="onBill"></strong></div>
+<div class="pair"><span>关闭写入</span><strong id="offBill"></strong></div>
+<p class="note">按 1 万对相同请求、Carbon Standard 输入价折算美元。滑块只改对照情景下的读取量，不能预测命中。</p>
+</div></div></section>
+<section id="study">
+<div class="kicker">02　/　公开负载回放</div>
+<h2>等前缀重复一次再写呢？</h2>
+<p class="dek">把预告的相对价格套到两套公开序列。等一次能少写，也会错过后面的读取折扣。切换工作量，看看哪一项更贵。</p>
+<div class="row tabs" id="sets" role="group" aria-label="样本"><button data-dataset="agent">智能体</button><button data-dataset="traceA">聊天</button><button data-dataset="coder">编程</button><button data-dataset="thinking">推理</button><button data-dataset="traceB">API</button></div>
+<div class="studybox">
+<div class="pair"><div><h3 id="traceTitle"></h3><p class="note" id="size"></p></div>
+<label class="pick"><span>回放假设</span><select id="assumption"></select></label></div>
+<div class="comparison">
+<div class="deltaBox"><p>等一次相对默认写入 · 仅输入</p><strong id="change" role="status"></strong><p id="why"></p></div>
+<div class="bars"><p>不共享且不写入的输入成本设为 100</p>
+<div class="bar"><span>全冷</span><div><b id="coldBar"></b></div><strong id="coldVal"></strong></div><div class="bar"><span>默认</span><div><b id="defaultBar"></b></div><strong id="defaultVal"></strong></div><div class="bar"><span>等一次</span><div><b id="waitBar"></b></div><strong id="waitVal"></strong></div><div class="bar"><span>已知末次</span><div><b id="lastBar"></b></div><strong id="lastVal"></strong></div>
+</div></div>
+<p id="units"></p><p class="note" id="note"></p>
+</div>
+<p>共享范围可能反转结论。编程序列只在同一请求树内共享，等一次省 6.91%。假定整份样本在一个虚构的公共空间共享，等一次反而贵 3.99%。</p>
+<button id="flip">切换编程样本的共享范围 ⇄</button>
+<details><summary>查看智能体的 16 周结果与全部回放假设</summary>
+<div class="grid">
+<div><p>FreeInference 仅取外层请求，限同一会话、模型和提供方。按 o200k_base 每 16 个 token 一块，舍去不满一块的末尾。样本没有单请求会话，重复率很高。16 周等待策略的模拟输入费都更高。</p>
+<p>百炼四个短窗口共 269,681 条，按父子请求相连的树划分，默认假定到达五秒后可用。窗口边缘可能看不到后续请求。API 样本在树内没有复用机会。虚构合池不能证明跨树共享可行或获准。</p>
+<p>主设置只看严格早于本次开始、完成不超过五分钟的请求。共同前缀至少 4,096 个 token，窗口内按理想留存。默认写入全部合格未命中后缀，等待策略须先见一次匹配。已知末次只跳过每条路线最后的写入，需要事先知道结束点。读取可刷新，全冷始终不写。</p>
+<p>原模型、分词和缓存实现都不同。没有观察 Gemini 账单。主方案在回放前本机留存校验值，第二批样本是看过主结果后增补的。</p></div>
+<table><caption>FreeInference · 主设置</caption><thead><tr><th scope="col">周起日</th><th scope="col">请求</th><th scope="col">等待相对默认</th></tr></thead><tbody><tr><th scope="row">2026-05-17</th><td>10,548</td><td>+10.63%</td></tr><tr><th scope="row">2026-05-24</th><td>12,604</td><td>+19.35%</td></tr><tr><th scope="row">2026-05-31</th><td>7,157</td><td>+25.78%</td></tr><tr><th scope="row">2026-06-07</th><td>6,859</td><td>+25.86%</td></tr><tr><th scope="row">2026-06-14</th><td>35,609</td><td>+15.01%</td></tr><tr><th scope="row">2026-06-21</th><td>55,965</td><td>+16.42%</td></tr><tr><th scope="row">2026-06-28</th><td>48,532</td><td>+20.45%</td></tr><tr><th scope="row">2026-07-05</th><td>66,078</td><td>+22.79%</td></tr><tr><th scope="row">2026-07-12</th><td>67,773</td><td>+25.10%</td></tr><tr><th scope="row">2026-07-19</th><td>76,513</td><td>+26.83%</td></tr><tr><th scope="row">2026-07-26</th><td>79,770</td><td>+26.11%</td></tr><tr><th scope="row">2026-08-02</th><td>77,311</td><td>+24.82%</td></tr><tr><th scope="row">2026-08-09</th><td>160,063</td><td>+25.66%</td></tr><tr><th scope="row">2026-08-16</th><td>138,643</td><td>+25.53%</td></tr><tr><th scope="row">2026-08-23</th><td>156,313</td><td>+24.46%</td></tr><tr><th scope="row">2026-08-30</th><td>186,844</td><td>+26.92%</td></tr></tbody></table>
+</div></details>
+</section>
+
+<section id="check">
+<div class="kicker">03　/　本机复核</div>
+<h2>手头的数字，够做决定吗？</h2>
+<p class="dek">先给输入与读取量。写入量和关写入后的读取量不知道就留空，先看费用范围能不能排除一种选择。</p>
+<div class="row tabs" id="sets2" role="group" aria-label="本机示例">
+<button data-try="unknown">只有两列</button>
+<button data-try="cold">A · 没有剩余读取</button>
+<button data-try="warm">B · 全部仍能读取</button>
+<button data-try="other">混合长度</button>
+<button data-try="more">关写入后读得更多</button>
+</div>
+<div class="grid checkgrid">
+<div class="numbers">
+<p id="sourceLabel"></p>
+<label for="total">总输入，含命中</label><input id="total" type="text" maxlength="12" inputmode="numeric" autocomplete="off">
+<label for="hit">开写入时的读取量</label><input id="hit" type="text" maxlength="12" inputmode="numeric" autocomplete="off">
+<label for="cap">可写未命中量上限，选填</label><input id="cap" type="text" maxlength="12" inputmode="numeric" autocomplete="off" aria-describedby="capNote">
+<p class="note" id="capNote">留空按所有未命中部分作上限。导入 CSV 会剔除输入未满 4,096 的请求所能产生的写入。</p>
+<label for="write">写入量，实测或假设，选填</label><input id="write" type="text" maxlength="12" inputmode="numeric" autocomplete="off">
+<label for="off">关写入后的读取量，选填</label><input id="off" type="text" maxlength="12" inputmode="numeric" autocomplete="off">
+<label for="price">付费 Standard 每百万输入美元价</label>
+<select id="price"><option value="4">Carbon　$4.00</option><option value="3">Neon　$3.00</option><option value="1.5">Hydrogen　$1.50</option></select>
+</div>
+<div class="estimate"><p class="kicker">开写入减去关闭</p>
+<p id="error" role="alert" hidden></p>
+<div id="estimate"><h3 id="verdict" aria-live="polite"></h3><p class="gap" id="span"></p>
+<p id="reason"></p>
+<dl><div><dt>开启写入</dt><dd id="a"></dd></div><div><dt>关闭写入</dt><dd id="b"></dd></div><div><dt>相同命中、无加价</dt><dd id="c"></dd></div><div><dt>写入假设</dt><dd id="w"></dd></div><div><dt>关闭后读取假设</dt><dd id="s"></dd></div></dl>
+<p id="step"></p><p class="note" id="guard"></p></div>
+<div class="row"><button id="download">下载汇总</button><button id="print">打印</button><button id="reset">清除</button></div>
+</div></div>
+<div class="import">
+<h3>从本机 CSV 读入</h3>
+<p>固定表头 input,cached。每个文本请求一行，填非负整数。第二份表可选，按第一份表的任务及顺序，填关写入后的结果。两边每行输入长度必须相同，内容和设置另行核验。</p>
+<div class="filegrid">
+<div><label for="onFile">开启写入 · 必选</label><input id="onFile" type="file" accept=".csv,text/csv"></div>
+<div><label for="offFile">关闭写入 · 可选</label><input id="offFile" type="file" accept=".csv,text/csv"></div>
+<button id="load">本机读取</button></div>
+<p class="note" id="fileState" role="status"></p>
+<p class="note">每份 UTF-8 文件最多 4 MB、20 万行，不含引号或多余字段。不要放提示词、标识或密钥。页面载入后不主动联网，可先保存再断网用。下载与打印只含汇总和假设，金额和用量请妥善保管。</p>
+<div class="row samples"><span>下载示例</span>
+<button data-file="twins">开写入</button><button data-file="cold-off">A · OFF</button><button data-file="warm-off">B · OFF</button>
+<a href="https://github.com/tryu-ai/same-total/blob/main/tokens/cache/README.zh.md">命令行与限制</a></div>
+</div></section>
+<section id="rules">
+<div class="kicker">04　/　规则与边界</div>
+<h2>当轮不写，仍能读取</h2>
+<div class="grid"><div>
+<p>按 12 月 11 日公告，Gemini Developer API 的 Gemini 4 计划在 2027 年 1 月 12 日更新。合格的自动写入按基础输入价 1.25 倍，命中读取仍为 0.05 倍，其他输入按原价。写入后默认至少五分钟具备享受读取折扣的资格。</p>
+<p>默认开启。Interactions 的关闭写入参数需要逐次传递，后续轮次不继承。会话存储是另一项设置。参数可提前传入，待付费写入开始时生效。</p>
+<code>cache_control={"mode": "off"}</code>
+<p>暂不适用于 Batch。页面不算早期型号、输出费、存储、税费、折扣、赠额、Vertex AI 和订阅套餐。</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/changelog">更新公告</a> · <a href="https://ai.google.dev/gemini-api/docs/caching">缓存指南</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">基础价目</a></p>
+</div>
+<div>
+<p>固定总输入和服务层。R 是开启时的读取，S 是关闭后的读取，W 是开启时新增写入。按普通输入 token 折算，开启相对关闭的费用差为</p>
+<p class="formula">0.25 × W − 0.95 × (R − S)</p>
+<p>若缺 S，先假定已有读取能保留零到全部。若实测 S 更高可以直接输入。缺 W 时从零算到可写上限。范围是宽松边界，有些组合无法实现。只知道读取量，无法确认付费写入量。</p>
+<p>两轮实测可能互相预热。需要独立且获准的作用域，核对任务、初始缓存、路由及时间。这里不用为试算发起付费请求。</p>
+<p><a href="https://github.com/tryu-ai/same-total/blob/main/tokens/cache/README.zh.md">方法、程序和数据许可</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap"><p>独立研究 · 价目核验 2026.12.14</p>
+<p><a href="https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1">FreeInference</a> · Nixon, Tian, Zheng, Gunawi &amp; Yang (2026) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 重新回放后汇总</p>
+<p><a href="https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912">Qwen-Bailian</a> · Apache 2.0 · 独立计算　/　<a href="../../switch/zh/index.html">按时交付</a>　/　<a href="../../zh/index.html">千问迁移</a></p></div></footer>
+<section id="paper" aria-label="打印汇总" hidden></section>
+<script>'use strict';
+const compareCache=(()=>{
+  "use strict";
+  const fail=(why)=>{throw new Error(why)};
+  const safe=(n,lo,hi)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi;
+  function read(text){
+    if(text.length>4000000)fail("size");
+    const rows=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").split("\n");
+    if(rows[rows.length-1]==="")rows.pop();
+    if(rows.shift()!=="input,cached")fail("header");
+    if(!rows.length||rows.length>200000)fail("size");
+    let I=0,R=0,W=0,N=0;
+    const v=new Int32Array(rows.length);
+    for(let j=0;j<rows.length;j++){
+      const parts=/^([1-9][0-9]{0,6}),(0|[1-9][0-9]{0,6})$/.exec(rows[j]);
+      if(!parts)fail("shape");
+      const p=+parts[1],r=+parts[2];
+      if(p>2000000||r>p||(p<4096&&r>0))fail("range");
+      I+=p;R+=r;v[j]=p;
+      if(p>=4096){N++;W+=p-r;}
+    }
+    return {totals:{calls:rows.length,at_floor:N,input:I,reads:R,write_cap:W},sizes:v};
+  }
+  function combine(a,b=null){
+    if(b!==null&&(a.sizes.length!==b.sizes.length||a.sizes.some((n,j)=>n!==b.sizes[j])))fail("order");
+    return {...a.totals,off_reads:b?b.totals.reads:null};
+  }
+  function project(totals,writes=null){
+    const {input:i,reads:r,write_cap:cap,off_reads:s}=totals;
+    if(!safe(i,1,400000000000)||!safe(r,0,i)||!safe(cap,0,i-r))fail("total");
+    if(s!==null&&!safe(s,0,i))fail("off");
+    if(writes!==null&&!safe(writes,0,cap))fail("write");
+    const min=writes??0,max=writes??cap;
+    const base=20*(i-r)+r;
+    const on=[base+5*min,base+5*max];
+    const off=[20*i-19*(s??r),20*i-19*(s??0)];
+    const lo=on[0]-off[1],hi=on[1]-off[0];
+    const direction=lo>0?"off":hi<0?"on":lo===0&&hi===0?"equal":
+      hi===0?"on_or_equal":lo===0?"off_or_equal":"depends";
+    return {...totals,assumed_writes:writes,base20_same_reads:base,on20:on,off20:off,
+      on_minus_off20:[lo,hi],direction,
+      max_writes_for_no_increase:s!==null&&r>=s?Math.floor(19*(r-s)/5):null,
+      extra_reads_for_strict_saving:writes===null?null:1+Math.floor(5*writes/19),scale:20};
+  }
+  return {read,combine,project};
+})();
+const ZH=true;
+const STUDY={"agent":{"high":{"requests":1186582,"units":12002,"win":324,"tie":176,"lose":11502,"defaultR":193261937328,"defaultW":9593223264,"waitR":187177251808,"waitW":8393635232,"cold":4058461680000,"default":434450987088,"wait":544062071808,"last":432585656608},"long":{"requests":1186582,"units":12002,"win":404,"tie":40,"lose":11558,"defaultR":196530539216,"defaultW":6378255472,"waitR":193294268032,"waitW":5806081520,"cold":4058461680000,"default":356272712256,"wait":414900994992,"last":354669855936},"main":{"requests":1186582,"units":12002,"win":309,"tie":40,"lose":11653,"defaultR":193324218336,"defaultW":9584576352,"waitR":187329007920,"waitW":8480080784,"cold":4058461680000,"default":433224413376,"wait":541610933440,"last":431359879696},"short":{"requests":1186582,"units":12002,"win":307,"tie":40,"lose":11655,"defaultR":181076855904,"defaultW":21831938784,"waitR":166502263056,"waitW":16827399952,"cold":4058461680000,"default":727161111744,"wait":979055681696,"last":724213729744}},"traceA":{"pool5":{"requests":43058,"units":1,"win":0,"tie":0,"lose":1,"defaultR":22277952,"defaultW":39220256,"waitR":11073120,"waitW":13186352,"cold":2001152320,"default":1773972512,"wait":1856694800,"last":1773972512},"tree0":{"requests":43058,"units":23101,"win":2603,"tie":19097,"lose":1401,"defaultR":21966528,"defaultW":39531680,"waitR":10859488,"waitW":13010000,"cold":2001152320,"default":1781446688,"wait":1859872048,"last":1670757808},"tree30":{"requests":43058,"units":23101,"win":2589,"tie":19097,"lose":1415,"defaultR":22417472,"defaultW":39080736,"waitR":11132192,"waitW":13310912,"cold":2001152320,"default":1770624032,"wait":1856195232,"last":1660882672},"tree5":{"requests":43058,"units":23101,"win":2600,"tie":19097,"lose":1404,"defaultR":22094976,"defaultW":39403232,"waitR":11007280,"waitW":13010128,"cold":2001152320,"default":1778363936,"wait":1857064640,"last":1667841056}},"coder":{"pool5":{"requests":43011,"units":1,"win":0,"tie":0,"lose":1,"defaultR":122171456,"defaultW":94478832,"waitR":100642240,"waitW":37314160,"cold":4937823360,"default":3088959856,"wait":3212191600,"last":3088956496},"tree0":{"requests":43011,"units":26406,"win":12913,"tie":11344,"lose":2149,"defaultR":49889488,"defaultW":166760800,"waitR":32117360,"waitW":23652624,"cold":4937823360,"default":4823727088,"wait":4445856640,"last":4139874848},"tree30":{"requests":43011,"units":26406,"win":13204,"tie":11344,"lose":1858,"defaultR":35423696,"defaultW":181226592,"waitR":17410992,"waitW":24580688,"cold":4937823360,"default":5170906096,"wait":4729917952,"last":4471783056},"tree5":{"requests":43011,"units":26406,"win":12950,"tie":11344,"lose":2112,"defaultR":47228416,"defaultW":169421872,"waitR":27339728,"waitW":26255456,"cold":4937823360,"default":4887592816,"wait":4549645808,"last":4201517136}},"thinking":{"pool5":{"requests":10812,"units":1,"win":1,"tie":0,"lose":0,"defaultR":10032576,"defaultW":26410624,"waitR":7555056,"waitW":3744512,"cold":1028434560,"default":969868736,"wait":903611056,"last":969868736},"tree0":{"requests":10812,"units":9612,"win":2189,"tie":7205,"lose":218,"defaultR":6449328,"defaultW":29993872,"waitR":4373520,"waitW":2958528,"cold":1028434560,"default":1055866688,"wait":960130320,"last":921017088},"tree30":{"requests":10812,"units":9612,"win":2244,"tie":7205,"lose":163,"defaultR":4779488,"defaultW":31663712,"waitR":2494416,"waitW":3331712,"cold":1028434560,"default":1095942848,"wait":997699216,"last":958549568},"tree5":{"requests":10812,"units":9612,"win":2191,"tie":7205,"lose":216,"defaultR":6390288,"defaultW":30052912,"waitR":4232496,"waitW":3078384,"cold":1028434560,"default":1057283648,"wait":963409056,"last":922367488}},"traceB":{"pool5":{"requests":172800,"units":1,"win":1,"tie":0,"lose":0,"defaultR":6452272,"defaultW":17240064,"waitR":6041120,"waitW":746464,"cold":3134144320,"default":3097751472,"wait":3023095360,"last":3097751472},"tree0":{"requests":172800,"units":172800,"win":3216,"tie":169584,"lose":0,"defaultR":0,"defaultW":23692336,"waitR":0,"waitW":0,"cold":3134144320,"default":3252606000,"wait":3134144320,"last":3134144320},"tree30":{"requests":172800,"units":172800,"win":3216,"tie":169584,"lose":0,"defaultR":0,"defaultW":23692336,"waitR":0,"waitW":0,"cold":3134144320,"default":3252606000,"wait":3134144320,"last":3134144320},"tree5":{"requests":172800,"units":172800,"win":3216,"tie":169584,"lose":0,"defaultR":0,"defaultW":23692336,"waitR":0,"waitW":0,"cold":3134144320,"default":3252606000,"wait":3134144320,"last":3134144320}}};
+const EXAMPLES={"twins":"input,cached\n16384,0\n16384,8192\n","cold-off":"input,cached\n16384,0\n16384,0\n","warm-off":"input,cached\n16384,0\n16384,8192\n","mixed":"input,cached\n3072,0\n24576,4096\n4096,0\n65536,4096\n24576,24576\n2048,0\n"};
+(()=>{
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const T=(en,cn)=>ZH?cn:en;
+  const put=(id,t)=>$(id).textContent=t;
+  const fmt=n=>n.toLocaleString("en-US");
+  const make=(tag,t="")=>{const x=document.createElement(tag);x.textContent=t;return x;};
+  const amount=(x,rate=4,repeat=1)=>{
+    // x = 20 * base-token equivalents. Use exact 10^-9 USD amounts, including half dollars/M.
+    const raw=BigInt(Math.abs(x))*BigInt(rate*10)*BigInt(repeat);
+    const nanos=raw*5n;
+    const whole=nanos/1000000000n, frac=String(nanos%1000000000n).padStart(9,"0");
+    const part=frac.slice(0,2)+frac.slice(2).replace(/0+$/,"");
+    return (x<0?"−":"")+"$"+fmt(whole)+"."+part;
+  };
+  const span=(row,toText)=>row[0]===row[1]?toText(row[0]):row.map(toText).join(" – ");
+  const pc=(x,y)=> (x===y?"":x>y?"+":"−")+Math.abs((x-y)/y*100).toFixed(2)+"%";
+  function trial(s){
+    const base=compareCache.combine(compareCache.read(EXAMPLES.twins));
+    return compareCache.project({...base,off_reads:s},24576);
+  }
+  function slider(n){
+    const ex=trial(n);
+    const gap=ex.on_minus_off20[0],on=ex.on20[0],off=ex.off20[0];
+    $("survive").value=n;
+    put("count",fmt(n));
+    put("onBill",amount(on,4,10000));
+    put("offBill",amount(off,4,10000));
+    const diff=amount(Math.abs(gap),4,10000);
+    put("result",gap<0?T(`Writes on save ${diff}`,`开写入省 ${diff}`):T(`Writes on cost ${diff} more`,`开写入贵 ${diff}`));
+    $("result").classList.toggle("high",gap>0);
+    put("threshold",T(`With 24,576 writes you need at least 6,468 extra reads to save. Here the difference is ${fmt(8192-n)}.`,
+       `写入 24,576 个，至少要多读 6,468 个才省钱。当前多读 ${fmt(8192-n)} 个。`));
+    for(const b of document.querySelectorAll("[data-stay]"))b.setAttribute("aria-pressed",String(+b.dataset.stay===n));
+  }
+  for(const b of document.querySelectorAll("[data-stay]"))b.onclick=()=>slider(+b.dataset.stay);
+  function example(n){
+    slider(n);$("ruler").scrollIntoView();$("survive").focus({preventScroll:true});
+  }
+  $("survive").oninput=e=>slider(+e.target.value);
+  $("cold").onclick=()=>example(0);
+  $("warm").onclick=()=>example(8192);
+  slider(0);
+  const configs={
+    main:T("5 min · 4,096","5 分钟 · 4,096"),
+    short:T("1 min · 4,096","1 分钟 · 4,096"),
+    long:T("15 min · 4,096","15 分钟 · 4,096"),
+    high:T("5 min · 8,192","5 分钟 · 8,192"),
+    tree5:T("Per tree · 5 s lag","树内 · 延迟 5 秒"),
+    tree0:T("Per tree · 0 s lag","树内 · 延迟 0 秒"),
+    tree30:T("Per tree · 30 s lag","树内 · 延迟 30 秒"),
+    pool5:T("Artificial pool · 5 s","虚构合池 · 延迟 5 秒")
+  };
+  const names={
+    agent:T("Agent sessions","智能体会话"),
+    traceA:T("Interactive chat","交互聊天"),
+    traceB:T("API automation","API 自动化"),
+    coder:T("Code generation","代码生成"),
+    thinking:T("Long reasoning","长推理")
+  };
+  let dataset="agent";
+  function choose(k,setting){
+    dataset=k;
+    const items=k==="agent"?["main","short","long","high"]:["tree5","tree0","tree30","pool5"];
+    $("assumption").replaceChildren(...items.map(id=>new Option(configs[id],id)));
+    if(setting && items.includes(setting))$("assumption").value=setting;
+    for(const b of document.querySelectorAll("[data-dataset]"))b.setAttribute("aria-pressed",String(b.dataset.dataset===k));
+    replay();
+  }
+  function replay(){
+    const key=$("assumption").value,row=STUDY[dataset][key],agent=dataset==="agent";
+    put("traceTitle",(agent?"FreeInference · ":"Qwen-Bailian · ")+names[dataset]);
+    put("size",T(`${fmt(row.requests)} requests · ${fmt(row.units)} scopes`,`${fmt(row.requests)} 条请求 · ${fmt(row.units)} 个统计组`));
+    put("change",pc(row.wait,row.default));
+    $("change").classList.toggle("high",row.wait>row.default);
+    const saved=row.defaultW-row.waitW, missed=row.defaultR-row.waitR;
+    const w=saved>=0?T(`${fmt(saved)} fewer writes`,`少写 ${fmt(saved)}`):T(`${fmt(-saved)} more writes`,`多写 ${fmt(-saved)}`);
+    put("why",T(`${w} and ${fmt(missed)} fewer reads, counted in tokens.`,`${w} 个，少读 ${fmt(missed)} 个，均按 token 计。`));
+    for(const key of ["cold","default","wait","last"]){
+      $(key+"Bar").style.width=(100*row[key]/row.cold/1.25)+"%";
+      put(key+"Val",(100*row[key]/row.cold).toFixed(2));
+    }
+    put("units",key==="pool5"?T("The entire trace shares one hypothetical cache. It provides only one combined outcome.","整份样本假设共用一个缓存，只能得到一个合计结果。"):
+      T(`Waiting costs less in ${fmt(row.win)} groups, more in ${fmt(row.lose)}, and the same in ${fmt(row.tie)}.`,
+        `等一次更省的有 ${fmt(row.win)} 组，更贵的有 ${fmt(row.lose)} 组，持平的有 ${fmt(row.tie)} 组。`));
+    const note=agent?T("Each session is one group. All sharing is restricted to the same session, provider and model. No single-call sessions here.","每个会话一组。只允许同一会话、提供方、模型内共享。这里没有单次请求会话。"):
+      key==="pool5"?T("The namespace is fictional. A counterexample to test scope assumptions only.","公共范围是刻意构造的，只用于检验共享假设。"):
+      dataset==="traceB"?T("Every request in this sample is a root. A tree cannot reuse anything here by construction.","这份样本每条请求都是根节点。限定树内时，规则本身就排除了复用。"):
+      T("One group per connected request tree. Five-minute lookback. The assumed delay substitutes for unknown completion times.","一个请求树一组，回看五分钟，用设定的延迟代替未知的完成时间。");
+    put("note",note);
+  }
+  $("assumption").onchange=replay;
+  for(const b of document.querySelectorAll("[data-dataset]"))b.onclick=()=>choose(b.dataset.dataset);
+  $("flip").onclick=()=>{
+    choose("coder",dataset==="coder"&&$("assumption").value==="tree5"?"pool5":"tree5");
+    $("sets").scrollIntoView({block:"start"});
+    $("assumption").focus({preventScroll:true});
+  };
+  choose("agent");
+  const labels={unknown:T("Two columns only","只有两列"),warm:T("Already warm","已有缓存"),
+    cold:T("Fresh cache","当前两次调用前为空"),other:T("Mixed lengths","混合长度"),
+    more:T("Off reads more","关写入后读得更多"),entry:T("Manual totals","手工总计"),file:T("Local CSV","本机 CSV")};
+  const states={on:T("Writes on cost less","开写入更省"),off:T("Writes off cost less","关写入更省"),
+    on_or_equal:T("On costs no more","开写入不更贵"),off_or_equal:T("Off costs no more","关写入不更贵"),
+    equal:T("Same estimated cost","试算相同"),depends:T("Either could cost less","仍可能向两边变化")};
+  const messages={
+    include:T("Choose the writes-on file first.","请先选择开启写入的文件。"),
+    shape:T("Use two unsigned integers per row. No whitespace, thousands separators or blank lines.","每行两个非负整数，不含空格、空行、千位分隔符或前导零。"),
+    header:T("Exact header required: input,cached","首行须为 input,cached。"),
+    range:T("Check counts. Input 1 to 2,000,000. Reads cannot exceed input. Use only eligible Gemini 4 text calls for reads.","每次输入 1 到 2,000,000，读取不能超过输入。未满 4,096 却有读取时请先核实适用规则。"),
+    size:T("Use 1 to 200,000 data rows per file, no more than 4 MB.","每份文件 1 至 20 万行，最多 4 MB。"),
+    order:T("The files differ in row count or per-row input. Match tasks before comparing.","两份文件行数或对应输入量不同，请先对齐任务。"),
+    total:T("Use whole tokens. Input from 1 to 400 billion. Reads plus the ceiling cannot exceed input.","按完整 token 填写，输入 1 到 4,000 亿，命中加上限不能超过输入。"),
+    write:T("Writes exceed the ceiling or are not whole tokens.","写入量超过上限或不是非负整数。"),
+    off:T("Check the off reads. They cannot exceed total input.","关闭后的读取量须为非负整数且不能超过总输入。"),
+    io:T("Cannot read the selected UTF-8 file.","未能读取所选 UTF-8 文件。")
+  };
+  const ids=["total","hit","cap","write","off"];
+  let report=null,raw=null,source="",stamp=0;
+  function blank(alert=""){
+    report=null;
+    $("error").hidden=!alert;put("error",alert);
+    $("estimate").hidden=true;
+    $("download").disabled=$("print").disabled=true;
+    for(const k of ["verdict","span","a","b","c","w","s","step","guard","reason","paper"])put(k,"");
+  }
+  function countText(id,missing){
+    const x=$(id).value;
+    if(x===""&&missing!==undefined)return missing;
+    return /^(0|[1-9][0-9]{0,11})$/.test(x)?+x:NaN;
+  }
+  function sourceTag(){
+    return (["file","entry"].includes(source)?"":T("Example · ","示例 · "))+labels[source]+
+      (raw?T(` · ${fmt(raw.calls)} calls · ${fmt(raw.at_floor)} at 4,096+`,` · ${fmt(raw.calls)} 次 · 达到 4,096 的有 ${fmt(raw.at_floor)} 次`):"");
+  }
+  function update(){
+    blank();
+    put("sourceLabel",sourceTag());
+    const i=countText("total"), r=countText("hit"), cap=countText("cap",i<4096?0:i-r), s=countText("off",null),w=countText("write",null);
+    try{
+      if((i<4096&&(r>0||cap>0||s>0))||(raw&&raw.at_floor===0&&s>0))throw new Error("range");
+      const params={calls:raw?.calls??null,at_floor:raw?.at_floor??null,input:i,reads:r,write_cap:cap,off_reads:s};
+      const out=compareCache.project(params,w);
+      const rate=+$("price").value;
+      const money=x=>amount(x,rate);
+      const bound=w===null?[0,cap]:[w,w],known=s!==null;
+      const safeWrites=out.max_writes_for_no_increase;
+      report={...out,origin:source,usd_per_million:rate,model:$("price").selectedOptions[0].text.split("　")[0],
+        basis:"Gemini Developer API, paid Standard input, Jan 12 2027 scenario. Divide cost20 by 20 for equivalent base tokens."};
+      $("estimate").hidden=false;$("download").disabled=$("print").disabled=false;
+      put("a",span(out.on20,money));put("b",span(out.off20,money));put("c",money(out.base20_same_reads));
+      put("w",span(bound,fmt));put("s",span(known?[s,s]:[0,r],fmt));
+      put("verdict",states[out.direction]);
+      put("span",span(out.on_minus_off20,x=>(x>0?"+":"")+money(x)));
+      let note;
+      if(!known){
+        note=T("We allow off reads from zero through all current reads. Fill them in to narrow the range.","暂设关闭后的读取量从零到当前全部命中。补上关闭后的读取量可缩小范围。");
+      }else if(s>r){
+        note=T("More reads with writes off. Check warmth, routing, sampling and task order before explaining the difference.","关闭后反而读得更多。先查两轮的初始缓存、路由、抽样与任务顺序。");
+      }else{
+        note=T(`At these read counts the write premium is covered up to ${fmt(safeWrites)} written tokens. Eligible ceiling here is ${fmt(cap)}.`,
+          `按这两轮的读取量，最多写 ${fmt(safeWrites)} 个 token 能抵消加价。本批的可写上限是 ${fmt(cap)} 个。`);
+      }
+      put("reason",note);
+      const need=w===null?Math.floor(5*cap/19)+1:out.extra_reads_for_strict_saving;
+      put("step",T(`At ${fmt(w??cap)} writes, strict savings require at least ${fmt(need)} extra reads.`,
+        `按写入 ${fmt(w??cap)} 个计，至少需要额外读取 ${fmt(need)} 个才会更省。`));
+      if(i<4096 || raw?.at_floor===0){
+        put("reason",T("No input reaches 4,096 tokens in this sample.","本批没有任何一次输入达到 4,096 个 token。"));
+        put("step",T("The simulated write premium is zero.","在这套规则下，模拟写入加价为零。"));
+      }
+      put("guard",T("USD · input only · same traffic. Bounds may be loose. Confirm initial cache state and priced writes.","美元 · 只算同批输入。边界可能较宽，需复查初始缓存和实际计费写入量。"));
+    }catch(e){blank(messages[e.message]||messages.total);}
+  }
+
+function selected(button){
+    for(const b of document.querySelectorAll("[data-try]"))b.setAttribute("aria-pressed",String(button===b.dataset.try));
+  }
+  function clearFiles(){
+    $("onFile").value="";$("offFile").value="";
+  }
+  function load(results,kind,writes){
+    stamp++;raw=results;source=kind;selected(kind);clearFiles();
+    put("fileState","");
+    for(const [j,v] of [raw.input,raw.reads,raw.write_cap,writes,raw.off_reads].entries())$(ids[j]).value=v??"";
+    update();
+  }
+  function tryIt(key){
+    const v=compareCache.read(EXAMPLES[key==="other"?"mixed":"twins"]);
+    const off=key==="cold"?compareCache.read(EXAMPLES["cold-off"]):key==="warm"?compareCache.read(EXAMPLES["warm-off"]):null;
+    const t=compareCache.combine(v,off);
+    if(key==="more")t.off_reads=12288;
+    load(t,key,off?t.write_cap:null);
+  }
+  function clear(){
+    stamp++;clearFiles();raw=null;source="entry";selected(null);
+    for(const id of ids)$(id).value="";
+    put("fileState","");put("sourceLabel",labels.entry);$("price").value="4";
+    blank(T("Cleared. Enter two totals or try an example.","已清除。请填两个总数或选择示例。"));
+  }
+  for(const b of document.querySelectorAll("[data-try]"))b.onclick=()=>tryIt(b.dataset.try);
+  $("reset").onclick=()=>clear();
+  for(const id of ids)$(id).oninput=()=>{
+    stamp++;clearFiles();put("fileState","");
+    selected(null);
+    if(["total","hit","cap"].includes(id)){
+      raw=null;
+      if(id!=="cap")$("cap").value="";
+      $("write").value="";$("off").value="";
+    }
+    if(source!=="file"||!raw)source="entry";
+    update();
+  };
+  $("price").onchange=()=>{if(report)update();};
+  for(const id of ["onFile","offFile"])$(id).onchange=()=>{
+    stamp++;raw=null;source="file";selected(null);put("sourceLabel",labels.file);
+    for(const k of ids)$(k).value="";
+    const n=Number(Boolean($("onFile").files[0]))+Number(Boolean($("offFile").files[0]));
+    const note=T(`${n} file(s) selected. Click Read locally.`,`已选择 ${n} 份文件。点「本机读取」。`);
+    put("fileState",note);blank(note);
+  };
+  async function readFile(f){
+    if(f.size>4000000)throw new Error("size");
+    return compareCache.read(new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()));
+  }
+  $("load").onclick=async()=>{
+    const now=++stamp;
+    const a=$("onFile").files[0],b=$("offFile").files[0];
+    raw=null;source="file";put("sourceLabel",labels.file);selected(null);
+    for(const k of ids)$(k).value="";
+    blank(T("Checking…","校验中…"));
+    try{
+      if(!a)throw new Error("include");
+      const left=await readFile(a),right=b?await readFile(b):null;
+      if(now!==stamp)return;
+      const t=compareCache.combine(left,right);
+      load(t,"file",null);
+      put("fileState",T("Loaded totals. File inputs cleared.","汇总已读入。文件选择已清除。"));
+      $("check").scrollIntoView();$("write").focus({preventScroll:true});
+    }catch(e){
+      if(now!==stamp)return;
+      const msg=Object.hasOwn(messages,e.message)?messages[e.message]:messages.io;
+      blank(msg);put("fileState",msg);
+      clearFiles();
+    }
+  };
+  function download(data,type,name){
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    const n=make("a");
+    n.href=url;n.download=name;document.body.append(n);n.click();n.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  $("download").onclick=()=>{if(report)download(JSON.stringify(report,null,2)+"\n","application/json","cache-summary.json");};
+  for(const n of document.querySelectorAll("[data-file]"))n.onclick=()=>{
+    const id=n.dataset.file;
+    download(EXAMPLES[id],"text/csv;charset=utf8",id+".csv");
+  };
+  function printSheet(){
+    const page=$("paper");
+    page.replaceChildren();
+    if(!report)return;
+    page.append(make("h2",T("Gemini 4 · Cache writes","Gemini 4 · 缓存写入")),
+      make("p",T("Jan 12, 2027 scenario · Standard input · ","2027 年 1 月 12 日假设 · Standard 输入 · ")+report.model+"　$"+report.usd_per_million+" / 1M"),
+      make("p",sourceTag()),make("p",T("Total input ","总输入 ")+fmt(report.input)+T(" · Reads "," · 开启读取 ")+fmt(report.reads)+T(" · Ceiling "," · 可写上限 ")+fmt(report.write_cap)),
+      make("p",T("Writes on minus off, USD","开写入减关闭，美元")));
+    const summary=$("estimate").cloneNode(true);
+    summary.removeAttribute("id");
+    for(const n of summary.querySelectorAll("[id]"))n.removeAttribute("id");
+    page.append(summary,make("p",T("A missing write count ranges from zero to the eligible ceiling. With unknown off reads the scenario ranges from no reads to all current reads surviving. Validate actual billing and billing units separately.","未知写入量按零至可写上限，未知关闭后读取按零至现有命中保留。实际用量与费用需另行核验。")),
+      make("p","tryu-ai.github.io/same-total/tokens/cache/　·　2026.12.14"));
+  }
+  addEventListener("beforeprint",printSheet);
+  addEventListener("afterprint",()=>put("paper",""));
+  $("print").onclick=()=>{if(report){printSheet();window.print();}};
+  addEventListener("pagehide",clear);
+  function hash(){
+    const token=location.hash.slice(1);
+    const links=["study","rules","ruler","check","twins","coder","chat","tree","pool","cold-case","warm-case"];
+    if(["tree","pool","coder","chat"].includes(token)){
+      choose(token==="chat"?"traceA":"coder",token==="pool"?"pool5":"tree5");
+      $("study").scrollIntoView();
+    }
+    if(["cold-case","warm-case"].includes(token))example(token==="cold-case"?0:8192);
+    $("swap").href=(ZH?"../index.html":"zh/index.html")+(links.includes(token)?"#"+token:"");
+  }
+  tryIt("unknown");hash();
+  addEventListener("hashchange",hash);
+})();</script>
+</body></html>

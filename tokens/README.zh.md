@@ -4,6 +4,8 @@
 
 **[Gemini 4 · 五次都答对，几次赶得上？](https://tryu-ai.github.io/same-total/tokens/switch/zh/)**　同一题重复十次，400 秒时按更新时间算是 1 比 3，按程序查到的时间算是 1 比 1。[看六个配对任务](https://tryu-ai.github.io/same-total/tokens/switch/zh/#demo-10000) · [本地验收](https://tryu-ai.github.io/same-total/tokens/switch/zh/#check) · [样本与局限](switch/README.zh.md)
 
+**[Gemini 4 · 同样命中 25%，都该写缓存吗？](https://tryu-ai.github.io/same-total/tokens/cache/zh/)**　用两组公开请求回放。编程样本改一个共享假设，等待策略相对默认从省 6.91% 变为贵 3.99%。[自己试](https://tryu-ai.github.io/same-total/tokens/cache/zh/#check) · [研究与局限](cache/README.zh.md)
+
 **[单次更贵，一周反而省钱？](https://tryu-ai.github.io/same-total/tokens/week/zh/)**　16 周公开请求中，单次费用与每个活跃账号周费用有 5 次反向变化。[固定同一批账号](https://tryu-ai.github.io/same-total/tokens/week/zh/#both) · [四行复核](https://tryu-ai.github.io/same-total/tokens/week/zh/#check) · [本地处理 Copilot AI 积分](week/README.zh.md)
 
 把命中优先分给较短请求，模拟费用上涨 **12.78%**。优先分给较长请求，费用下降 **5.46%**。两次试算每周的输入量、输出量和命中总数分别相同。还缺的数是**有多少个命中的输入 token 来自输入长度超过 256,000 的请求**。

@@ -201,7 +201,7 @@ def render(zh):
 <h3>{t("Same list rates, new route", "原价相同，路由改变")}</h3>
 <p>{t("Google says that from Dec 15, 2026 requests to gemini-4-argon route to gemini-4-carbon. Preserve earlier Argon results. Check actual model version, thinking level, output limit, retries and timeouts. A model name alone will no longer identify the old model.", "按 Google 公告，2026 年 12 月 15 日起，gemini-4-argon 请求自动路由至 gemini-4-carbon。请保留旧记录，核验实际模型版本、思考档位、输出上限、重试与超时设置。之后只看请求名称已无法识别旧模型。")}</p>
 <p>{t("Both models moved off introductory rates after Nov 30. This page uses Standard USD per million tokens of $4 input, $0.20 cached input and $20 output including thoughts. A separate cache-write change is scheduled for Jan 12, 2027.", "两款模型的优惠期都在 11 月 30 日结束。这里每百万 token 按普通输入 4 美元、缓存读取 0.20 美元、含思考的输出 20 美元计算。2027 年 1 月 12 日另有缓存写入规则变化。")}</p>
-<p class="refs"><a href="{NOTES}">{t("Release notes", "公告")}</a> · <a href="{MIGRATE}">{t("Migration", "迁移")}</a> · <a href="{PRICE}">{t("Pricing", "价格")}</a> · <a href="{CACHE}">{t("Caching", "缓存")}</a></p>
+<p class="refs"><a href="{NOTES}">{t("Release notes", "公告")}</a> · <a href="{MIGRATE}">{t("Migration", "迁移")}</a> · <a href="{PRICE}">{t("Pricing", "价格")}</a> · <a href="{CACHE}">{t("Caching", "缓存")}</a> · <a href="{t('../cache/index.html','../../cache/zh/index.html')}">{t("Compare writes","写入试算")}</a></p>
 </div><div>
 <h3>{t("One puzzle, no leaderboard", "一题不足以排名")}</h3>
 <p>{t("On Nov 10, gnana70 ran ten background Interactions at high thinking. We independently solved the puzzle, verified the ten answers, and repriced reported token counts at December rates. These are repeated runs on one prompt. No paired task claims.", "11 月 10 日，gnana70 以高思考档做了十次后台调用。我们独立求解并核验十份答案，按 12 月的价格复算记录中的用量。同一道题重复多次，不能当成五组独立任务。")}</p>

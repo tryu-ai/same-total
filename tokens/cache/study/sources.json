@@ -1,0 +1,1076 @@
+{
+  "revision": "f65ece8f88f53e3d4e86766b565b8bc3f79344b1",
+  "files": {
+    "2026-05-17_2026-05-23/2026-05-17.jsonl.zst": {
+      "size": 484429,
+      "sha256": "f768c3a44d6c7eb02340adcb7bceaf5a451e20dc568d7a96d69f78bfb70e09a8",
+      "raw": {
+        "bytes": 41498593,
+        "sha256": "177942bb9835792d3b4f22b61ed632811a8e413ce75f0d0e4e4469dd45e6b3e2",
+        "lines": 25
+      }
+    },
+    "2026-05-17_2026-05-23/2026-05-18.jsonl.zst": {
+      "size": 334746,
+      "sha256": "553ce7e870a3f33b07f33dd513a20ed8828e6480dff21a63d08584b3a953bc33",
+      "raw": {
+        "bytes": 66922442,
+        "sha256": "c73376025d72834b7d2ebbb37ceb3098fa9044c94940b5a73b75539913907e06",
+        "lines": 14
+      }
+    },
+    "2026-05-17_2026-05-23/2026-05-19.jsonl.zst": {
+      "size": 2493421,
+      "sha256": "b750dada416518328f123dc1cab5d05a219b6467934a9860b79eb2656260df0b",
+      "raw": {
+        "bytes": 253608307,
+        "sha256": "ac10c64682ef21b8aec74f013d633143a41489772de10d79c9b354071e30c46e",
+        "lines": 8
+      }
+    },
+    "2026-05-17_2026-05-23/2026-05-20.jsonl.zst": {
+      "size": 103976,
+      "sha256": "ea26af1a19b0b33ee40d89f5007bfd67f66cf4ee574f8b8b2819b6b16865ec38",
+      "raw": {
+        "bytes": 9220443,
+        "sha256": "adfe09d432bd8951ae8118af7f002da5c3ebc5c510c098cc35c10d2f1f71940b",
+        "lines": 17
+      }
+    },
+    "2026-05-17_2026-05-23/2026-05-21.jsonl.zst": {
+      "size": 160758,
+      "sha256": "e855337d384114d7ffa219ca6fad05774c298b3647cfd1935e1cdc7d0e32ec9e",
+      "raw": {
+        "bytes": 24497594,
+        "sha256": "cccb96886adce8ebc62477608740a8fd8690a74cb051405f0540660d01196baf",
+        "lines": 15
+      }
+    },
+    "2026-05-17_2026-05-23/2026-05-22.jsonl.zst": {
+      "size": 273898,
+      "sha256": "452215935300db1df89dfb10e5c85769f8b1d3ff6a10532c8a8abea1378eb6a0",
+      "raw": {
+        "bytes": 35844573,
+        "sha256": "61aa55b9059a7f646a67a013b2d5d1228879a163eccf165f4c8dafcc790896e1",
+        "lines": 16
+      }
+    },
+    "2026-05-17_2026-05-23/2026-05-23.jsonl.zst": {
+      "size": 168235,
+      "sha256": "546fbd81ce41eb0d4804f53268c8bede4bcceaa840212ce64bc1408ef97a3a20",
+      "raw": {
+        "bytes": 24473040,
+        "sha256": "ff97595f957639e74693d79538ca0abe2c477ca106fd42376b8c872f74dcce94",
+        "lines": 11
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-24.jsonl.zst": {
+      "size": 1120831,
+      "sha256": "acc248f2f6ee358a97d453c2f372e32f5ffdb8de8105bb52078a660776719715",
+      "raw": {
+        "bytes": 134993468,
+        "sha256": "c900d70dbfab2262352d35a037d545f15ba0af377762483a0123cfa83821ecac",
+        "lines": 22
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-25.jsonl.zst": {
+      "size": 661566,
+      "sha256": "6b3e2d56f2a5a22451d996edb799ca9af0122781129a49178332c2488715479b",
+      "raw": {
+        "bytes": 120731619,
+        "sha256": "b9a14a97d63aaecf942ad6522c777802808b3bbc8fabc3d588db8039d3f9b5a3",
+        "lines": 43
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-26.jsonl.zst": {
+      "size": 416309,
+      "sha256": "c991804e6750db79351c73cfda3aec871b10887eeb96d9a5355177a2cc6b7b20",
+      "raw": {
+        "bytes": 84911956,
+        "sha256": "b31960dc8e251ba9835620187a27602d07f5489663558abf0f4273ec321a8473",
+        "lines": 21
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-27.jsonl.zst": {
+      "size": 634528,
+      "sha256": "f765215b40c2b89aa0de09426461ba2295655b1824652d98b762c253e02283d6",
+      "raw": {
+        "bytes": 108271090,
+        "sha256": "1e0aa8103e13594576aa95d631d2ef7a46815b0733cb456d486b98dd69c5deef",
+        "lines": 22
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-28.jsonl.zst": {
+      "size": 290896,
+      "sha256": "fe725b1e0b9883d2fe0e5f9d9f1542a9a04e096c8d3dcf942602bdfc329a4d70",
+      "raw": {
+        "bytes": 71871345,
+        "sha256": "9813d4233e1ba7c11845c4f79ce7f54d256479d353b078306c42ab0b2e36185b",
+        "lines": 8
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-29.jsonl.zst": {
+      "size": 243699,
+      "sha256": "21d676f447d7256cb69b2ed1ac2490fc611e23683c0a63bc8694e53cd321a06c",
+      "raw": {
+        "bytes": 44268133,
+        "sha256": "d74f355733ae324e440aa44e202e031a9067d8bcdff05067d986e500a12b3f88",
+        "lines": 16
+      }
+    },
+    "2026-05-24_2026-05-30/2026-05-30.jsonl.zst": {
+      "size": 177310,
+      "sha256": "de0416ab00cf4b580b95844558f9f508e657c0108766491df307988447833ce5",
+      "raw": {
+        "bytes": 29023241,
+        "sha256": "5607570a8ef3e3bcc0dbde8deef8b6d78208edc75c3e4636348db0c6db01af43",
+        "lines": 3
+      }
+    },
+    "2026-05-31_2026-06-06/2026-05-31.jsonl.zst": {
+      "size": 289794,
+      "sha256": "ec6a3baca17702a28dac1b0d53da10798cc5af1b2448617f303a9f07b11e6663",
+      "raw": {
+        "bytes": 35624491,
+        "sha256": "2cf8f3fd91f41c97622abb00f59e2a3c334735d12c981cfb433136d6dba2e7ef",
+        "lines": 11
+      }
+    },
+    "2026-05-31_2026-06-06/2026-06-01.jsonl.zst": {
+      "size": 295304,
+      "sha256": "f15e161472df66629ba73f3da0207ea732456068c4079c19df63432585e247a4",
+      "raw": {
+        "bytes": 67927133,
+        "sha256": "776e81a150dc2c0e40c7ca70cde90f327388c59e671fdc60dc280f22dfbc100e",
+        "lines": 8
+      }
+    },
+    "2026-05-31_2026-06-06/2026-06-02.jsonl.zst": {
+      "size": 143361,
+      "sha256": "fcc19259e5948e0759269059ed58287bbfbc31fdcff97acebaa083e65c7e37da",
+      "raw": {
+        "bytes": 31962298,
+        "sha256": "142beb2f04d7d20975a4f6fab94c297b3d62becfa502d425e3fc02ffd8a702cb",
+        "lines": 7
+      }
+    },
+    "2026-05-31_2026-06-06/2026-06-03.jsonl.zst": {
+      "size": 404013,
+      "sha256": "989d1cfb7c4afeee7e759105ed7f58cf4e888821bfabaaa7f70ea4dd2463bacd",
+      "raw": {
+        "bytes": 109998696,
+        "sha256": "ed7d923940f507264c01755cefda80fef541b33590f064f12c13be29ae683f76",
+        "lines": 13
+      }
+    },
+    "2026-05-31_2026-06-06/2026-06-04.jsonl.zst": {
+      "size": 76734,
+      "sha256": "6be5b22564a3f2b10e3db811df6908808592c86826a44f85a385c0cbed18c478",
+      "raw": {
+        "bytes": 18891209,
+        "sha256": "1e9ce791f21d8101b0567cd976bdaaa1ae5178580d1b7211ad3e98d3287246fe",
+        "lines": 3
+      }
+    },
+    "2026-05-31_2026-06-06/2026-06-05.jsonl.zst": {
+      "size": 257521,
+      "sha256": "36e9719dbdd784a882798be6c486415b2fd9df62c339d7174bc78fff29096420",
+      "raw": {
+        "bytes": 45020445,
+        "sha256": "56d85692eb9b3aa784c25e4fe032dd6293359bad53505f9907a1b3c305229509",
+        "lines": 18
+      }
+    },
+    "2026-05-31_2026-06-06/2026-06-06.jsonl.zst": {
+      "size": 103727,
+      "sha256": "ac71d23c0c190c399e90c031d918af982d985ea82dcb8989d9ddc7735328e97a",
+      "raw": {
+        "bytes": 27640697,
+        "sha256": "b7c7e1b0628be7e06d77afe6e00c6c489073509137d869174df8f55b21ec05b3",
+        "lines": 5
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-07.jsonl.zst": {
+      "size": 334465,
+      "sha256": "d83862e54d1106ffa45f54827cc09cbb762784af898c54d0487378e35d6307ed",
+      "raw": {
+        "bytes": 75197023,
+        "sha256": "6f5fc0bfaa34182614387479ba8bd2be6bcf2b20c5040ddbae0875dc517bad52",
+        "lines": 13
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-08.jsonl.zst": {
+      "size": 321824,
+      "sha256": "514b809beb3328bc033a11eab064d05d4a645e41d5b0715fca58a29510a2adbf",
+      "raw": {
+        "bytes": 86068996,
+        "sha256": "1e360f5581b0a4472889822be11c48a0bed5e53a3cdf1cd4e88e2ce2d31515d6",
+        "lines": 6
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-09.jsonl.zst": {
+      "size": 209637,
+      "sha256": "caadcd4ec0a48b32d14df51cc2dbbcff8efc86bd62c532cd58fb9c09ce779529",
+      "raw": {
+        "bytes": 27075343,
+        "sha256": "ec341a5e3ce06e9775d173325910c1c2cc065775b84bb95f97a23f146ff75fe9",
+        "lines": 15
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-10.jsonl.zst": {
+      "size": 206210,
+      "sha256": "44c9d9c7defb1ad5e0094639c4196c68932979f1adda479f1247a7ee7ea6c24a",
+      "raw": {
+        "bytes": 35635665,
+        "sha256": "d6ecbe97503f304577d8adc114915cecb435e07650de3ab204af16094b784b04",
+        "lines": 11
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-11.jsonl.zst": {
+      "size": 197921,
+      "sha256": "5784672e984f0b8296b594961e874b33232134cf27fbf6ee83ec87413e0a2d36",
+      "raw": {
+        "bytes": 34399765,
+        "sha256": "c9a61dd8bb60bb3757d5d583243bb66215e54f1f17445adf819c4d328173d6af",
+        "lines": 15
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-12.jsonl.zst": {
+      "size": 172078,
+      "sha256": "43594449e8035ec5bbaf187c36215727cdaf309dc996bb684fb37b4943ae6554",
+      "raw": {
+        "bytes": 22882193,
+        "sha256": "4da46ee065496a8dea3e5a860d91a998ce9c195b2f6b8ea58ef91aa10414565e",
+        "lines": 12
+      }
+    },
+    "2026-06-07_2026-06-13/2026-06-13.jsonl.zst": {
+      "size": 133304,
+      "sha256": "5df863987fdf0d73825192eae43f588b058e705b34a6bdbb1161b1a9b462ca2b",
+      "raw": {
+        "bytes": 17980619,
+        "sha256": "fddd7ecf4d749edbc94c77dddc1f2ce49fb5230ecacd68ef3cb41d92cc5f6064",
+        "lines": 8
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-14.jsonl.zst": {
+      "size": 295951,
+      "sha256": "1adc4846f156d8823cc348a538bd27cc5b066d2592f15b34c0647aeb251f3098",
+      "raw": {
+        "bytes": 64148617,
+        "sha256": "5ba873b60dfa9ba07c20ba54013804e8a0a6a0fc3eead9dc2f580d2c2b486a7d",
+        "lines": 8
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-15.jsonl.zst": {
+      "size": 239054,
+      "sha256": "6c3502f6a5b64e79a0e8c02df0480979263f42b35e1e7a09491ae3f14f97c00f",
+      "raw": {
+        "bytes": 46995085,
+        "sha256": "70db991a3149097ee568f5142297549a74b5ee9b8fab21f8b9bec2dc6302305a",
+        "lines": 13
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-16.jsonl.zst": {
+      "size": 296606,
+      "sha256": "e59b1cafb3adb0766792678b137bf194273dfe709469ea6c1c987539732c2674",
+      "raw": {
+        "bytes": 69469474,
+        "sha256": "cd842b4ed7ec54e63b9b91457200368de73e10102b9e7ffac6a3b22cbb0bb2d6",
+        "lines": 9
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-17.jsonl.zst": {
+      "size": 376521,
+      "sha256": "be64625cd124b9f84fa6b633e0769cf06f67e36096399a94015d1338d7651e64",
+      "raw": {
+        "bytes": 101100866,
+        "sha256": "185bc86c57711a65a83820a99c06b38c4704839ce8a72fb9fc0a7c2e8e5923ae",
+        "lines": 20
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-18.jsonl.zst": {
+      "size": 1189237,
+      "sha256": "fdaad506e9a8d0dbe5c43df14973b9128173c6d9881edf4cea00baf168fabca8",
+      "raw": {
+        "bytes": 130762607,
+        "sha256": "91e436060b2e5fad0f7117d554b6b0cda3d860ecf3993a997b493a94861ec3a6",
+        "lines": 108
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-19.jsonl.zst": {
+      "size": 1077545,
+      "sha256": "9dd4fe50e297b56177cedb47138ad4061e75ff92d29bd5329692e305e3325ebb",
+      "raw": {
+        "bytes": 173926935,
+        "sha256": "28398545cd6f6a32e29b3815efca41737cf1a165c0da9227772e17c1ad4c4243",
+        "lines": 46
+      }
+    },
+    "2026-06-14_2026-06-20/2026-06-20.jsonl.zst": {
+      "size": 3565991,
+      "sha256": "edd4cc748f5d94a5adea3292d852d52e6a68534db6fad247bcc3790931b33f3c",
+      "raw": {
+        "bytes": 550838361,
+        "sha256": "8e5c01db1d2f930c4e3390562802e5d71d4352a3c3a6619324800195df5a2521",
+        "lines": 271
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-20.jsonl.zst": {
+      "size": 59726,
+      "sha256": "be2875ee6b0a324df65865797ff50d3b5df0958bb5c19fba4598b24932b3dcea",
+      "raw": {
+        "bytes": 17097614,
+        "sha256": "cc6b8086764d2a5db4ba5045ca2f34f19140213464a3bc1b55c91f114da5d1fa",
+        "lines": 3
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-21.jsonl.zst": {
+      "size": 1957597,
+      "sha256": "6febe1f01df542cae13daa2e509d22d1a86b78b22bfad21ef4f44b027c549e53",
+      "raw": {
+        "bytes": 290803426,
+        "sha256": "70d96c158cd92b4ebdb359960f594a7f321c3fa32cf3a09a7ffc13ac93734df5",
+        "lines": 154
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-22.jsonl.zst": {
+      "size": 895137,
+      "sha256": "d4ba4ae06c01609e12ef3ef2517d4b5ee44b21ecc61656df1a40c7c4df00a601",
+      "raw": {
+        "bytes": 135546339,
+        "sha256": "4171d9e2f96a42056155b318ba4f6e03d9c66c5e74ffdcf441a7293eed2335cf",
+        "lines": 50
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-23.jsonl.zst": {
+      "size": 2174857,
+      "sha256": "93a9d9cdda249325bbd6026d866dd2352909e6467d90619c955cfd4bbf8f3a1a",
+      "raw": {
+        "bytes": 301807864,
+        "sha256": "d55717787e3dcc846c827a9aa0c7dc5eed46089b3dc7c99e6935a949760d9a0b",
+        "lines": 140
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-24.jsonl.zst": {
+      "size": 2529886,
+      "sha256": "2ee616fbd75431f43a180af3c6dcd256926471d85274ba4a4a3f7b2e122c264e",
+      "raw": {
+        "bytes": 405601751,
+        "sha256": "040e9a3655b77d7ce204496b73db7ac1c3b270c51ed9c2e406919155e4e26c07",
+        "lines": 148
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-25.jsonl.zst": {
+      "size": 1069840,
+      "sha256": "2518a321519a284268f8e8def57cbdb8b79217eb27accefa66c47ff7fbf46f55",
+      "raw": {
+        "bytes": 196509325,
+        "sha256": "4c0f31219bff21a19467e4b2f558c5cf2c0e8cd0e0499b08201f99fd2a0918a7",
+        "lines": 57
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-26.jsonl.zst": {
+      "size": 1740686,
+      "sha256": "30f66d4b3424e08f4764630cbbe60ba07947d503ed54398ed5d0a5ab384369a2",
+      "raw": {
+        "bytes": 374392363,
+        "sha256": "2f4c24f40191ba9a7af36b51390a2b9098df159e0110a0f0b604a7ce34edab32",
+        "lines": 66
+      }
+    },
+    "2026-06-21_2026-06-27/2026-06-27.jsonl.zst": {
+      "size": 1904273,
+      "sha256": "cbb6601922053a385b4c762323adec536e0b695b18e5869cb67c3af4ffa0205a",
+      "raw": {
+        "bytes": 439570371,
+        "sha256": "06ec040d8c8e5fb6ecdcbfaf5553988dd74e35a9becb98c70ca325759588658e",
+        "lines": 54
+      }
+    },
+    "2026-06-28_2026-07-04/2026-06-28.jsonl.zst": {
+      "size": 2293650,
+      "sha256": "4a3d98d6db0ae5756d6a0792ffb31ed6905d225dbc7a8f730339daead1844dc7",
+      "raw": {
+        "bytes": 680892985,
+        "sha256": "ad12c4efcf4052fe365c425e680d542fb9dc5723fa6f6b8220c38170d2e9a65c",
+        "lines": 81
+      }
+    },
+    "2026-06-28_2026-07-04/2026-06-29.jsonl.zst": {
+      "size": 2626040,
+      "sha256": "e381a1068b3f11469f4772ff854b0129c19da3d03470143b17dea171c87c4ee2",
+      "raw": {
+        "bytes": 585963488,
+        "sha256": "ae554194af37b719cbab90d0124961c8aedc4cde7fd5ef0d4fec29f5c3bf5ca8",
+        "lines": 67
+      }
+    },
+    "2026-06-28_2026-07-04/2026-06-30.jsonl.zst": {
+      "size": 1582532,
+      "sha256": "1ed3d6d3ab8a96006307c6913673970f4ea0d42ca3c2eccc9e844b977ea188be",
+      "raw": {
+        "bytes": 281300849,
+        "sha256": "2827a845f5358d37336019a3b26030bcb7216b88f02ce26abc9d1ea8f469a2d0",
+        "lines": 72
+      }
+    },
+    "2026-06-28_2026-07-04/2026-07-01.jsonl.zst": {
+      "size": 1514722,
+      "sha256": "fed6a44bd2471f8aa5737a4c0f7b322ecba6506d129fa19a265f5d6f16edf988",
+      "raw": {
+        "bytes": 372339183,
+        "sha256": "e2a27e309c43a27257ec48d91bc210410fc6510185c720d570d5ed47c763319e",
+        "lines": 46
+      }
+    },
+    "2026-06-28_2026-07-04/2026-07-02.jsonl.zst": {
+      "size": 1438725,
+      "sha256": "20a571648b9cb180f5337f6693deedf0f1d5212e22881e0d80a11a85f8081c58",
+      "raw": {
+        "bytes": 310126206,
+        "sha256": "0464e778e640ed5a1955dcab7dc8d242be7f8c8aed4a77512c0269a3bd785e47",
+        "lines": 80
+      }
+    },
+    "2026-06-28_2026-07-04/2026-07-03.jsonl.zst": {
+      "size": 1847590,
+      "sha256": "d366ba32d1a0d235d1f2db3848c4130c96d5240cc2015f678bb430907820f89c",
+      "raw": {
+        "bytes": 449697631,
+        "sha256": "d521ad91dee9f9c57ed986ac0f34e5bac2d0b7c32c76b8c664ebd008ef9e5b2a",
+        "lines": 87
+      }
+    },
+    "2026-06-28_2026-07-04/2026-07-04.jsonl.zst": {
+      "size": 1933199,
+      "sha256": "2ec926432ee3f84d933afb9a7f5b329ad764c1e4b4fd33a9ff65e2ba6d85df0f",
+      "raw": {
+        "bytes": 522921692,
+        "sha256": "e9bbeda412d90b2fbc7d006896766baa872d9a214f497b16a840aee24aa0fdf9",
+        "lines": 59
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-04.jsonl.zst": {
+      "size": 93491,
+      "sha256": "3fcf425d2dafb6e12d53783595af22cd3168d5a6bfda64d9868f275bb5edc004",
+      "raw": {
+        "bytes": 24555487,
+        "sha256": "0e6175304ab9710025509d54cf7245413d37569ad1a6aca78e991ba716a5a9ef",
+        "lines": 1
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-05.jsonl.zst": {
+      "size": 2249536,
+      "sha256": "70ba80123bb2f69df6c9d03b0972ffc148a1e4f12dd35ebadc98692c7be5803f",
+      "raw": {
+        "bytes": 561795581,
+        "sha256": "c8083d5a001483ca05554000567a712f820a0c521b9c0f9897d83e149f21220e",
+        "lines": 68
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-06.jsonl.zst": {
+      "size": 4589545,
+      "sha256": "f52e6a38ffe5c463433bf4e99981dac551de34e066eca1d426af9a1f27587447",
+      "raw": {
+        "bytes": 756447692,
+        "sha256": "791749ac3d35ce8ca1bcdf24f9e9197dd3dc1522398e87bf7511f62bda42d3f1",
+        "lines": 462
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-07.jsonl.zst": {
+      "size": 2120463,
+      "sha256": "1ef04b653e21d171fec2a148fc75c8a4a8e48d7ba52db39e0d22ad12d5f019f9",
+      "raw": {
+        "bytes": 469982133,
+        "sha256": "66bb9734393efa2a44ed255a154dd0adb2ff868d93b5020b973481bf0ccc6702",
+        "lines": 58
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-08.jsonl.zst": {
+      "size": 1583947,
+      "sha256": "ac5d2f5710541a6fced46c9240d5438eda31a46228df39dbba4b2723de08df10",
+      "raw": {
+        "bytes": 313810006,
+        "sha256": "cc0f49df6a0af469941c5e4fa9986e0c0435297bf1a59fa0593d670d9a07e0b2",
+        "lines": 64
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-09.jsonl.zst": {
+      "size": 1947245,
+      "sha256": "a3fad35c86a558aac8a886633c7709b1ab16460d0b3de44d942101fb8e766426",
+      "raw": {
+        "bytes": 462194134,
+        "sha256": "534e36af448ab3aaab596fe38a4926699e666765440038c50650eb51c34fb8dc",
+        "lines": 59
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-10.jsonl.zst": {
+      "size": 1211154,
+      "sha256": "df5b8203df156ea9470bee4dd4e4b7bc3786b84ae718f37a3459ac2f2c99f44d",
+      "raw": {
+        "bytes": 238660578,
+        "sha256": "32b1f790090dcae269c3bc20f1a891b8b91c8e014316782267b592cead6085d3",
+        "lines": 61
+      }
+    },
+    "2026-07-05_2026-07-11/2026-07-11.jsonl.zst": {
+      "size": 1496130,
+      "sha256": "3981f7e8a1f2b40fc8cfed1e2a85774c51e76640786d2ccf69216bde9ba72e93",
+      "raw": {
+        "bytes": 297058682,
+        "sha256": "f485d978ca06344861ce918ae76e469b81797bb07f366a8ace67c3153a48f4a4",
+        "lines": 59
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-11.jsonl.zst": {
+      "size": 242700,
+      "sha256": "497fe1b39c1f35bf31904ffc55b3aefceb2bd22f736a77f421bfacfc60862875",
+      "raw": {
+        "bytes": 76330326,
+        "sha256": "76ae8c2af6912c89ec966b1ac969e7ec265cfaf588db4a7d56746a389f2e34ad",
+        "lines": 2
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-12.jsonl.zst": {
+      "size": 2393715,
+      "sha256": "891ce3f05c0c019034fb6bb2a8aca244f6c78a084594a119dfcdc5e95ab578bb",
+      "raw": {
+        "bytes": 492813923,
+        "sha256": "18d8a59c21156bb5d474a799ab67551041816ba6f011f2571de09539e53a8e65",
+        "lines": 84
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-13.jsonl.zst": {
+      "size": 2170688,
+      "sha256": "b2a0a1ed33ef1fb9813e25dde36de6790e85ddbf03180e648a595b0e1b1f5213",
+      "raw": {
+        "bytes": 445532669,
+        "sha256": "39785c8a9eb8fa8d440948718d66793ae995000d3355a00760666198624c8fa7",
+        "lines": 92
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-14.jsonl.zst": {
+      "size": 2721980,
+      "sha256": "6da00371bd451f55ebe02f83e9a0da2811798d3a26338ac95f772d089207026d",
+      "raw": {
+        "bytes": 611656797,
+        "sha256": "f02bb7fb81619821916a0ab66a2b64829d68e0a44bc6ab31cfbac2aaeb7d806a",
+        "lines": 73
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-15.jsonl.zst": {
+      "size": 3074767,
+      "sha256": "19c2eaecd028ad1e5ee0009998a657e82ea798e91e6e87cd97f99a32cf0daf20",
+      "raw": {
+        "bytes": 548182770,
+        "sha256": "c92eaf8fe354e355a25e7ef618b2a98fd367fa202b0b3859676a5259dd362d2d",
+        "lines": 102
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-16.jsonl.zst": {
+      "size": 3152877,
+      "sha256": "5c380a0dea7e8c033170ff746423cf299c3b8dfc87ffff86d07d932115d24653",
+      "raw": {
+        "bytes": 794136283,
+        "sha256": "37288ae3a88717396353185f8a954eadcb05b7c7611d89558e1d3dead4f78e7e",
+        "lines": 96
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-17.jsonl.zst": {
+      "size": 5997120,
+      "sha256": "41ac35166cecfd83f9676b411ac4645eaed66c50b2c912e4a932beac31ad5b59",
+      "raw": {
+        "bytes": 1473924419,
+        "sha256": "aaff3e0aea0e9ae925e3077798f211f88eb7d3274bab7d523f06cb7757e84994",
+        "lines": 147
+      }
+    },
+    "2026-07-12_2026-07-18/2026-07-18.jsonl.zst": {
+      "size": 3527161,
+      "sha256": "72929264b31af06aa3b4dbcbb1a92555456aeb9d5aaf35d18342de30bacf549a",
+      "raw": {
+        "bytes": 819136770,
+        "sha256": "5a034078a60ef91fdac38e701c83a8a576dc409efd10bb929f9447695fa80c41",
+        "lines": 103
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-19.jsonl.zst": {
+      "size": 7628227,
+      "sha256": "b9efeabae591c5cfe4f3205295b2f34cd4e024d60f2b88e89edb50ce62497da2",
+      "raw": {
+        "bytes": 2058341432,
+        "sha256": "ea10d8ea9cc306e58dac56fd74cc227dd41738a455de893e2f5698faabc49498",
+        "lines": 127
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-20.jsonl.zst": {
+      "size": 4082346,
+      "sha256": "9995182bba52dcbf95acb3a5a284fd2fc2156db3372c577c76638e8833050561",
+      "raw": {
+        "bytes": 850910438,
+        "sha256": "d1750e74d6a9cd7982a0749ed56f4876b11f59c8cff0061a77e51e0eb55593f6",
+        "lines": 112
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-21.jsonl.zst": {
+      "size": 2688616,
+      "sha256": "07a606cb806fd6b129e23614cda164a331e0f69d3e884aa5484ffec185ad4d02",
+      "raw": {
+        "bytes": 574086761,
+        "sha256": "252c888e25cc3f77a8fdfcea30a96aa2723642ff08cd77bdc4bfae7e60a22213",
+        "lines": 99
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-22.jsonl.zst": {
+      "size": 5852718,
+      "sha256": "4d47f2563dd80ebcf919534ee449e72fcbf521ac246e09bda5cc458e6e8973bc",
+      "raw": {
+        "bytes": 1503020214,
+        "sha256": "8588d200b0c0b5ef5d3e18e67a4e2b02fb0fd6dd5680893f5c8990ba12df2266",
+        "lines": 126
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-23.jsonl.zst": {
+      "size": 1981017,
+      "sha256": "c4b5e5a967c912c8581c04a3a7dfce2c4870718f1163d5c6c8d1932ba0b97671",
+      "raw": {
+        "bytes": 400934194,
+        "sha256": "35187f01d8ba8251cf73d07e6dbd796bc5fee61aa3f76e8cff4738b122c9c06f",
+        "lines": 114
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-24.jsonl.zst": {
+      "size": 3166099,
+      "sha256": "53981e5a32e79dd48d45a766621fd52f681b57c271c7e66be799da5e365ca383",
+      "raw": {
+        "bytes": 744796057,
+        "sha256": "151fbc9f4179f300a2bc9b435e709c105ad972e8e90b2d034d96122aeb6f8826",
+        "lines": 117
+      }
+    },
+    "2026-07-19_2026-07-25/2026-07-25.jsonl.zst": {
+      "size": 2163343,
+      "sha256": "79d9704ce29a1d57fd030b5e3b3c541b2409e1d1f275a8610466499cd20b337d",
+      "raw": {
+        "bytes": 417868169,
+        "sha256": "984c86c4a842db9f58aaa3d53bd8ff7b4b55c1507bfed3e4d7be3ef8a1ec9ec2",
+        "lines": 91
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-25.jsonl.zst": {
+      "size": 30132,
+      "sha256": "c6a759f00cd3198caf5c644301493811656f23c0827a2bc430a8785a727c1cc4",
+      "raw": {
+        "bytes": 2829656,
+        "sha256": "5ed8207a6a6374785e6f9506a6783dd99f677dc631666cf15c7287751740068e",
+        "lines": 1
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-26.jsonl.zst": {
+      "size": 5933700,
+      "sha256": "b8dd86205a328ac7ffa734c6c58ae7865e36c73483a68e96a419849c4ab2b477",
+      "raw": {
+        "bytes": 1297533789,
+        "sha256": "5b0633d64c981b1e1eb1f3bd81f52def413ae3d1aeb03362b3639e98b3a259e6",
+        "lines": 179
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-27.jsonl.zst": {
+      "size": 4150319,
+      "sha256": "12351c2f5b1ef9a5472bfab54df3464ec98d02165ac4c0808dad9f56c7d31c20",
+      "raw": {
+        "bytes": 830789734,
+        "sha256": "335652aae0da29a4e686573fbedc22da56163ad6f5d26d95b3b13f5e55b6f791",
+        "lines": 148
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-28.jsonl.zst": {
+      "size": 4453741,
+      "sha256": "0ecccb887eace42f9422d74b067ea3133aabe66bc9a508c38a9f34d31f7803c6",
+      "raw": {
+        "bytes": 939403034,
+        "sha256": "29b0e6545c366fb3f45eabf21766fbae0292ba81abdf0a941d22f57dbd7e31f6",
+        "lines": 148
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-29.jsonl.zst": {
+      "size": 3532195,
+      "sha256": "065bec109de5fe8b4a18a81d504fa75defbd5d6253302c2ba159d2b5ae01bcec",
+      "raw": {
+        "bytes": 906248427,
+        "sha256": "6cff583b072896a1805cf09e8f46b72b447c49c35f292930074401d21ebe7938",
+        "lines": 84
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-30.jsonl.zst": {
+      "size": 4336958,
+      "sha256": "7debd60a1988b21378cd7477b48ac523aa98ca624144c47889e209d370f809aa",
+      "raw": {
+        "bytes": 1014532420,
+        "sha256": "36c5695fef840ced22dce9b424a310807a9bb59aef038e6591d28146a90ed338",
+        "lines": 132
+      }
+    },
+    "2026-07-26_2026-08-01/2026-07-31.jsonl.zst": {
+      "size": 2185751,
+      "sha256": "2d154163d37ba3bca94940e7f9551b37c193e629a24c66b4b25bd765a9837bed",
+      "raw": {
+        "bytes": 476766761,
+        "sha256": "280ce1430d74b96c23607563bf9b7cd56aff7aa45a908d7d4bcb029ef319162f",
+        "lines": 110
+      }
+    },
+    "2026-07-26_2026-08-01/2026-08-01.jsonl.zst": {
+      "size": 2722812,
+      "sha256": "a30e959af3fcea688504912cfae872ea7d3205c2525db900171801473b87853d",
+      "raw": {
+        "bytes": 520881208,
+        "sha256": "0e06990cb6bc00deaa62f7d4dd4b54e9ca2be70d0927704fad5e97deb3956f4e",
+        "lines": 128
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-01.jsonl.zst": {
+      "size": 42628,
+      "sha256": "04a4228452be4ec37fdac07f48a6cd443a4befd12ff99e329ca2542f15a84a21",
+      "raw": {
+        "bytes": 23845583,
+        "sha256": "464d91ab7164ded51c2a01466f94bba83f9ab59f7b4b56ef1bae0eb0fb6333b5",
+        "lines": 1
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-02.jsonl.zst": {
+      "size": 3865439,
+      "sha256": "b274cdffeb4a83607fabd7b26da261b9b4bd39124c5758f8852bb12e8d73713d",
+      "raw": {
+        "bytes": 798478460,
+        "sha256": "c139299973482270bb6e0bede0c3c6414a6e68b856f9b54d61a0ff9d8ceac132",
+        "lines": 142
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-03.jsonl.zst": {
+      "size": 5823932,
+      "sha256": "89425ae29bbdc78759f850873892c030d239e56664af82c6b1fafa1922d8e1be",
+      "raw": {
+        "bytes": 1384332551,
+        "sha256": "4779f9864f6f5f5bbde7b328960d6db6643b91ebd77b2b6721faa50442d6a967",
+        "lines": 148
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-04.jsonl.zst": {
+      "size": 8350325,
+      "sha256": "9672cb76de5be056a6d16b02c61e5716ddc9a61d1dcb919d0b0a24d2d236f6f8",
+      "raw": {
+        "bytes": 2201570735,
+        "sha256": "f57a238dcab778c8fc31f721788a59621588d7458e1ee3f3a0d9fd81a4c60f0a",
+        "lines": 173
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-05.jsonl.zst": {
+      "size": 4960867,
+      "sha256": "26c0b2ff7e6d0cc5855ab2e902acb5f17c6531542ad66d76c8d0e3859fbf3110",
+      "raw": {
+        "bytes": 1136694856,
+        "sha256": "5b76cc4ff6986732267927517a2738011b7cfdd31279c02e63d008fe6b0b054d",
+        "lines": 186
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-06.jsonl.zst": {
+      "size": 5294154,
+      "sha256": "8f40813f618d940bdd7585477a0825a949583bf1f43a237cb73be4ef2c16293a",
+      "raw": {
+        "bytes": 1405816977,
+        "sha256": "da2c5e50971c8c156963ca3e3adc6cf5576e5a675790f450188a5281b9e6d8f5",
+        "lines": 147
+      }
+    },
+    "2026-08-02_2026-08-08/2026-08-07.jsonl.zst": {
+      "size": 1164738,
+      "sha256": "e7a7a24a63f8219e6665752de5656513f1e6734c24b49036b4441f43cec73915",
+      "raw": {
+        "bytes": 301109610,
+        "sha256": "42f6468c8aefbafc0305c5ffadc40a2f00d54741b282b6cd71a3ffd330476c97",
+        "lines": 34
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-08.jsonl.zst": {
+      "size": 63169,
+      "sha256": "b51b572f16a0e0ba7aeda83960711f686961c98f5f49178410cf20813a9ffe04",
+      "raw": {
+        "bytes": 10530789,
+        "sha256": "351c1e6026a2470ba6ac1ab2f06b01bec5a940cab0e890fc7fbc9de7f56b74e2",
+        "lines": 3
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-09.jsonl.zst": {
+      "size": 13392505,
+      "sha256": "0dfe12e82802a51e75acb4618a1e8a59a57cc531cc3223b83a86f910a743a46a",
+      "raw": {
+        "bytes": 3812704249,
+        "sha256": "ba70bc870e06005c5d44230ccd63b9aeec0596421733c3c72a7b7047d38690f6",
+        "lines": 214
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-10.jsonl.zst": {
+      "size": 10407395,
+      "sha256": "5020d5097b620ea954473ee3d8a57f47684efafc7da68115df3876efa4d106c2",
+      "raw": {
+        "bytes": 2945677046,
+        "sha256": "805f2e95a83530dfdae222ac7980e70c879e0a927c0ba24a5403c56fdfd5e8e2",
+        "lines": 210
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-11.jsonl.zst": {
+      "size": 9422474,
+      "sha256": "458220979f63e1b2c33e7844f4a72bfcc1807e9679204ca35b10c5c2336a7d76",
+      "raw": {
+        "bytes": 2659017928,
+        "sha256": "3b7f01eb8131d239a34998d1d82b22017de5527842dd6b22fc2dd3361c39ae23",
+        "lines": 194
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-12.jsonl.zst": {
+      "size": 6801473,
+      "sha256": "491a18f558da713a2b24290db29e3d4217a6a88e32894dfdd25ad712f1d304f8",
+      "raw": {
+        "bytes": 1595418303,
+        "sha256": "76a57d21c6a35fcd36b37e8629a5656e7c5129c2e9a847520176825070ab9c59",
+        "lines": 233
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-13.jsonl.zst": {
+      "size": 9465119,
+      "sha256": "d91d1b9847f810e69580317ad29d123a19495e13195c3f82ef9780d6f09c5d35",
+      "raw": {
+        "bytes": 2448891669,
+        "sha256": "dda5ab4d8c263056b2e3017fc9e0db3907624c5f248915f1d1f198a9cc03f8cd",
+        "lines": 201
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-14.jsonl.zst": {
+      "size": 7205644,
+      "sha256": "d89b01d962476ea47a3e9412e443f52547670ba16f73d80c5bbeddab57721bda",
+      "raw": {
+        "bytes": 1998941824,
+        "sha256": "a20b95f2586cb5f6063485b7d836da76a687c0244fe6058f068cbd41c797d93b",
+        "lines": 146
+      }
+    },
+    "2026-08-09_2026-08-15/2026-08-15.jsonl.zst": {
+      "size": 6055725,
+      "sha256": "b23802d112a9f8b391c7321e8bfdd1ce87c650345b9d901f19f70ecb92a05bc6",
+      "raw": {
+        "bytes": 1700643660,
+        "sha256": "853aee8bb7e50a34482339176bd6c00c202d74db080a5cd0fbae40f1997e8941",
+        "lines": 152
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-15.jsonl.zst": {
+      "size": 64438,
+      "sha256": "9f39b6844ad8cc786e5f43c1d87ad0d25aec169e49528984ae5f4fa8249bc77f",
+      "raw": {
+        "bytes": 16754759,
+        "sha256": "c1de471e1f0d4043f1f016e6848d5a082de368340c05dfe8f7ef5176c381f607",
+        "lines": 4
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-16.jsonl.zst": {
+      "size": 8967698,
+      "sha256": "961763e7053efce8c438228ae71bea6427f4098a056da84f30f40f5b5203f011",
+      "raw": {
+        "bytes": 2564907261,
+        "sha256": "c3964de0d2ec97222f91a7412aedaecd1fc9bb71931bd58d2d8067a371d77e35",
+        "lines": 164
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-17.jsonl.zst": {
+      "size": 8879787,
+      "sha256": "7bb5954ecb7c963f6f9894dec3f2aa9368fa02b688389a9b66915b038ebe09cb",
+      "raw": {
+        "bytes": 2478941134,
+        "sha256": "7b9124748757b56ee15b23c3134b396cc52636f193d0377a0e12d1e1860da500",
+        "lines": 174
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-18.jsonl.zst": {
+      "size": 9424934,
+      "sha256": "1413fff00674a67a2810747af549e0f73828cb0b6189fafaf132320741e10dcb",
+      "raw": {
+        "bytes": 2764173344,
+        "sha256": "1089ea9651fb3811954b610f2f226fb7be289d40f217acd0dccfd7a63f608005",
+        "lines": 190
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-19.jsonl.zst": {
+      "size": 8400083,
+      "sha256": "c6637398ad3bb960679d116e5605fb3544b4a8fcd7e6f38dc841735b74d77b98",
+      "raw": {
+        "bytes": 2185840230,
+        "sha256": "38dc19e7dd2692b2661ad10dd503efd9ce78308520be55a68ef30974383735d3",
+        "lines": 213
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-20.jsonl.zst": {
+      "size": 9088255,
+      "sha256": "9ffbdc9ad8d95f49835640b1e2ba32bfe0dcb6684fd9d044c69549b1e0be3895",
+      "raw": {
+        "bytes": 2327036222,
+        "sha256": "b956b97a4fff1fac1e34ad61b0460a74cbd23199fdce8ca1de232ae54298b727",
+        "lines": 201
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-21.jsonl.zst": {
+      "size": 7875345,
+      "sha256": "99c1bd79687491bd558ebb34344b44a250cc028fb9ffe42415b0f4059165bc90",
+      "raw": {
+        "bytes": 1934588131,
+        "sha256": "994e040a526a33f9c92a06a09531027e49cf0394937ac1321cf1a0af6183ca11",
+        "lines": 202
+      }
+    },
+    "2026-08-16_2026-08-22/2026-08-22.jsonl.zst": {
+      "size": 6098184,
+      "sha256": "eed6fca47e09f9fd4d42ca105f628d2bd1c074f3097f36cfa0d26aa02af8abf4",
+      "raw": {
+        "bytes": 1208957065,
+        "sha256": "2f5f681a70041143cecc247a97f92d65f333b43337f1954a018a25f9f59ac5e9",
+        "lines": 159
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-23.jsonl.zst": {
+      "size": 9506013,
+      "sha256": "fb4887c6ee6a7eff3fdb225c2e7d6b0872468ac5138a1fa5c022657e4b551a8a",
+      "raw": {
+        "bytes": 2395592830,
+        "sha256": "34f97d0e346dd616f6b44ccabf5b74593823aa9cc96a52e11e97498598827763",
+        "lines": 166
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-24.jsonl.zst": {
+      "size": 7200147,
+      "sha256": "7d2a9802dc0c7838588e6edec8967a9cbe990ad4b003d74f827b5c1d15d10923",
+      "raw": {
+        "bytes": 2036058854,
+        "sha256": "c4095657c10ab93375f32bacb9ce7ee2550d8a47b9a53459d5b79b721f463e1d",
+        "lines": 174
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-25.jsonl.zst": {
+      "size": 11850982,
+      "sha256": "f48952f2a694d5f72ad5f30136b5107262ef29da8b5cb75c4b50c796f4f1aa75",
+      "raw": {
+        "bytes": 3470384538,
+        "sha256": "a0e58458c91ce3db7330cabaa4016041d29bb75988f73d6fa3b4b8debca4d0f0",
+        "lines": 234
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-26.jsonl.zst": {
+      "size": 13690940,
+      "sha256": "77d427eced1c7b8a02f5fa42dc6a0545d611fd8475869f532fafe6a8688a5b62",
+      "raw": {
+        "bytes": 3366991389,
+        "sha256": "046056a15eb637cd2134fd365de23859d45c093696c186d420695b4341016616",
+        "lines": 227
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-27.jsonl.zst": {
+      "size": 7991127,
+      "sha256": "221a1f9cff16ee9389eaea089458a032439bf867e47d83802fe0663d11762195",
+      "raw": {
+        "bytes": 2005599792,
+        "sha256": "895c1f8d2507bdae80ee13c9e25d6447b36766546693ca6ae318e10d76dfc998",
+        "lines": 248
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-28.jsonl.zst": {
+      "size": 7391725,
+      "sha256": "de9055426b8e0487cc64ffb7ae8943116cca291d8b1280b321dea8bf21098ba4",
+      "raw": {
+        "bytes": 1885130455,
+        "sha256": "d1c8b9ee742e06a8a59e6b89458ae20910b5caab15da4e549241097398609241",
+        "lines": 190
+      }
+    },
+    "2026-08-23_2026-08-29/2026-08-29.jsonl.zst": {
+      "size": 7146192,
+      "sha256": "36bcc29cd9c54e730e0c0313e053c2acaaa07be02c9d5405f09be2bb314e46c0",
+      "raw": {
+        "bytes": 1879743787,
+        "sha256": "fbc1b1abc2936ee733ffbc87c41aafcafd7c6750333769b56219b004f3b2b913",
+        "lines": 194
+      }
+    },
+    "2026-08-30_2026-09-05/2026-08-29.jsonl.zst": {
+      "size": 167924,
+      "sha256": "559e4e8d3ec51275a7278b1ac1f5760bd49cd7c97b761122bee655667bd5eb02",
+      "raw": {
+        "bytes": 37760702,
+        "sha256": "806c44aa89b73f6aa83b570d2c27cd5a33001fb1222330930ed8e9b3e7600e44",
+        "lines": 4
+      }
+    },
+    "2026-08-30_2026-09-05/2026-08-30.jsonl.zst": {
+      "size": 15754355,
+      "sha256": "ed887579fc11e6c983a3b23cd40b8e4688b9209cccfa7c9d2130208c1f81b4cd",
+      "raw": {
+        "bytes": 3925512641,
+        "sha256": "9baa3855a9620f390f08e684e37b77560d6e5fd9e94a090e623625f6efbb4ffb",
+        "lines": 256
+      }
+    },
+    "2026-08-30_2026-09-05/2026-08-31.jsonl.zst": {
+      "size": 14465103,
+      "sha256": "a9c633db1892a19646db8b462fc280ad892b0f1401d73a214a4a965d4764d919",
+      "raw": {
+        "bytes": 3841101172,
+        "sha256": "ac9a5d419f11d635a174dff524d2ffb9eb684a4cb6f21540dc4686296c145b34",
+        "lines": 252
+      }
+    },
+    "2026-08-30_2026-09-05/2026-09-01.jsonl.zst": {
+      "size": 10381012,
+      "sha256": "e73649253f159ae41cd5ebb10bf09927268e84342fc2f5a7378c66568b99e566",
+      "raw": {
+        "bytes": 2452275364,
+        "sha256": "d6d96b65366f7e2f37950670bba2401a761ce288e54afc5d133533a97c066ca1",
+        "lines": 275
+      }
+    },
+    "2026-08-30_2026-09-05/2026-09-02.jsonl.zst": {
+      "size": 10634027,
+      "sha256": "977771949e102613f028d8ea5d9623dab8bbff8c1da33b03a21e84bea2bb9e08",
+      "raw": {
+        "bytes": 2759181951,
+        "sha256": "0e3bf96902f52986a0a46dad6c39aedefc2b87f4ef397fb8388bb37d82c74c03",
+        "lines": 259
+      }
+    },
+    "2026-08-30_2026-09-05/2026-09-03.jsonl.zst": {
+      "size": 10332453,
+      "sha256": "237eae0d607724ebddf1e28bb72465df7853aaeebaf4438f0c391acee2c56810",
+      "raw": {
+        "bytes": 3133782751,
+        "sha256": "e1952de28468a226b5c27f125f4f7569d28e09026952188590f71df23cc7266d",
+        "lines": 204
+      }
+    },
+    "2026-08-30_2026-09-05/2026-09-04.jsonl.zst": {
+      "size": 13786301,
+      "sha256": "ec7396e4ba225bd677a7bab1aa11e96f426c5cb14ff6f3c214a6bf3b50fa5436",
+      "raw": {
+        "bytes": 3411218994,
+        "sha256": "5a3ecba772509f444bce527f56ae1a33ef602050526d21c090e81c3aae8254e0",
+        "lines": 299
+      }
+    },
+    "2026-08-30_2026-09-05/2026-09-05.jsonl.zst": {
+      "size": 9064146,
+      "sha256": "734c58573334a58e8259f01421bfbfcd51933ac8b6df1980c10a495ed04ec794",
+      "raw": {
+        "bytes": 2376163260,
+        "sha256": "1ab03b99f1a7798a83088a4d9cbb6912c2c05d1f98d7835c9f5d0c511ac9642d",
+        "lines": 257
+      }
+    }
+  }
+}

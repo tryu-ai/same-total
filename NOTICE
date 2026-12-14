@@ -84,3 +84,18 @@ https://ai.google.dev/api/generate-content
 The Plotly analytics comparison is a separate published observation.
 https://plotly.com/blog/gemini-4-carbon-plotly-data-analytics-bench/
 No provider, author or third-party endorsement is implied.
+
+Cache writes (tokens/cache/)
+Original code and invented billing examples, including all example CSVs.
+The display and results.json report new aggregate prefix-policy simulations
+from the FreeInference trace, Nixon, Tian, Zheng, Gunawi and Yang (2026),
+revision f65ece8f88f53e3d4e86766b565b8bc3f79344b1. See credits above.
+The derived FreeInference research tables use CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The transfer.json study and corresponding display use calculations on four
+Qwen-Bailian windows at revision 5f7439c51ec248a0c585f7d90a41a6f57773b912,
+Apache License 2.0, as credited above. We inferred hypothetical sharing
+scopes, delays, input use and relative fees. No raw rows or IDs included.
+The policies are independent simulations of the announced input rules.
+They do not represent provider decisions, observed Google bills or pricing
+guarantees. Source references for Gemini Developer API rules appear above.

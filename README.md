@@ -6,6 +6,8 @@
 
 **[Gemini 4 · Five correct. How many on time?](https://tryu-ai.github.io/same-total/tokens/switch/)**　One public Sudoku at 400 seconds. Server timestamps give 1 vs 3, the first completed polls give 1 vs 1. [Compare six paired tasks](https://tryu-ai.github.io/same-total/tokens/switch/#demo-10000) · [Check your own](https://tryu-ai.github.io/same-total/tokens/switch/#check) · [Sources and limits](tokens/switch/README.md)
 
+**[Gemini 4 · Same hit rate. Should both write?](https://tryu-ai.github.io/same-total/tokens/cache/)**　A hypothetical change to prefix sharing flips the coding result from −6.91% to +3.99%. [Check two columns](https://tryu-ai.github.io/same-total/tokens/cache/#check) · [Replay and limits](tokens/cache/README.md)
+
 **[Pricier calls. A cheaper week?](https://tryu-ai.github.io/same-total/tokens/week/)**　On a 16-week trace, modeled cost per call and per active account diverged in 5 of 15 comparisons. [Hold accounts fixed](https://tryu-ai.github.io/same-total/tokens/week/#both) · [Check four rows](https://tryu-ai.github.io/same-total/tokens/week/#check) · [Prepare Copilot credits offline](tokens/week/README.md)
 
 **[Same 20% cache hit rate. Higher bill?](https://tryu-ai.github.io/same-total/tokens/)**　Reprice 16 weeks of public request lengths. A hypothetical cache allocation moves the modeled change from +12.78% to −5.46% at fixed weekly hit totals. [Check three rows](https://tryu-ai.github.io/same-total/tokens/#check) · [Methods and limits](tokens/README.md)
