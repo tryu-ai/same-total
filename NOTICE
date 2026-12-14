@@ -43,7 +43,15 @@ https://arxiv.org/abs/2608.13573
 The source and our derived FreeInference tables are licensed CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 We calculated new band totals, prices and cache-allocation scenarios.
+For tokens/study/weeks.csv, weeks.json and the tokens/week pages and
+previews, we separately computed weekly and matched-account aggregates.
+No individual records or account keys from the trace are included.
 These are independent transformations, with no author endorsement.
+
+The optional Copilot-format examples in tokens/week/examples are invented.
+Public field definitions and reporting scope from GitHub Docs
+https://docs.github.com/en/copilot/reference/copilot-usage-metrics/metrics-api-fields
+No endorsement by GitHub or connection to any organization is implied.
 
 Comparison workloads from the Qwen-Bailian anonymous trace project.
 https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912

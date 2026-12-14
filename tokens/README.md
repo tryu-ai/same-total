@@ -2,6 +2,8 @@
 
 [Move the hits](https://tryu-ai.github.io/same-total/tokens/) · [Check my counts](https://tryu-ai.github.io/same-total/tokens/#check) · [Check a trial](https://tryu-ai.github.io/same-total/tokens/#pilot) · [中文](README.zh.md)
 
+**[Pricier calls. A cheaper week?](https://tryu-ai.github.io/same-total/tokens/week/)**　On a 16-week trace, modeled cost per call and per active account diverged in 5 of 15 comparisons. [Hold accounts fixed](https://tryu-ai.github.io/same-total/tokens/week/#both) · [Check four rows](https://tryu-ai.github.io/same-total/tokens/week/#check) · [Prepare Copilot credits offline](week/README.md)
+
 Applying two Qwen price schedules to the same public lengths, a hypothetical 20% weekly input hit rate can mean a **12.78% increase** or a **5.46% decrease**. The missing number is how many implicit cache hits came from calls with more than 256,000 input tokens.
 
 [![Price bounds when the same number of hits is assigned to shorter or longer requests](preview.png)](https://tryu-ai.github.io/same-total/tokens/)

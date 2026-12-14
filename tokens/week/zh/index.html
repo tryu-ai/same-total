@@ -1,0 +1,2376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p4AQu8PZbpyI5tOgueWAuPSfZyLRv/YTg/CUyk5AiDU='; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+<meta name="theme-color" content="#f6f6ef">
+<title>两周 AI 费用复核 | Same Total</title>
+<meta name="description" content="单次涨跌，能预测一周费用吗？比较单次、每个活跃账号和连续两周出现的账号。支持按本地汇总核算 GitHub Copilot AI 积分。">
+<link rel="canonical" href="https://tryu-ai.github.io/same-total/tokens/week/zh/">
+<link rel="alternate" hreflang="zh-CN" href="https://tryu-ai.github.io/same-total/tokens/week/zh/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/same-total/tokens/week/">
+<meta property="og:title" content="两周 AI 费用复核 | Same Total">
+<meta property="og:description" content="单次涨跌，能预测一周费用吗？比较单次、每个活跃账号和连续两周出现的账号。支持按本地汇总核算 GitHub Copilot AI 积分。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryu-ai.github.io/same-total/tokens/week/zh/">
+<meta property="og:image" content="https://tryu-ai.github.io/same-total/tokens/week/preview-zh.png">
+<meta property="og:image:height" content="630"><meta property="og:image:width" content="1200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='12' fill='%2300694D'/%3E%3Cpath stroke='%23D5FA9F' stroke-width='6' d='M11 18H39M11 32H39'/%3E%3C/svg%3E">
+<style>:root {
+  color-scheme: light;
+  --paper: #f6f6ef;
+  --surface: #fffefa;
+  --ink: #102d27;
+  --muted: #4d605a;
+  --deep: #103a32;
+  --lead: #005f49;
+  --line: #ccd6cc;
+  --lime: #d2f6a2;
+  --apricot: #ffbc9a;
+  --orange: #9c351a;
+  --mist: #e7eee6;
+  --strong: #046947;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.57 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 16px;
+}
+body,
+main,
+nav,
+h1,
+h2,
+h3,
+p,
+small,
+fieldset,
+legend,
+button {
+  margin: 0;
+  padding: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3 {
+  font-weight: 740;
+  letter-spacing: -0.038em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.9rem, 4.9vw, 4.1rem);
+  margin: 0.88rem 0 1.35rem;
+}
+:lang(zh) h1 {
+  letter-spacing: -0.044em;
+  line-height: 1.22;
+  font-size: clamp(3rem, 5.2vw, 4.25rem);
+}
+h1 em {
+  color: var(--lead);
+  font-style: normal;
+}
+h2 {
+  font-size: clamp(2rem, 3.2vw, 2.95rem);
+  margin: 0.9rem 0 1.05rem;
+}
+h3,
+.smallTitle {
+  font-size: 1.3rem;
+  letter-spacing: -0.018em;
+  line-height: 1.34;
+}
+.smallTitle {
+  margin: 0 0 6px;
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.54;
+}
+button,
+a,
+input,
+summary {
+  touch-action: manipulation;
+}
+a {
+  color: var(--lead);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+.fileLabel:has(+ input:focus-visible) {
+  outline: 3px solid #c24f0a;
+  outline-offset: 3px;
+}
+a:hover,
+.textLink:hover {
+  text-decoration-thickness: 2px;
+}
+.skip {
+  position: absolute;
+  top: -6rem;
+  left: 1rem;
+  z-index: 3;
+  padding: 10px 22px;
+  background: white;
+}
+.skip:focus {
+  top: 1rem;
+}
+.wrap {
+  width: min(1150px, 92%);
+  margin-inline: auto;
+}
+header > .wrap,
+nav,
+.mark,
+.split,
+.links,
+.flag,
+.action,
+.caption,
+.recap,
+.tailnote,
+.selects,
+.tabs,
+.filearea,
+.toggle,
+.legend {
+  display: flex;
+  align-items: center;
+}
+header > .wrap,
+.split,
+.caption,
+.recap,
+.tailnote {
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header > .wrap {
+  min-height: 76px;
+}
+nav {
+  gap: clamp(1rem, 2.4vw, 2rem);
+  flex-wrap: wrap;
+}
+nav a,
+.mark {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 635;
+  font-size: 0.94rem;
+  padding: 8px 0;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.mark {
+  gap: 10px;
+  font-weight: 790;
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.mark span {
+  display: inline-grid;
+  place-items: center;
+  background: var(--strong);
+  color: var(--lime);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+#lang {
+  border: 1px solid #a8b6ad;
+  border-radius: 9px;
+  padding: 7px 12px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 0.94fr;
+  gap: 5%;
+  align-items: center;
+  padding: clamp(32px, 4.2vw, 62px) 0 26px;
+}
+.lead {
+  font-size: 1.12rem;
+  color: #37524a;
+  max-width: 68ch;
+  line-height: 1.67;
+  text-wrap: pretty;
+}
+.intro .lead {
+  max-width: 29em;
+}
+.links {
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin: 1.55rem 0 0;
+}
+.action {
+  display: inline-flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 0.79rem 1.25rem;
+  background: var(--lead);
+  color: white;
+  font-weight: 690;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.action:hover {
+  background: #014736;
+}
+.action span {
+  font-size: 1.14rem;
+  line-height: 1;
+  color: var(--lime);
+}
+.under {
+  font-weight: 645;
+}
+.flag {
+  gap: 10px;
+  color: var(--lead);
+  font-size: 0.85rem;
+  letter-spacing: 0.048em;
+  font-weight: 730;
+}
+.flag span {
+  border: 1px solid #94b6a5;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.81rem;
+  padding: 0.02em 0.5em;
+}
+.note,
+.small,
+small {
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+.note {
+  margin-top: 1rem;
+  max-width: 52ch;
+}
+.display,
+.panel {
+  border-radius: 24px;
+  overflow: visible;
+}
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.display {
+  background: var(--deep);
+  color: var(--paper);
+  padding: 24px 30px;
+  box-shadow: 0 6px 0 #dfe7d9;
+}
+.caption {
+  font-size: 0.95rem;
+}
+.caption span {
+  font-weight: 650;
+  letter-spacing: 0.055em;
+}
+#basis {
+  font-size: 0.82rem;
+  color: #c9e0d2;
+  margin: 3px 0 15px;
+}
+.slot {
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name val" "detail val" "plot plot";
+  row-gap: 4px;
+  column-gap: 12px;
+  border-top: 1px solid #467066;
+}
+.slot > span:first-child {
+  grid-area: name;
+  font-size: 1.01rem;
+  font-weight: 650;
+  align-self: end;
+}
+.slot > strong {
+  grid-area: val;
+  font-size: clamp(2rem, 3.35vw, 3rem);
+  letter-spacing: -0.04em;
+  align-self: center;
+  line-height: 1.13;
+  padding-top: 2px;
+}
+.slot > small {
+  grid-area: detail;
+  color: #dbeae3;
+}
+.slot > strong[data-dir="up"] {
+  color: var(--apricot);
+}
+.slot > strong[data-dir="down"] {
+  color: var(--lime);
+}
+.spark {
+  grid-area: plot;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+}
+.spark i {
+  height: 6px;
+  display: block;
+  background: #86aaa0;
+  border-radius: 3px;
+}
+.spark i:last-child {
+  height: 9px;
+}
+.spark i[data-dir="up"] {
+  background: var(--apricot);
+}
+.spark i[data-dir="down"] {
+  background: var(--lime);
+}
+.recap {
+  border-top: 1px solid #467066;
+  padding-top: 12px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#strength {
+  font-weight: 660;
+}
+#direction,
+#subset {
+  color: #d1e4d9;
+  margin-top: 6px;
+  min-height: 1.4em;
+}
+.strip {
+  padding: 22px 26px 18px;
+}
+.start {
+  align-items: flex-start;
+}
+.tabs {
+  gap: 4px;
+  border: 1px solid #c6d3c8;
+  border-radius: 12px;
+  background: var(--mist);
+  padding: 4px;
+  max-width: 100%;
+  width: max-content;
+  flex-wrap: wrap;
+}
+.tabs button {
+  font-weight: 650;
+  color: #344f47;
+  border-radius: 8px;
+  padding: 6px 11px;
+  min-height: 37px;
+  font-size: 0.9rem;
+  white-space: normal;
+  line-height: 1.45;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--deep);
+  color: white;
+}
+.tabs button[aria-pressed="false"]:hover {
+  background: white;
+}
+.weekChoices {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 6px;
+  margin: 18px 0;
+}
+.weekChoices button {
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 10px 0 9px;
+  border: 1px solid transparent;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.weekChoices button span {
+  font-weight: 770;
+  font-size: 1.36rem;
+  line-height: 1.28;
+  letter-spacing: 0.02em;
+}
+.weekChoices button time {
+  font-weight: 610;
+  font-size: 0.785rem;
+  line-height: 1.55;
+}
+.weekChoices button.hit {
+  background: var(--lime);
+  color: #174d33;
+}
+.weekChoices button[aria-pressed="true"] {
+  color: white;
+  background: var(--deep);
+  border-color: #05251c;
+  box-shadow: 0 3px 0 #91b99d;
+}
+.weekChoices button[aria-pressed="true"].hit span {
+  color: var(--lime);
+}
+.weekChoices button:hover {
+  border-color: #42755e;
+}
+.selects,
+.filearea,
+.legend {
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.selects {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.selects button {
+  min-width: 52px;
+}
+.flipCount {
+  font-size: 1.02rem;
+  font-weight: 740;
+  color: var(--lead);
+  line-height: 1.36;
+}
+.tailnote {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 9px;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.textLink {
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--lead);
+  font-weight: 660;
+  padding: 7px 0;
+}
+section + section {
+  margin-top: 64px;
+  padding-top: 46px;
+  border-top: 1px solid #b9c7bd;
+}
+.sectionhead {
+  margin-bottom: 24px;
+  max-width: 815px;
+}
+.pairStory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pairVisual,
+.pairStats {
+  padding: 30px 34px;
+}
+.pairStats {
+  border-left: 1px dashed #bac9bf;
+  background: #eef3eb;
+  border-radius: 0 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fixed {
+  background: var(--deep);
+  font-size: 0.81rem;
+  color: var(--lime);
+  padding: 1px 9px;
+  border-radius: 5px;
+}
+.legend {
+  font-size: 0.9rem;
+  margin-top: 17px;
+}
+.legend span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.legend span::before {
+  display: block;
+  content: "";
+  height: 12px;
+  width: 12px;
+  border-radius: 3px;
+}
+.legend .both::before,
+.cells i {
+  background: var(--lead);
+}
+.legend .one::before,
+.cells i.only {
+  background: #e7b78f;
+  box-shadow: inset 0 0 0 1px #8c5831;
+}
+#squares {
+  margin: 20px 0;
+  display: grid;
+  gap: 13px;
+}
+.weekGrid {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.weekGrid strong {
+  font-size: 1rem;
+}
+.weekGrid small {
+  display: block;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 3px;
+}
+.cells i {
+  height: 18px;
+  display: block;
+  border-radius: 3px;
+  transition: background 0.18s;
+}
+.sharedOnly .cells .only {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #b6c2b6;
+}
+#cohortResult {
+  display: grid;
+  gap: 5px;
+}
+#cohortResult span {
+  font-size: 1rem;
+  font-weight: 650;
+}
+#cohortResult b {
+  font-size: clamp(3.1rem, 4.7vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+[data-dir="down"] {
+  color: var(--lead);
+}
+[data-dir="up"] {
+  color: var(--orange);
+}
+#cohortNote {
+  margin: 10px 0 24px;
+  line-height: 1.55;
+}
+.lineFormula {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 13px;
+}
+.lineFormula > span {
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+.lineFormula div {
+  display: grid;
+  font-size: 0.9rem;
+  gap: 2px;
+}
+.lineFormula strong {
+  font-size: 1.36rem;
+}
+.important {
+  margin-top: 17px;
+  max-width: 104ch;
+}
+.preset {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+details > summary {
+  cursor: pointer;
+  font-weight: 655;
+  line-height: 1.43;
+  padding: 8px 0;
+  color: var(--lead);
+}
+details p + p,
+details pre {
+  margin-top: 12px;
+}
+.help {
+  margin-bottom: 18px;
+}
+.help p {
+  max-width: 86ch;
+  font-size: 0.94rem;
+}
+pre {
+  white-space: pre-wrap;
+  background: #e7ece5;
+  border: 1px solid #d6dfd4;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin: 10px 0;
+  width: fit-content;
+}
+.work {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+}
+.entry,
+#resultPane,
+.budget {
+  padding: 24px 26px;
+}
+#resultPane {
+  background: #eef3eb;
+  border-radius: 0 24px 24px 0;
+}
+#origin {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 625;
+}
+.mode {
+  margin: 16px 0 10px;
+}
+fieldset {
+  border: 0;
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+legend,
+.toggle {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+legend {
+  margin-bottom: 7px;
+}
+.inputrow {
+  display: grid;
+  grid-template-columns: 1fr 0.86fr 1.15fr 1.55fr;
+  gap: 8px;
+  align-items: end;
+}
+.inputrow > span {
+  padding: 0 3px 10px 0;
+  font-weight: 615;
+  font-size: 0.89rem;
+  line-height: 1.25;
+}
+label {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.45;
+  font-weight: 630;
+}
+input[type="text"] {
+  background: white;
+  border: 1px solid #92a399;
+  border-radius: 8px;
+  padding: 9px 7px;
+  width: 100%;
+  color: var(--ink);
+  display: block;
+  margin-top: 3px;
+  font-size: 1rem;
+  font-weight: 545;
+}
+input[type="text"]:focus {
+  border-color: var(--lead);
+}
+.toggle {
+  gap: 8px;
+  margin-top: 19px;
+  color: var(--ink);
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--lead);
+  flex-shrink: 0;
+}
+.filearea {
+  margin: 22px 0 6px;
+}
+#upload {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+}
+.fileLabel {
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 680;
+  color: var(--lead);
+  background: var(--mist);
+  border: 1px solid #c2d1c3;
+  border-radius: 10px;
+}
+.fileLabel:hover {
+  border-color: var(--lead);
+}
+.warning {
+  border-left: 3px solid var(--orange);
+  font-size: 0.94rem;
+  font-weight: 630;
+  background: #fff1e8;
+  color: #802809;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 10px;
+}
+#finding {
+  min-height: 2.7em;
+}
+.tiles {
+  margin: 15px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tile {
+  background: #fffefa;
+  border: 1px solid #d9e1d8;
+  padding: 15px;
+  border-radius: 13px;
+}
+.tile span {
+  display: block;
+  line-height: 1.39;
+  color: var(--muted);
+  font-weight: 620;
+  font-size: 0.88rem;
+}
+.tile strong {
+  font-size: clamp(1.44rem, 2.2vw, 1.94rem);
+  letter-spacing: -0.035em;
+  line-height: 1.32;
+  margin: 3px 0 4px;
+  display: block;
+}
+.tile small {
+  line-height: 1.36;
+  font-size: 0.81rem;
+  display: block;
+}
+#whatNext {
+  margin: 15px 0;
+}
+.bridge {
+  font-size: 0.91rem;
+}
+.bridge div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  border-bottom: 1px solid #d0dbd0;
+  padding: 6px 0;
+}
+.bridge b {
+  text-align: right;
+  font-weight: 680;
+}
+#explain {
+  margin-top: 12px;
+}
+.budget {
+  margin: 16px 0 12px;
+  display: grid;
+  grid-template-columns: 0.98fr 0.92fr 1.1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.budget p {
+  font-size: 0.93rem;
+  margin-top: 6px;
+}
+.budget label {
+  display: block;
+}
+.target {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  align-items: end;
+}
+.answers .action {
+  margin-top: 13px;
+  padding: 10px 18px;
+}
+.endCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+}
+.endCols h3 {
+  margin: 10px 0;
+}
+.endCols p {
+  font-size: 0.975rem;
+}
+.endCols p + p {
+  margin-top: 14px;
+}
+footer {
+  margin-top: 65px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 40px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+#sheet {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    gap: 3%;
+    grid-template-columns: 1fr 1fr;
+  }
+  h1,
+  :lang(zh) h1 {
+    font-size: clamp(2.4rem, 5vw, 3rem);
+  }
+  .weekChoices {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .intro .links {
+    gap: 12px;
+  }
+  .intro .action {
+    gap: 10px;
+  }
+  .display {
+    padding: 21px;
+  }
+  .start {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .entry,
+  #resultPane,
+  .pairVisual,
+  .pairStats,
+  .budget,
+  .strip {
+    padding: 21px;
+  }
+  .work {
+    grid-template-columns: 1fr;
+  }
+  #resultPane {
+    border-radius: 0 0 24px 24px;
+  }
+  #finding {
+    min-height: 0;
+  }
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .budget {
+    grid-template-columns: 1fr 1fr;
+  }
+  .answers {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  .answers .action {
+    flex: none;
+    align-self: flex-start;
+    margin: 0;
+  }
+  .cells {
+    gap: 2px;
+  }
+  .cells i {
+    height: 14px;
+  }
+}
+@media (max-width: 780px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+    padding-top: 28px;
+  }
+  h1,
+  :lang(zh) h1 {
+    font-size: clamp(2.36rem, 7.4vw, 3.7rem);
+  }
+  .intro .lead {
+    max-width: none;
+  }
+  .intro .note {
+    max-width: none;
+  }
+  .slot > strong {
+    font-size: clamp(2rem, 7vw, 2.85rem);
+  }
+  .slot {
+    padding: 14px 0;
+  }
+  .spark {
+    padding-top: 5px;
+  }
+  nav {
+    gap: 14px;
+  }
+  .footerLine {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  section + section {
+    margin-top: 36px;
+    padding-top: 36px;
+  }
+  .pairStory,
+  .endCols {
+    grid-template-columns: 1fr;
+  }
+  .endCols {
+    gap: 1.25rem;
+  }
+  .pairStats {
+    border-left: 0;
+    border-top: 1px dashed #c6d6c6;
+    border-radius: 0 0 24px 24px;
+  }
+  .pairStory .tabs {
+    width: 100%;
+  }
+  .pairStory .tabs button {
+    flex: 1 1 0;
+  }
+  .cells i {
+    height: 18px;
+  }
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .display,
+  .panel {
+    border-radius: 17px;
+  }
+  .pairStats,
+  #resultPane {
+    border-radius: 0 0 17px 17px;
+  }
+}
+@media (max-width: 600px) {
+  header > .wrap {
+    gap: 0;
+    min-height: 64px;
+  }
+  nav a {
+    font-size: 0.865rem;
+  }
+  nav a[href="#both"],
+  nav a[href="#how"] {
+    display: none;
+  }
+  .wrap {
+    width: 91%;
+  }
+  .mark {
+    font-size: 1.1rem;
+    gap: 6px;
+  }
+  .mark span {
+    font-size: 1.43rem;
+    width: 30px;
+    height: 30px;
+  }
+  .tabs button {
+    font-size: 0.85rem;
+  }
+  nav {
+    gap: 10px;
+  }
+  #lang {
+    padding: 5px 8px;
+  }
+  h1 {
+    margin: 15px 0;
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .note {
+    font-size: 0.8375rem;
+  }
+  .links {
+    margin-top: 1.25rem;
+    gap: 13px;
+  }
+  .action {
+    padding: 11px 15px;
+    font-size: 0.96rem;
+  }
+  .under {
+    font-size: 0.94rem;
+  }
+  .weekChoices {
+    grid-template-columns: repeat(5, 1fr);
+    margin: 15px 0;
+  }
+  .weekChoices button {
+    padding: 6px 0;
+  }
+  .weekChoices button span {
+    font-size: 1.12rem;
+  }
+  .weekChoices button time {
+    font-size: 0.78rem;
+  }
+  .tabs {
+    gap: 3px;
+    padding: 3px;
+  }
+  .tabs button {
+    padding: 7px 9px;
+  }
+  .start .tabs {
+    width: 100%;
+    gap: 2px;
+  }
+  .start .tabs button {
+    flex: 1 1 auto;
+  }
+  .selects {
+    gap: 9px;
+  }
+  .entry,
+  #resultPane,
+  .pairVisual,
+  .pairStats,
+  .budget,
+  .strip,
+  .display {
+    padding: 17px;
+  }
+  .caption {
+    font-size: 0.9rem;
+  }
+  .recap {
+    font-size: 0.87rem;
+  }
+  #direction {
+    min-height: 0;
+  }
+  .small,
+  small {
+    font-size: 0.855rem;
+  }
+  .pairStats .lineFormula {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .cells {
+    grid-template-columns: repeat(25, 1fr);
+    gap: 2px;
+  }
+  .cells i {
+    height: 15px;
+    border-radius: 2px;
+  }
+  .weekGrid {
+    grid-template-columns: 4.75em 1fr;
+    gap: 5px;
+  }
+  .inputrow {
+    grid-template-columns: 0.8fr 1fr 1.3fr;
+    gap: 5px;
+  }
+  .inputrow > span {
+    grid-column: 1/-1;
+    padding: 4px 0 0;
+  }
+  .inputrow label {
+    font-size: 0.8rem;
+  }
+  input[type="text"] {
+    padding: 8px 6px;
+  }
+  .preset {
+    gap: 7px;
+  }
+  .tile {
+    padding: 12px;
+  }
+  .tile span {
+    font-size: 0.85rem;
+  }
+  .budget {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .answers {
+    display: block;
+  }
+  .answers .action {
+    margin-top: 12px;
+  }
+  .links {
+    flex-wrap: wrap;
+  }
+  footer {
+    margin-top: 42px;
+  }
+}
+@media (max-width: 390px) {
+  .intro h1,
+  .intro:lang(zh) h1 {
+    font-size: 2.05rem;
+  }
+  nav a[href="#pairs"] {
+    display: none;
+  }
+  .slot > span:first-child {
+    font-size: 0.95rem;
+  }
+  .slot > strong {
+    font-size: 1.81rem;
+  }
+  .slot {
+    column-gap: 5px;
+  }
+  .tabs button {
+    padding: 6px;
+  }
+  .tile strong {
+    font-size: 1.27rem;
+  }
+  .tile {
+    padding: 11px 9px;
+  }
+  .cells {
+    gap: 1px;
+  }
+  .lineFormula strong {
+    font-size: 1.13rem;
+  }
+  .inputrow {
+    grid-template-columns: 0.8fr 0.9fr 1.32fr;
+  }
+}
+@media (max-width: 470px) {
+  .pairVisual .split {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .display .recap {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 350px) {
+  .slot {
+    grid-template-areas: "name val" "detail detail" "plot plot";
+  }
+  .hero h1 {
+    font-size: 1.86rem;
+  }
+  .entry,
+  #resultPane,
+  .pairVisual,
+  .pairStats,
+  .budget,
+  .strip,
+  .display {
+    padding: 13px;
+  }
+  .inputrow label {
+    font-size: 0.74rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@page {
+  size: A4;
+  margin: 13mm;
+}
+@media print {
+  html {
+    background: white;
+  }
+  body {
+    background: white;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.38;
+  }
+  body > *:not(#sheet) {
+    display: none !important;
+  }
+  #sheet {
+    display: block;
+  }
+  #sheet header {
+    border: 0;
+  }
+  #sheet h1 {
+    font-size: 21pt;
+    letter-spacing: -0.02em;
+    margin: 5mm 0;
+  }
+  #sheet h2 {
+    font-size: 13pt;
+    margin: 5mm 0 2mm;
+    line-height: 1.23;
+  }
+  #sheet p {
+    margin: 2.5mm 0;
+    line-height: 1.4;
+  }
+  #sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3mm 0;
+  }
+  #sheet td,
+  #sheet th {
+    padding: 1.8mm 1.6mm;
+    text-align: right;
+    vertical-align: top;
+    font-size: 9.5pt;
+    overflow-wrap: anywhere;
+    border-bottom: 0.25mm solid #aebcb2;
+  }
+  #sheet th:first-child,
+  #sheet td:first-child {
+    text-align: left;
+  }
+  #sheet strong {
+    font-size: 10pt;
+  }
+  #sheet .foot {
+    font-size: 8.8pt;
+    color: #415c53;
+    border-top: 0.35mm solid #aebcb2;
+    margin-top: 5mm;
+    padding: 3mm 0;
+  }
+}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到结果</a>
+<header><div class="wrap"><a class="mark" href="../../zh/index.html" aria-label="Same Total 迁移定价"><span aria-hidden="true">=</span>Same Total</a>
+<nav aria-label="目录"><a href="#pairs">16 周</a><a href="#both">相同账号</a><a href="#check">我的数字</a><a href="#how">方法</a><a href="../index.html" id="lang" lang="en">English</a></nav></div></header>
+<main id="main" class="wrap">
+<noscript><style>.display,.strip,.pairStory,#check{display:none}</style>交互需要 JavaScript。原始汇总表无需运行脚本。 <a href="../../study/weeks.csv">打开数据</a></noscript>
+<section id="pairs">
+<div class="hero">
+ <div class="intro"><p class="flag"><span>01</span>两周 AI 费用复核</p>
+ <h1>单次更贵，<br><em>一周反而省钱？</em></h1>
+ <p class="lead">用一张价表给 16 周的公开请求长度计价。15 次相邻周比较中，单次费用与每个活跃账号的周费用有 5 次反向变化。</p>
+ <div class="links"><a class="action" href="#check">复核两周数字 <span aria-hidden="true">↘</span></a><a class="under" href="#both">换成同一批账号</a></div>
+ <p class="note">主结果按 qwen3.7-plus 北京原价，不含缓存或折扣。金额为试算。</p>
+ </div>
+ <div class="display" id="display">
+  <div class="caption"><b>两周开始日</b><span id="weekDates">05/24 → 05/31</span></div>
+  <p id="basis"></p>
+  <div id="moments" aria-live="polite" aria-atomic="true">
+   <div class="slot"><span>每次请求</span><strong id="callChange">+1.42%</strong><small id="callLine"></small><span class="spark" id="callGraph" aria-hidden="true"></span></div>
+   <div class="slot"><span>每个活跃账号</span><strong id="userChange">−48.17%</strong><small id="userLine"></small><span class="spark" id="userGraph" aria-hidden="true"></span></div>
+  </div>
+  <div class="recap"><span id="counts"></span><b id="strength"></b></div>
+  <div class="small" id="direction"></div><div class="small" id="subset"></div>
+ </div>
+</div>
+<div class="panel strip">
+  <div class="split start"><div><h2 class="smallTitle">任选一对相邻周</h2>
+  <p id="rangeNote" class="small">默认选中第一组反向变化。每个日期是后一周的开始日，年份为 2026。</p></div>
+  <div class="tabs" role="group" aria-label="固定价表"><button type="button" data-plan="R" aria-pressed="true">qwen3.7-plus</button><button type="button" data-plan="A" aria-pressed="false">qwen-plus-2025-12-01</button></div></div>
+  <div class="weekChoices" id="choices" role="group" aria-labelledby="rangeNote"></div>
+  <div class="split footerLine"><div class="selects"><span>两项各自至少变化</span><div class="tabs" role="group" aria-label="两项最低变化幅度"><button type="button" data-min="0" aria-pressed="true">0%</button><button type="button" data-min="1" aria-pressed="false">1%</button><button type="button" data-min="5" aria-pressed="false">5%</button></div></div>
+  <span class="flipCount" aria-live="polite" id="flips"></span></div>
+  <div class="tailnote"><p id="stripText" class="small"></p><button id="loadWeeks" class="textLink" type="button">把选中两周带入复核单 ↓</button></div>
+</div>
+</section>
+<section id="both">
+ <div class="sectionhead">
+ <p class="flag"><span>02</span>固定同一批账号</p>
+ <h2>同一批账号也省了吗？</h2>
+ <p class="lead">单看 6 月 14 日和 21 日起的两周，全部活跃账号的平均费用降了。只看两周都出现的 19 个账号，平均费用却涨了。</p>
+ </div>
+ <div class="pairStory panel">
+  <div class="pairVisual">
+   <div class="split"><h3>每格代表一个活跃账号</h3><b class="fixed">R · qwen3.7-plus</b></div>
+   <div class="legend"><span class="both">两周都出现</span><span class="one">仅出现一周</span></div>
+   <div id="squares"></div>
+   <div class="tabs" role="group" aria-label="计入哪些账号"><button type="button" data-cohort="all" aria-pressed="true">全部活跃</button><button type="button" data-cohort="matched" aria-pressed="false">两周都出现</button></div>
+  </div>
+  <div class="pairStats" aria-live="polite" aria-atomic="true">
+    <div id="cohortResult"></div>
+    <p id="cohortNote"></p>
+    <div class="lineFormula"><div><span>每账号请求</span><strong id="frequency"></strong></div><span aria-hidden="true">×</span><div><span>单次费用</span><strong id="perCall"></strong></div></div>
+    <small>两项周比相乘，得到平均费用的周比。</small>
+  </div>
+ </div>
+ <p class="small important">按 R 价表，有 11 对周的共同账号数达到 10。只有这 1 对出现全体均值与共同账号均值反向。其余 4 对未展示共同组。用得更多可能带来价值，记录没有说明工作质量。</p>
+</section>
+
+<section id="check">
+ <div class="sectionhead">
+ <p class="flag"><span>03</span>离线复核</p>
+ <h2 tabindex="-1" id="checkTitle">只需要四行数字</h2>
+ <p class="lead">统一范围、币种和七天窗口。前两行看所有账号，后两行只看连续两周都出现的账号。</p>
+ </div>
+ <div class="split preset"><div class="tabs" role="group" aria-label="载入样例"><button type="button" data-example="money" aria-pressed="true">请求算例</button><button type="button" data-example="credits" aria-pressed="false">Copilot 算例</button><button type="button" data-example="june" aria-pressed="false">六月回放</button></div>
+ <button class="textLink" id="empty" type="button">清空数字</button></div>
+ <details class="help" id="instructions">
+  <summary>从两个 CSV 或 Copilot 报表生成汇总</summary>
+  <p>在可信设备上用 Python 3.11 以上版本处理已获授权的本机文件。脚本不访问 API。请勿向页面提供姓名、账号、原始使用报表、日志或密钥。</p>
+  <p><a href="../prep.py">本地脚本</a> · <a href="../examples/first.csv">第一周</a> · <a href="../examples/second.csv">第二周</a> · <a href="../examples/sample.ndjson">虚构 Copilot 样例</a></p>
+  <pre><code>python3 prep.py calls first.csv second.csv &gt; four.csv
+python3 prep.py copilot 2026-09-14 sample.ndjson &gt; ai.csv</code></pre>
+  <p>每周一张请求表，表头 tag,calls,amount。每个账号一行，两周用同一个匿名编号。Copilot 传入所选 14 天的首日和同一组织或企业的所有逐人报表分片。一条账号日记录计一个单位，含零积分记录。积分用于分析消耗，实际扣费另核。</p>
+ </details>
+ <div class="panel work">
+  <div class="entry">
+   <div class="split"><h3>两个七天周期</h3><span id="origin"></span></div>
+   <div class="tabs mode" role="group" aria-label="复核口径"><button type="button" data-mode="money" aria-pressed="true">金额与请求</button><button type="button" data-mode="credits" aria-pressed="false">AI 积分与账号日</button></div>
+   <p id="modeInfo" class="small"></p>
+   <fieldset><legend id="allTitle">全部活跃账号</legend>
+   <div class="inputrow" role="group" aria-labelledby="week0" id="grp0">
+          <span id="week0">第1周</span>
+          <label>账号数<input id="a0" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="usageUnit">请求数</span><input id="n0" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="feeUnit">金额</span><input id="m0" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+        </div><div class="inputrow" role="group" aria-labelledby="week1" id="grp1">
+          <span id="week1">第2周</span>
+          <label>账号数<input id="a1" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="usageUnit">请求数</span><input id="n1" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="feeUnit">金额</span><input id="m1" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+        </div>
+   </fieldset>
+   <label class="toggle"><input type="checkbox" id="paired" checked>有两周都出现的账号汇总</label>
+   <fieldset id="commonRows"><legend>共同组，两行用相同账号</legend>
+   <div class="inputrow" role="group" aria-labelledby="week2" id="grp2">
+          <span id="week2">第1周 · 共同</span>
+          <label>账号数<input id="a2" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="usageUnit">请求数</span><input id="n2" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="feeUnit">金额</span><input id="m2" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+        </div><div class="inputrow" role="group" aria-labelledby="week3" id="grp3">
+          <span id="week3">第2周 · 共同</span>
+          <label>账号数<input id="a3" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="usageUnit">请求数</span><input id="n3" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+          <label><span class="feeUnit">金额</span><input id="m3" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label>
+        </div>
+   </fieldset>
+   <div class="filearea">
+    <label class="fileLabel" for="upload">读取汇总 CSV</label>
+    <input id="upload" type="file" accept=".csv,text/csv" aria-describedby="privacy">
+    <button id="save" type="button" class="textLink">保存汇总</button>
+   </div>
+   <p class="small" id="privacy">只接收汇总。页面在本机计算，无上传或统计脚本。页面本身不保存输入。保存或打印时会包含汇总数字。</p>
+   <p role="alert" class="warning" id="inputError" hidden></p>
+  </div>
+  <article id="resultPane">
+   <div id="emptyResult" hidden>先检查输入，再看结果。</div>
+   <div id="results">
+    <h3 id="finding" aria-live="polite"></h3>
+    <div class="tiles">
+     <div class="tile"><span>总量变化</span><strong id="total">–</strong><small id="totalMeta"></small></div>
+     <div class="tile"><span>每账号</span><strong id="active">–</strong><small id="activeMeta"></small></div>
+     <div class="tile"><span>每个共同账号</span><strong id="common">–</strong><small id="commonMeta"></small></div>
+     <div class="tile"><span>每单位</span><strong id="rate">–</strong><small id="rateMeta"></small></div>
+    </div>
+    <div id="movement" class="bridge"></div>
+    <p class="small" id="whatNext"></p>
+    <details id="explain"><summary>把账号数、频率和单位消耗分开</summary>
+    <div class="bridge" id="pieces"></div>
+    <p class="small">依次替换账号数、每账号单位数、每单位消耗。换顺序会改变交互影响的分配。合计在显示舍入前计算。</p></details>
+   </div>
+  </article>
+ </div>
+ <div class="panel budget">
+  <div><h3>下周的额度够用吗？</h3><p id="budgetInfo" class="small"></p></div>
+  <div class="target"><label>预计账号数<input id="future" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label><label>一周额度<input id="limit" type="text" inputmode="decimal" maxlength="28" autocomplete="off" spellcheck="false" ></label></div>
+  <div class="answers"><p id="space" aria-live="polite"></p><p id="budgetError" class="warning" hidden></p><button type="button" id="print" class="action">打印复核单 ↗</button></div>
+ </div>
+ <p class="small">预算试算固定第二周的每单位消耗。调用组合、任务质量、账号活跃度和权益都会变。预算处留空沿用第二周。金额模式下各处币种需一致。</p>
+</section>
+<section id="how">
+ <p class="flag"><span>04</span>证据和边界</p>
+ <h2>这些记录能说明什么</h2>
+ <div class="endCols">
+  <div><h3>公开回放</h3>
+  <p><a href="https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1">FreeInference</a> · 16 周共 1,186,253 次合格外层调用、267 个账号标识。一个标识不一定只代表一个人。会话可能在周界拆开。这是固定长度回放，没有实际切换、账单或质量标签。</p>
+  <p>固定北京地域 2026 年 12 月 14 日核读的非思考实时价。R 为 qwen3.7-plus，A 为 qwen-plus-2025-12-01。两周套同一价表，均不计折扣和缓存。原记录的缓存字段属于原始工作负载。</p>
+  <p><a href="https://help.aliyun.com/zh/model-studio/model-pricing">单价</a> · <a href="../../study/weeks.csv">下载逐周汇总</a> · <a href="../../study/weeks.json">配对结果</a></p></div>
+  <div><h3>先核分母</h3>
+  <p>主比较只看方向。1% 和 5% 门槛是事后增加的。每周剔除模拟费用最高的账号后，R 价表零门槛还剩 3 对反向。两次剔除的账号可能不同。</p>
+  <p>账号构成变了，均值也会变。一周未出现可能只是未使用或没记录。请求变多可能因为完成更多工作，也可能因为重试。合格产出要另行核对。</p>
+  <p><a href="https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/">Airbnb 团队案例</a> · <a href="https://docs.github.com/en/copilot/reference/copilot-usage-metrics/metrics-api-fields">Copilot 字段</a> · <a href="../../zh/index.html#pilot">验收成本</a></p></div>
+ </div>
+ <div class="links"><a class="action" href="https://github.com/tryu-ai/same-total/blob/main/tokens/week/README.zh.md">方法与代码 ↗</a><a class="under" href="../../zh/index.html">复核切换价表的影响</a></div>
+</section>
+</main>
+<footer><div class="wrap">逐周数字重新汇总自 <a href="https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1">FreeInference</a> · William Nixon, Muxin Tian, Yunjia Zheng, Haryadi S. Gunawi &amp; Juncheng Yang (2026) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 独立试算</div></footer>
+<div id="sheet"></div>
+<script>"use strict";
+const WeekCalc = (() => {
+  const UNIT = 10n ** 12n;
+  const MAX = 10n ** 12n;
+  const HEADER = "measure,group,accounts,units,amount";
+  const TAGS = ["first", "second", "both_first", "both_second"];
+  const abs = (n) => (n < 0n ? -n : n);
+  const ensure = (yes, msg) => {
+    if (!yes) throw new Error(msg);
+  };
+  function uint(t) {
+    ensure(typeof t === "string" && /^(0|[1-9][0-9]{0,12})$/.test(t), "count");
+    const n = BigInt(t);
+    ensure(n <= MAX, "count");
+    return n;
+  }
+  function price(t) {
+    ensure(typeof t === "string" && /^(0|[1-9][0-9]{0,12})(\.[0-9]{1,12})?$/.test(t), "amount");
+    const [x, y = ""] = t.split(".");
+    const result = BigInt(x) * UNIT + BigInt(y.padEnd(12, "0"));
+    ensure(result <= MAX * UNIT, "amount");
+    return result;
+  }
+  function plain(v) {
+    ensure(v >= 0n, "amount");
+    const decimal = String(v % UNIT)
+      .padStart(12, "0")
+      .replace(/0+$/, "");
+    return (v / UNIT).toString() + (decimal ? "." + decimal : "");
+  }
+  function shape(k, r) {
+    ensure(
+      r && typeof r.a === "bigint" && typeof r.n === "bigint" && typeof r.m === "bigint",
+      "row",
+    );
+    ensure(
+      0n <= r.a && r.a <= MAX && 0n <= r.n && r.n <= MAX && 0n <= r.m && r.m <= MAX * UNIT,
+      "row",
+    );
+    if (!r.a) ensure(!r.n && !r.m, "empty");
+    ensure(r.n >= r.a, "units");
+    if (k === "credits") ensure(r.n <= 7n * r.a, "days");
+  }
+  function line(a, n, m) {
+    return { a: uint(a), n: uint(n), m: price(m) };
+  }
+  function validate(k, rows) {
+    ensure(["credits", "money"].includes(k), "measure");
+    ensure(rows.length === 2 || rows.length === 4, "row");
+    for (const r of rows) shape(k, r);
+    ensure(rows[0].a > 0n && rows[1].a > 0n, "weekly");
+    if (rows.length === 4) {
+      ensure(rows[2].a === rows[3].a, "same");
+      for (let j = 0; j < 2; j++) {
+        const all = rows[j],
+          hit = rows[j + 2];
+        ensure(hit.a <= all.a && hit.n <= all.n && hit.m <= all.m, "part");
+        const rest = { a: all.a - hit.a, n: all.n - hit.n, m: all.m - hit.m };
+        if (rest.a === 0n) ensure(rest.n === 0n && rest.m === 0n, "all");
+        else {
+          ensure(rest.n >= rest.a, "rest");
+          if (k === "credits") ensure(rest.n <= 7n * rest.a, "days");
+        }
+      }
+    }
+    return { k, rows };
+  }
+  function read(input) {
+    ensure(typeof input === "string" && input.length <= 2048, "file");
+    const rows = input
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\n$/, "")
+      .split("\n");
+    ensure(rows.shift() === HEADER && [2, 4].includes(rows.length), "file");
+    const k = rows[0].split(",")[0];
+    return validate(
+      k,
+      rows.map((r, j) => {
+        const c = r.split(",");
+        ensure(c.length === 5 && c[0] === k && c[1] === TAGS[j], "file");
+        return line(...c.slice(2));
+      }),
+    );
+  }
+  function csv({ k, rows }) {
+    validate(k, rows);
+    return (
+      [HEADER, ...rows.map((r, j) => [k, TAGS[j], r.a, r.n, plain(r.m)].join(","))].join("\n") +
+      "\n"
+    );
+  }
+  function change(x, y, den = "a", num = "m") {
+    const a = den ? x[den] : 1n,
+      b = den ? y[den] : 1n;
+    if (a === 0n || b === 0n) return null;
+    return { diff: y[num] * a - x[num] * b, base: x[num] * b };
+  }
+  function opposite(x, y, min = 0n) {
+    return !!(
+      x &&
+      y &&
+      x.base > 0n &&
+      y.base > 0n &&
+      x.diff * y.diff < 0n &&
+      abs(x.diff) * 100n >= min * x.base &&
+      abs(y.diff) * 100n >= min * y.base
+    );
+  }
+  function summarize({ k, rows }) {
+    validate(k, rows);
+    const [p, q, h, g] = rows;
+    const weekly = {
+      perUser: change(p, q),
+      perUnit: change(p, q, "n"),
+      intensity: change(p, q, "a", "n"),
+      bill: change(p, q, null),
+      accounts: change(p, q, null, "a"),
+    };
+    // Exact additive bridge. Hold old intensity and unit amount while changing
+    // account count, then update intensity, finally amount per unit.
+    const pieces = [
+      [(q.a - p.a) * p.m, p.a],
+      [(q.n * p.a - p.n * q.a) * p.m, p.a * p.n],
+      [q.m * p.n - p.m * q.n, p.n],
+    ];
+    const paired =
+      h?.a > 0n
+        ? {
+            perUser: change(h, g),
+            perUnit: change(h, g, "n"),
+            intensity: change(h, g, "a", "n"),
+            bill: change(h, g, null),
+          }
+        : null;
+    const movement = h ? { only0: p.m - h.m, only1: q.m - g.m, shared: g.m - h.m } : null;
+    return { weekly, pieces, paired, movement };
+  }
+  function budget(k, q, accounts, cap) {
+    shape(k, q);
+    ensure(typeof accounts === "bigint" && accounts > 0n && accounts <= MAX && q.a > 0n, "weekly");
+    ensure(typeof cap === "bigint" && cap >= 0n && cap <= UNIT * MAX, "amount");
+    if (q.m === 0n) return null;
+    const max = (cap * q.n) / q.m;
+    const count = k === "credits" && max > 7n * accounts ? 7n * accounts : max;
+    return {
+      count,
+      per: [count, accounts],
+      full: [q.m * accounts, q.a],
+      gap: [cap * q.a - q.m * accounts, q.a],
+      enough: count >= accounts,
+    };
+  }
+  return {
+    line,
+    price,
+    plain,
+    uint,
+    validate,
+    read,
+    csv,
+    change,
+    opposite,
+    summarize,
+    budget,
+    UNIT,
+    MAX,
+    abs,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = WeekCalc;
+const SOURCE={"starts":["05/17","05/24","05/31","06/07","06/14","06/21","06/28","07/05","07/12","07/19","07/26","08/02","08/09","08/16","08/23","08/30"],"pairs":{"A":[{"rows":[[8,10548,"11727926984"],[9,12604,"17981098780"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[9,12604,"17981098780"],[10,7157,"10552281200"]],"drop":{"active":-1,"sessions":-1,"calls":1,"total":-1}},{"rows":[[10,7157,"10552281200"],[7,6859,"8579235124"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[7,6859,"8579235124"],[23,35608,"39728134264"]],"drop":{"active":1,"sessions":1,"calls":-1,"total":1}},{"rows":[[23,35608,"39728134264"],[50,55963,"64240669176"],[19,35177,"39492384132"],[19,40854,"46010776764"]],"drop":{"active":-1,"sessions":-1,"calls":1,"total":1}},{"rows":[[50,55963,"64240669176"],[49,48532,"147875154548"],[35,30311,"55125672116"],[35,40165,"126435837344"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[49,48532,"147875154548"],[49,66078,"127638982912"],[32,41038,"123529723472"],[32,40425,"97843390324"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[49,66078,"127638982912"],[54,67770,"289290154540"],[33,43663,"115952480440"],[33,52232,"178320520388"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[54,67770,"289290154540"],[66,76512,"395317045036"],[43,67084,"286358338520"],[43,71797,"380684599096"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[66,76512,"395317045036"],[71,79767,"305780892428"],[44,69992,"362827478084"],[44,65959,"233136515120"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[71,79767,"305780892428"],[74,77261,"494697611728"],[44,72007,"267514651336"],[44,67237,"444092430380"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[74,77261,"494697611728"],[104,160060,"1248861632464"],[54,73936,"481986971772"],[54,120432,"1037171777380"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[104,160060,"1248861632464"],[106,138643,"1096193321260"],[71,140003,"1134296935752"],[71,120536,"962138391948"]],"drop":{"active":-1,"sessions":-1,"calls":1,"total":-1}},{"rows":[[106,138643,"1096193321260"],[113,156141,"1181632819064"],[78,123950,"946958934960"],[78,124634,"959310406360"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[113,156141,"1181632819064"],[141,186750,"1598978660168"],[98,147919,"1110806564280"],[98,159768,"1399101634312"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}}],"R":[{"rows":[[8,10548,"18959732600"],[9,12604,"24879875320"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[9,12604,"24879875320"],[10,7157,"14328387960"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[10,7157,"14328387960"],[7,6859,"13716684300"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[7,6859,"13716684300"],[23,35608,"58587578120"]],"drop":{"active":1,"sessions":1,"calls":-1,"total":1}},{"rows":[[23,35608,"58587578120"],[50,55963,"88608794600"],[19,35177,"58109962940"],[19,40854,"61679322100"]],"drop":{"active":-1,"sessions":-1,"calls":1,"total":1}},{"rows":[[50,55963,"88608794600"],[49,48532,"176428166360"],[35,30311,"68420006880"],[35,40165,"150213375360"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[49,48532,"176428166360"],[49,66078,"166068719280"],[32,41038,"145838326320"],[32,40425,"123116668000"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[49,66078,"166068719280"],[54,67770,"360503160440"],[33,43663,"146472892200"],[33,52232,"224218719040"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[54,67770,"360503160440"],[66,76512,"486722395100"],[43,67084,"356827481500"],[43,71797,"468398325760"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[66,76512,"486722395100"],[71,79767,"379203385520"],[44,69992,"447161315520"],[44,65959,"289967130680"]],"drop":{"active":-1,"sessions":-1,"calls":-1,"total":-1}},{"rows":[[71,79767,"379203385520"],[74,77261,"606079681260"],[44,72007,"332415045400"],[44,67237,"543710023180"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[74,77261,"606079681260"],[104,160060,"1523277482300"],[54,73936,"590062614860"],[54,120432,"1267567948720"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[104,160060,"1523277482300"],[106,138643,"1319972865300"],[71,140003,"1381447047500"],[71,120536,"1158286967000"]],"drop":{"active":-1,"sessions":-1,"calls":1,"total":-1}},{"rows":[[106,138643,"1319972865300"],[113,156141,"1435129944100"],[78,123950,"1138073423020"],[78,124634,"1165753177620"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}},{"rows":[[113,156141,"1435129944100"],[141,186750,"1934469271540"],[98,147919,"1349206206160"],[98,159768,"1695258587780"]],"drop":{"active":1,"sessions":1,"calls":1,"total":1}}]},"demo":{"money":"measure,group,accounts,units,amount\nmoney,first,5,249,200\nmoney,second,10,368,240\nmoney,both_first,4,224,182\nmoney,both_second,4,295,205","credits":"measure,group,accounts,units,amount\ncredits,first,3,21,10.5\ncredits,second,4,22,15.75\ncredits,both_first,3,21,10.5\ncredits,both_second,3,15,15.75"}};
+"use strict";
+(() => {
+  const C = WeekCalc,
+    U = C.UNIT;
+  const zh = document.documentElement.lang.startsWith("zh");
+  const t = (e, z) => (zh ? z : e);
+  const $ = (id) => document.getElementById(id);
+  const add = (parent, tag, label = "", className = "") => {
+    const part = document.createElement(tag);
+    part.textContent = label;
+    if (className) part.className = className;
+    parent.append(part);
+    return part;
+  };
+  function put(id, txt) {
+    $(id).textContent = txt;
+  }
+  const fmt = (n, d = 1n, places = 2, plus = false) => {
+    if (d === 0n) return "–";
+    const mag = 10n ** BigInt(places),
+      v = (C.abs(n) * mag * 2n + d) / (2n * d);
+    let sign = n < 0n ? "−" : n > 0n && plus ? "+" : "";
+    if (v === 0n && n !== 0n)
+      return (n < 0n ? ">−" : "<") + (places ? "0." + "0".repeat(places - 1) : "") + "1";
+    const tail = places ? "." + String(v % mag).padStart(places, "0") : "";
+    return sign + (v / mag).toLocaleString("en-US") + tail;
+  };
+  const whole = (n) => fmt(n, 1n, 0);
+  const pct = (k) =>
+    !k || k.base === 0n
+      ? k && k.diff === 0n
+        ? t("Both zero", "均为零")
+        : t("No base", "基数为零")
+      : fmt(k.diff * 100n, k.base, 2, true) + "%";
+  const dir = (x) => (!x || x.diff === 0n ? "flat" : x.diff > 0n ? "up" : "down");
+  function paint(id, x) {
+    put(id, pct(x));
+    $(id).dataset.dir = dir(x);
+  }
+  function money(r, key = null, dp = 2) {
+    const n = key ? r[key] : 1n;
+    return fmt(r.m, U * n, dp);
+  }
+  function pairMoney([a, b], key = null, dp = 2, prefix = "") {
+    return [a, b].map((v) => prefix + money(v, key, dp)).join(" → ");
+  }
+  function marks(name, selected) {
+    document
+      .querySelectorAll("[data-" + name + "]")
+      .forEach((v) => v.setAttribute("aria-pressed", String(v.dataset[name] === String(selected))));
+  }
+  function wire(key, fn) {
+    document
+      .querySelectorAll("[data-" + key + "]")
+      .forEach((b) => (b.onclick = () => fn(b.dataset[key])));
+  }
+  function wipe(el) {
+    el.replaceChildren();
+    return el;
+  }
+  const pinned = (j, tariff) =>
+    C.validate(
+      "money",
+      SOURCE.pairs[tariff][j].rows.map(([a, n, c]) => ({
+        a: BigInt(a),
+        n: BigInt(n),
+        m: BigInt(c) * 100000n,
+      })),
+    );
+  const periods = (j) => SOURCE.starts[j] + " → " + SOURCE.starts[j + 1];
+  let selected = 1,
+    plan = "R",
+    minimum = 0;
+  const marker = (q) => (dir(q) === "up" ? "↑" : dir(q) === "down" ? "↓" : "=");
+  const buttons = [];
+  for (let j = 0; j < 15; j++) {
+    const btn = add($("choices"), "button");
+    btn.type = "button";
+    const icon = add(btn, "span");
+    icon.setAttribute("aria-hidden", "true");
+    const date = add(btn, "time", SOURCE.starts[j + 1]);
+    date.dateTime = "2026-" + date.textContent.replace("/", "-");
+    btn.onclick = () => {
+      selected = j;
+      draw();
+    };
+    buttons.push({ btn, icon });
+  }
+  function slopes(k, id) {
+    const el = wipe($(id));
+    const before = Number(k.base),
+      after = Number(k.base + k.diff);
+    const max = Math.max(before, after);
+    for (const value of [before, after])
+      add(el, "i").style.width = ((value / max) * 100).toFixed(5) + "%";
+    el.lastElementChild.dataset.dir = dir(k);
+  }
+  function draw() {
+    marks("plan", plan);
+    marks("min", minimum);
+    let changed = 0;
+    buttons.forEach(({ btn, icon }, j) => {
+      const { perUser: a, perUnit: b } = C.summarize(pinned(j, plan)).weekly;
+      let hit = C.opposite(a, b, BigInt(minimum));
+      changed += Number(hit);
+      btn.classList.toggle("hit", hit);
+      btn.setAttribute("aria-pressed", String(j === selected));
+      const caption =
+        periods(j) +
+        t(", per call ", "，每次 ") +
+        pct(b) +
+        t(", per account ", "，每账号 ") +
+        pct(a) +
+        (hit ? t(", opposed", "，反向") : "");
+      btn.title = caption;
+      btn.setAttribute("aria-label", caption);
+      icon.textContent = marker(b) + marker(a);
+    });
+    put("flips", t(`${changed} / 15 opposing pairs`, `${changed} / 15 对反向`));
+    const x = pinned(selected, plan),
+      s = C.summarize(x).weekly;
+    const [a, b] = x.rows;
+    put("weekDates", periods(selected));
+    put(
+      "basis",
+      "2026  ·  " +
+        plan +
+        "  /  " +
+        (plan === "R" ? "qwen3.7-plus" : "qwen-plus-2025-12-01") +
+        "  ·  " +
+        t("Beijing, CNY", "北京，元"),
+    );
+    paint("callChange", s.perUnit);
+    paint("userChange", s.perUser);
+    put("callLine", pairMoney(x.rows, "n", 4, "¥"));
+    put("userLine", pairMoney(x.rows, "a", 2, "¥"));
+    slopes(s.perUser, "userGraph");
+    slopes(s.perUnit, "callGraph");
+    put("counts", t(`Active labels  ${a.a}`, `活跃账号  ${a.a}`) + " → " + b.a);
+    put("strength", t("Calls / account  ", "每账号请求数  ") + pct(s.intensity));
+    const drop = SOURCE.pairs[plan][selected].drop;
+    const same = C.summarize(x).paired;
+    put(
+      "subset",
+      same
+        ? t("Shared labels", "共同账号") +
+            "  " +
+            x.rows[2].a +
+            t("  ·  Per call ", "  ·  单次 ") +
+            pct(same.perUnit) +
+            t("  ·  Per account ", "  ·  每账号 ") +
+            pct(same.perUser)
+        : t(
+            "Fewer than 10 shared labels. Matched result withheld.",
+            "共同账号不足 10 个，未展示共同组结果。",
+          ),
+    );
+    const note = C.opposite(s.perUser, s.perUnit)
+      ? C.opposite(s.perUser, s.perUnit, BigInt(minimum))
+        ? t("Opposite directions.", "两项方向相反。")
+        : t("Opposite, below your cutoff.", "方向相反，未达到所选门槛。")
+      : t("Same direction.", "两项同向。");
+    put(
+      "direction",
+      note +
+        " " +
+        (drop.calls * drop.active < 0
+          ? t(
+              "Still opposed after removing each week’s largest account.",
+              "各自去掉当周费用最高的账号后，仍反向。",
+            )
+          : t(
+              "No conflict without each week’s largest account.",
+              "各自去掉当周费用最高的账号后，未见反向。",
+            )),
+    );
+    put(
+      "stripText",
+      t(
+        "Arrows show per call, then per active account. Green marks opposing changes at the selected cutoff. Each bar above uses its own pair as a scale.",
+        "箭头依次表示每次请求和每个活跃账号的变化。绿色标出达到门槛的反向周对。上方两组横条各自归一。",
+      ),
+    );
+  }
+  draw();
+  wire("min", (v) => {
+    minimum = +v;
+    draw();
+  });
+  wire("plan", (v) => {
+    plan = v;
+    draw();
+  });
+  const june = pinned(4, "R");
+  function compareCommon(kind) {
+    marks("cohort", kind);
+    let only = kind === "matched",
+      g = wipe($("squares"));
+    g.classList.toggle("sharedOnly", only);
+    const area = june.rows.slice(only ? 2 : 0, only ? 4 : 2);
+    const m = C.summarize(june);
+    const stats = only ? m.paired : m.weekly;
+    for (let j = 0; j < 2; j++) {
+      const grid = add(g, "div", "", "weekGrid");
+      const l = add(grid, "div");
+      add(l, "strong", SOURCE.starts[4 + j]);
+      add(l, "small", area[j].a + t(" labels", " 个账号"));
+      const mk = add(grid, "div", "", "cells");
+      mk.setAttribute("aria-hidden", "true");
+      for (let k = 0; k < june.rows[j].a; k++)
+        add(mk, "i", "", k >= june.rows[j + 2].a ? "only" : "");
+    }
+    const box = wipe($("cohortResult"));
+    add(
+      box,
+      "span",
+      only
+        ? t("Per shared account", "共同账号平均费用")
+        : t("Per active account", "全部活跃账号平均费用"),
+    );
+    add(box, "b", pct(stats.perUser)).dataset.dir = dir(stats.perUser);
+    add(box, "span", pairMoney(area, "a", 2, "¥"));
+    put(
+      "cohortNote",
+      only
+        ? t(
+            "Even with cheaper calls, the same labels made 35,177 calls, then 40,854.",
+            "单次费用下降了，但同一批账号的请求从 35,177 次增加到 40,854 次。",
+          )
+        : t(
+            "Active labels grew from 23 to 50. Total cost rose by 51.24%.",
+            "活跃账号从 23 增到 50，模拟总费用涨了 51.24%。",
+          ),
+    );
+    paint("frequency", stats.intensity);
+    paint("perCall", stats.perUnit);
+  }
+  wire("cohort", compareCommon);
+  compareCommon("all");
+  const messages = {
+    count: t(
+      "Counts must be whole numbers from 0 to 1 trillion. Use digits only.",
+      "计数需为 0 到 1 万亿的整数。请只填数字。",
+    ),
+    amount: t(
+      "Enter a nonnegative amount up to 1 trillion. Use up to 12 decimal places.",
+      "金额或积分须在 0 到 1 万亿之间，最多 12 位小数。",
+    ),
+    weekly: t(
+      "Account counts must be positive in both weeks and in the plan.",
+      "两周和预计账号数都必须大于零。",
+    ),
+    units: t("Each included account needs at least one unit.", "每个计入的账号至少要有一个单位。"),
+    days: t(
+      "Each reported account can contribute one to seven days per week. Check both groups.",
+      "每个有记录的账号每周有 1 至 7 个账号日，请同时检查共同组和剩余组。",
+    ),
+    same: t(
+      "The same number of accounts must appear in both shared rows.",
+      "共同组两行的账号数必须相等。",
+    ),
+    empty: t(
+      "A group with no accounts cannot have usage or amounts.",
+      "账号为零的组不能有用量或消耗。",
+    ),
+    part: t(
+      "Shared accounts and their usage must fit inside each week's totals.",
+      "共同组的账号数、单位数和消耗不能超过各周合计。",
+    ),
+    rest: t(
+      "Leave at least one unit for each account outside the shared group.",
+      "共同组之外的每个账号至少应剩一个单位。",
+    ),
+    all: t(
+      "All accounts are shared in this week. The other numbers must match too.",
+      "这周全部账号都在共同组内，其他数字也应相同。",
+    ),
+    file: t(
+      "Use only the small summary CSV from this page or prep.py. Do not select raw reports.",
+      "只可使用本页或 prep.py 的汇总 CSV。请勿选择原始报表。",
+    ),
+  };
+  const message = (e) => (Object.hasOwn(messages, e.message) ? messages[e.message] : messages.file);
+  let measure = "money",
+    serial = 0,
+    last = null,
+    datasetLabel = "";
+  let modeName = () => (measure === "money" ? t("Amount", "金额") : t("Credits", "积分"));
+  let unitName = () => (measure === "money" ? t("Calls", "请求数") : t("Account-days", "账号日"));
+  function labels() {
+    marks("mode", measure);
+    const units = measure === "money";
+    put(
+      "allTitle",
+      units
+        ? t("All active accounts", "全部活跃账号")
+        : t("All reported accounts", "全部有记录账号"),
+    );
+    document.querySelectorAll(".feeUnit").forEach((e) => (e.textContent = modeName()));
+    document.querySelectorAll(".usageUnit").forEach((e) => (e.textContent = unitName()));
+    put(
+      "modeInfo",
+      units
+        ? t(
+            "One currency. Include all attempts, including retries. Count only labels with a call.",
+            "同一币种，包含重试等全部调用。活跃账号至少有一次请求。",
+          )
+        : t(
+            "One account-day is one per-user record on a day. Include zero-credit records. These figures are not an invoice.",
+            "一个账号日是一个账号在一天内的一条记录。含零积分记录。实际扣费另查账单。",
+          ),
+    );
+    put(
+      "budgetInfo",
+      units
+        ? t(
+            "At week two's cost per call and activity per account.",
+            "按第二周的单次费用和每账号请求数试算。",
+          )
+        : t(
+            "At week two's credits per reported account-day and days per account.",
+            "按第二周的每账号日消耗和每账号的记录天数试算。",
+          ),
+    );
+  }
+  function readInputs() {
+    let rows = [];
+    for (let j = 0; j < ($("paired").checked ? 4 : 2); j++)
+      rows.push(C.line(...["a", "n", "m"].map((k) => $(k + j).value.trim())));
+    return C.validate(measure, rows);
+  }
+  function resetTarget() {
+    for (const k of ["limit", "future"]) {
+      $(k).value = "";
+      $(k).placeholder = "";
+    }
+  }
+  function source(name, key = "") {
+    put("origin", name);
+    datasetLabel = name;
+    marks("example", key);
+  }
+  function replaceData(pack, name, key = "") {
+    serial++;
+    measure = pack.k;
+    labels();
+    resetTarget();
+    source(name, key);
+    for (let j = 0; j < 4; j++) {
+      const obj = pack.rows[j];
+      for (let k of ["a", "n", "m"])
+        $(k + j).value = obj ? (k === "m" ? C.plain(obj.m) : String(obj[k])) : "";
+    }
+    $("paired").checked = pack.rows.length === 4;
+    refresh();
+  }
+  function loadExample(key) {
+    if (key === "june") replaceData(june, "R · " + periods(4), key);
+    else replaceData(C.read(SOURCE.demo[key]), t("Invented example", "虚构样例"), key);
+  }
+  function clear(k = measure) {
+    replaceData({ k, rows: [] }, t("Blank", "空白"));
+  }
+  wire("mode", (k) => {
+    if (measure !== k) clear(k);
+  });
+  wire("example", loadExample);
+  $("empty").onclick = () => clear();
+  $("loadWeeks").onclick = () => {
+    replaceData(pinned(selected, plan), plan + " · " + periods(selected));
+    location.hash = "check";
+    $("checkTitle").focus({ preventScroll: true });
+    $("check").scrollIntoView();
+  };
+
+  function bridge(id, lines) {
+    const root = wipe($(id));
+    for (const [title, amount] of lines) {
+      const r = add(root, "div");
+      add(r, "span", title);
+      add(r, "b", amount);
+    }
+  }
+  function groupFees(m) {
+    return [
+      [t("Change for shared accounts", "共同组的消耗变化"), fmt(m.shared, U, 2, true)],
+      [t("Add labels seen only in week 2", "加上仅第二周出现的账号"), fmt(m.only1, U, 2, true)],
+      [t("Subtract labels only in week 1", "减去仅第一周出现的账号"), fmt(-m.only0, U, 2, true)],
+      [t("Total change", "合计变化"), fmt(m.shared + m.only1 - m.only0, U, 2, true)],
+    ];
+  }
+  function components(p) {
+    return [
+      t("Account count", "账号数"),
+      t("Units per account", "每账号单位数"),
+      t("Amount per unit", "每单位消耗"),
+    ].map((label, i) => [label, fmt(p[i][0], p[i][1] * U, 2, true)]);
+  }
+  function paintResults(pack) {
+    let { weekly: w, paired: h, pieces, movement } = C.summarize(pack);
+    let rows = pack.rows,
+      same = rows.slice(2);
+    const ai = measure === "credits";
+    const rising = w.perUser.diff > 0n;
+    let headline;
+    if (h && w.perUser.diff * h.perUser.diff < 0n) {
+      headline = rising
+        ? t(
+            "Overall average up. The same accounts used less.",
+            "全体均值升，连续出现的账号反而降。",
+          )
+        : t(
+            "Overall average down. The same accounts used more.",
+            "全体均值降，连续出现的账号反而升。",
+          );
+    } else if (w.perUnit.diff * w.perUser.diff < 0n) {
+      headline = rising
+        ? t("Lower per unit. Higher per account.", "每单位消耗降，每账号反而升。")
+        : t("Higher per unit. Lower per account.", "每单位消耗升，每账号反而降。");
+    } else if (w.bill.diff * w.perUser.diff < 0n) {
+      headline = rising
+        ? t("The total fell while the average rose.", "总消耗下降，每账号反而升。")
+        : t("The average fell while the total rose.", "每账号消耗下降，总消耗反而升。");
+    } else {
+      headline = ai
+        ? t("Compare reported credits on the same scope.", "按同一范围比较报告中的积分。")
+        : t("Check the mix behind the total.", "看看总金额背后的用量变化。");
+    }
+    put("finding", headline);
+    const tile = (id, caption, change, txt) => {
+      $(id).previousElementSibling.textContent = caption;
+      if (change) paint(id, change);
+      else {
+        put(id, "–");
+        $(id).dataset.dir = "flat";
+      }
+      put(id + "Meta", txt);
+    };
+    tile(
+      "total",
+      ai ? t("AI credits", "AI 积分") : t("Total amount", "总金额"),
+      w.bill,
+      pairMoney(rows),
+    );
+    tile(
+      "active",
+      ai ? t("Per reported account", "每个有记录账号") : t("Per active account", "每个活跃账号"),
+      w.perUser,
+      pairMoney(rows, "a"),
+    );
+    tile(
+      "common",
+      t("Per shared account", "每个共同账号"),
+      h?.perUser,
+      h
+        ? pairMoney(same, "a")
+        : same.length
+          ? t("No overlap", "无交集")
+          : t("Not provided", "未提供"),
+    );
+    tile(
+      "rate",
+      ai ? t("Per account-day", "每账号日") : t("Per call", "每次请求"),
+      w.perUnit,
+      pairMoney(rows, "n", 4),
+    );
+    bridge("pieces", components(pieces));
+    bridge("movement", movement ? groupFees(movement) : []);
+    put(
+      "whatNext",
+      movement
+        ? h
+          ? t(
+              `Labels present in both weeks: ${whole(rows[2].a)}. ${unitName()} per shared account changed by ${pct(h.intensity)}. Check accepted work before judging value.`,
+              `共同组有 ${whole(rows[2].a)} 个账号。组内每账号${unitName()}变化 ${pct(h.intensity)}。还要核对合格产出，才能判断是否划算。`,
+            )
+          : t(
+              "No shared labels. Check that account keys were stable. These weeks do not compare the same group.",
+              "没有共同账号，请核对标识是否稳定。两周不能直接比较同一组。",
+            )
+        : t(
+            "To check the same group, get counts and totals for the intersection of account labels. Two overall totals cannot supply them.",
+            "若要核对同一批账号，还需要共同组两周的计数和消耗。两周总量不能直接推出它们。",
+          ),
+    );
+  }
+  function invalidate(e) {
+    last = null;
+    wipe($("sheet"));
+    $("results").hidden = true;
+    $("emptyResult").hidden = false;
+    $("save").disabled = $("print").disabled = true;
+    for (const k of ["limit", "future"]) {
+      $(k).placeholder = "";
+    }
+    put("space", "");
+    $("budgetError").hidden = true;
+    put("inputError", e ? message(e) : "");
+    $("inputError").hidden = !e;
+  }
+  function refresh() {
+    serial++;
+    $("commonRows").hidden = !$("paired").checked;
+    const nothing = ![...document.querySelectorAll("fieldset:not([hidden]) .inputrow input")].some(
+      (n) => n.value,
+    );
+    if (nothing) {
+      invalidate(null);
+      return;
+    }
+    let data;
+    try {
+      data = readInputs();
+    } catch (e) {
+      invalidate(e);
+      return;
+    }
+    last = data;
+    $("results").hidden = false;
+    $("emptyResult").hidden = true;
+    $("inputError").hidden = true;
+    put("inputError", "");
+    $("save").disabled = false;
+    paintResults(data);
+    budget();
+  }
+  function budget() {
+    $("print").disabled = true;
+    wipe($("sheet"));
+    $("budgetError").hidden = true;
+    put("space", "");
+    if (!last) return;
+    const q = last.rows[1];
+    $("future").placeholder = String(q.a);
+    $("limit").placeholder = C.plain(q.m);
+    let acct, cap, answer;
+    try {
+      acct = C.uint($("future").value.trim() || String(q.a));
+      cap = C.price($("limit").value.trim() || C.plain(q.m));
+      answer = C.budget(measure, q, acct, cap);
+    } catch (e) {
+      put("budgetError", message(e));
+      $("budgetError").hidden = false;
+      return;
+    }
+    let detail = t(
+      "A zero second-week amount cannot set a volume limit.",
+      "第二周消耗为零，无法反推用量上限。",
+    );
+    const ai = measure === "credits";
+    if (answer) {
+      const need = fmt(answer.full[0], answer.full[1] * U),
+        units = whole(answer.count),
+        remaining = fmt(answer.gap[0], answer.gap[1] * U, 2, true);
+      const capacity = ai
+        ? t(`Up to ${units} reported account-days.`, `最多 ${units} 个账号日。`)
+        : t(`Up to ${units} calls.`, `最多 ${units} 次请求。`);
+      const warn = answer.enough
+        ? ""
+        : t(" Fewer units than accounts.", " 单位数不够每个预计账号用一次。");
+      detail = t(
+        `At the same intensity you need ${need}. Budget gap (budget less need) ${remaining}. ${capacity}${warn}`,
+        `维持原频率需 ${need}，额度减需求为 ${remaining}。${capacity}${warn}`,
+      );
+    }
+    put("space", detail);
+    $("print").disabled = false;
+    sheet(last, acct, cap, detail);
+  }
+  function sheet(pack, n, limit, detail) {
+    const out = wipe($("sheet")),
+      d = C.summarize(pack);
+    const heading = t("Same Total  /  Two-week check", "Same Total  /  两周复核");
+    add(out, "strong", heading + "      ·      " + datasetLabel);
+    add(out, "h1", $("finding").textContent);
+    add(
+      out,
+      "p",
+      measure === "credits"
+        ? t(
+            "AI credit consumption. One account-day per reported user-day. Check billing separately.",
+            "AI 积分用量。每条有记录的账号日计一个单位。不能当作账单。",
+          )
+        : t(
+            "Single currency, with one unit per call. Includes all attempts if counted in the input.",
+            "同一币种，每次请求为一单位。是否包含全部重试取决于输入。",
+          ),
+    );
+    function table(titles, values) {
+      const table = add(out, "table");
+      const head = add(add(table, "thead"), "tr");
+      for (const s of titles) add(head, "th", s).scope = "col";
+      const body = add(table, "tbody");
+      for (const line of values) {
+        const tr = add(body, "tr");
+        line.forEach((value, index) => {
+          const el = add(tr, index === 0 ? "th" : "td", value);
+          if (!index) el.scope = "row";
+        });
+      }
+    }
+    add(out, "h2", t("Totals and overlap", "合计与交集"));
+    table(
+      [t("Week", "周期"), t("Accounts", "账号数"), unitName(), modeName()],
+      pack.rows.map((r, j) => [
+        $("grp" + j).firstElementChild.textContent,
+        whole(r.a),
+        whole(r.n),
+        C.plain(r.m),
+      ]),
+    );
+    table(
+      [t("Measure", "口径"), t("Week 1 → 2", "第一周 → 第二周"), t("Change", "相对变化")],
+      ["total", "active", "common", "rate"].map((id) => [
+        $(id).previousElementSibling.textContent,
+        $(id + "Meta").textContent,
+        $(id).textContent,
+      ]),
+    );
+    add(out, "h2", t("What changed", "变化分解"));
+    const names = t(
+      "Shared / only second / subtract only first / total",
+      "共同组变化 / 仅第二周 / 减仅第一周 / 合计",
+    );
+    if (d.movement)
+      add(
+        out,
+        "p",
+        names +
+          "   " +
+          groupFees(d.movement)
+            .map((x) => x[1])
+            .join("  /  "),
+      );
+    add(out, "p", $("whatNext").textContent);
+    add(
+      out,
+      "p",
+      t(
+        "Sequential effects (accounts, intensity, amount per unit) ",
+        "依次替换账号数、每账号单位数、每单位消耗的影响为 ",
+      ) +
+        components(d.pieces)
+          .map((x) => x[1])
+          .join("  /  ") +
+        t(". Order matters. Amounts rounded independently.", "。与替换顺序有关。各项独立舍入。"),
+    );
+    add(out, "h2", t("Next week at the same amount per unit", "固定第二周每单位消耗的试算"));
+    add(
+      out,
+      "p",
+      t(
+        `${whole(n)} planned accounts. Budget ${C.plain(limit)}. ${detail}`,
+        `预计 ${whole(n)} 个账号。额度 ${C.plain(limit)}。${detail}`,
+      ),
+    );
+    add(
+      out,
+      "p",
+      t(
+        "Verify the reporting scope, coverage and value of completed work. A missing account is not proof of churn. Keep this sheet confidential. Public replay figures adapted from FreeInference, Nixon et al. (2026), CC BY 4.0. Fixed list prices without cache.",
+        "请核报表范围、记录完整性和合格产出。未出现不代表流失。自行保管。公开回放数据汇总自 FreeInference，Nixon 等，2026，CC BY 4.0，固定原价、不计缓存。",
+      ) + " tryu-ai.github.io/same-total/tokens/week/",
+      "foot",
+    );
+  }
+  function edit() {
+    source(t("Edited here", "本机修改"));
+    refresh();
+  }
+  for (const input of document.querySelectorAll(".inputrow input"))
+    input.addEventListener("input", edit);
+  $("paired").onchange = edit;
+  $("future").oninput = budget;
+  $("limit").oninput = budget;
+  $("upload").onchange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = "";
+    clear();
+    const run = ++serial;
+    try {
+      if (file.size > 2048) throw new Error("file");
+      const raw = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      if (run !== serial) return;
+      const data = C.read(raw);
+      replaceData(data, t("Local summary", "本机汇总"));
+    } catch (error) {
+      if (run !== serial) return;
+      source(t("Invalid CSV", "汇总有误"));
+      invalidate(new Error("file"));
+    }
+  };
+  $("save").onclick = () => {
+    if (!last) return;
+    const url = URL.createObjectURL(new Blob([C.csv(last)], { type: "text/csv;charset=UTF-8" }));
+    const a = add(document.body, "a");
+    a.href = url;
+    a.download = "two-weeks.csv";
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 800);
+  };
+  $("print").onclick = () => {
+    if (last && !$("print").disabled) window.print();
+  };
+  function locale() {
+    let hash = location.hash;
+    if (!["#pairs", "#both", "#check", "#how"].includes(hash)) hash = "";
+    $("lang").href = $("lang").getAttribute("href").split("#")[0] + hash;
+  }
+  window.addEventListener("hashchange", locale);
+  locale();
+  loadExample("money");
+})();</script>
+</body>
+</html>

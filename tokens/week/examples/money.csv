@@ -1,0 +1,5 @@
+measure,group,accounts,units,amount
+money,first,5,249,200
+money,second,10,368,240
+money,both_first,4,224,182
+money,both_second,4,295,205

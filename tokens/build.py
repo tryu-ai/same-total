@@ -48,7 +48,7 @@ def page(zh):
     route = t("", "zh/")
     root = t("../", "../../")
     pic = SITE + t("preview.png", "preview-zh.png")
-    hand = REPO + t("/README.md", "/README.zh.md")
+    hand = REPO.replace("/tree/main/", "/blob/main/") + t("/README.md", "/README.zh.md")
 
     def field(key, caption, value="", kind="numeric", unit="", ph=""):
         return f'<label class="field" for="{key}"><span>{caption}</span><span class="entry"><input id="{key}" type="text" inputmode="{kind}" value="{value}" placeholder="{ph}" maxlength="22" autocomplete="off" spellcheck="false"><small>{unit}</small></span></label>'
@@ -279,6 +279,7 @@ def page(zh):
     <p class="muted">{t("Review the tasks that only the old model passed. Accepted tasks may have different values, and one run cannot establish reliability.", "优先检查只有旧版通过的任务。不同任务价值可能不同，一次试跑也无法证明可靠性。")}</p>
   </div>
  </div>
+ <div class="actions"><a id="accountWeeks" href="{t("week/index.html", "../week/zh/index.html")}">{t("After rollout, did weekly cost per account follow cost per call?", "上线后，单次费用和每个活跃账号的周费用同向吗？")} ↗</a></div>
 </section>
 <section id="rates">
  {badge("05", t("Price table", "计价依据"))}

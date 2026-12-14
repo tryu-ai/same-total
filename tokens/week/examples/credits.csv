@@ -1,0 +1,5 @@
+measure,group,accounts,units,amount
+credits,first,3,21,10.5
+credits,second,4,22,15.75
+credits,both_first,3,21,10.5
+credits,both_second,3,15,15.75

@@ -1,0 +1,2501 @@
+{
+  "unit": "1e-7 CNY",
+  "weeks": [
+    "2026-05-17_2026-05-23",
+    "2026-05-24_2026-05-30",
+    "2026-05-31_2026-06-06",
+    "2026-06-07_2026-06-13",
+    "2026-06-14_2026-06-20",
+    "2026-06-21_2026-06-27",
+    "2026-06-28_2026-07-04",
+    "2026-07-05_2026-07-11",
+    "2026-07-12_2026-07-18",
+    "2026-07-19_2026-07-25",
+    "2026-07-26_2026-08-01",
+    "2026-08-02_2026-08-08",
+    "2026-08-09_2026-08-15",
+    "2026-08-16_2026-08-22",
+    "2026-08-23_2026-08-29",
+    "2026-08-30_2026-09-05"
+  ],
+  "all_rows": 12002,
+  "all_distinct_labels": 267,
+  "retained_labels": 267,
+  "labels_repeat": true,
+  "gateway_cache_field": {
+    "calls": 1186253,
+    "in": 208865798131,
+    "reported": 1130000,
+    "with_cache_field": 1129996,
+    "cache_field_inputs": 201441006099,
+    "reported_cached": 196747415765
+  },
+  "base": {
+    "R": {
+      "weekly": [
+        {
+          "active": 8,
+          "sessions": 106,
+          "calls": 10548,
+          "e7": 18959732600
+        },
+        {
+          "active": 9,
+          "sessions": 135,
+          "calls": 12604,
+          "e7": 24879875320
+        },
+        {
+          "active": 10,
+          "sessions": 65,
+          "calls": 7157,
+          "e7": 14328387960
+        },
+        {
+          "active": 7,
+          "sessions": 80,
+          "calls": 6859,
+          "e7": 13716684300
+        },
+        {
+          "active": 23,
+          "sessions": 475,
+          "calls": 35608,
+          "e7": 58587578120
+        },
+        {
+          "active": 50,
+          "sessions": 672,
+          "calls": 55963,
+          "e7": 88608794600
+        },
+        {
+          "active": 49,
+          "sessions": 492,
+          "calls": 48532,
+          "e7": 176428166360
+        },
+        {
+          "active": 49,
+          "sessions": 832,
+          "calls": 66078,
+          "e7": 166068719280
+        },
+        {
+          "active": 54,
+          "sessions": 699,
+          "calls": 67770,
+          "e7": 360503160440
+        },
+        {
+          "active": 66,
+          "sessions": 786,
+          "calls": 76512,
+          "e7": 486722395100
+        },
+        {
+          "active": 71,
+          "sessions": 930,
+          "calls": 79767,
+          "e7": 379203385520
+        },
+        {
+          "active": 74,
+          "sessions": 831,
+          "calls": 77261,
+          "e7": 606079681260
+        },
+        {
+          "active": 104,
+          "sessions": 1353,
+          "calls": 160060,
+          "e7": 1523277482300
+        },
+        {
+          "active": 106,
+          "sessions": 1307,
+          "calls": 138643,
+          "e7": 1319972865300
+        },
+        {
+          "active": 113,
+          "sessions": 1433,
+          "calls": 156141,
+          "e7": 1435129944100
+        },
+        {
+          "active": 141,
+          "sessions": 1806,
+          "calls": 186750,
+          "e7": 1934469271540
+        }
+      ],
+      "intervals": [
+        {
+          "earlier": "2026-05-17_2026-05-23",
+          "later": "2026-05-24_2026-05-30",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-24_2026-05-30",
+          "later": "2026-05-31_2026-06-06",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-31_2026-06-06",
+          "later": "2026-06-07_2026-06-13",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-07_2026-06-13",
+          "later": "2026-06-14_2026-06-20",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": -1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-14_2026-06-20",
+          "later": "2026-06-21_2026-06-27",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 19,
+              "sessions": 463,
+              "calls": 35177,
+              "e7": 58109962940
+            },
+            "later": {
+              "active": 19,
+              "sessions": 496,
+              "calls": 40854,
+              "e7": 61679322100
+            },
+            "signs": {
+              "active": 1,
+              "sessions": -1,
+              "calls": -1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-21_2026-06-27",
+          "later": "2026-06-28_2026-07-04",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 35,
+              "sessions": 306,
+              "calls": 30311,
+              "e7": 68420006880
+            },
+            "later": {
+              "active": 35,
+              "sessions": 431,
+              "calls": 40165,
+              "e7": 150213375360
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-28_2026-07-04",
+          "later": "2026-07-05_2026-07-11",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 32,
+              "sessions": 329,
+              "calls": 41038,
+              "e7": 145838326320
+            },
+            "later": {
+              "active": 32,
+              "sessions": 341,
+              "calls": 40425,
+              "e7": 123116668000
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-05_2026-07-11",
+          "later": "2026-07-12_2026-07-18",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 33,
+              "sessions": 389,
+              "calls": 43663,
+              "e7": 146472892200
+            },
+            "later": {
+              "active": 33,
+              "sessions": 544,
+              "calls": 52232,
+              "e7": 224218719040
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-12_2026-07-18",
+          "later": "2026-07-19_2026-07-25",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 43,
+              "sessions": 679,
+              "calls": 67084,
+              "e7": 356827481500
+            },
+            "later": {
+              "active": 43,
+              "sessions": 701,
+              "calls": 71797,
+              "e7": 468398325760
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-19_2026-07-25",
+          "later": "2026-07-26_2026-08-01",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 721,
+              "calls": 69992,
+              "e7": 447161315520
+            },
+            "later": {
+              "active": 44,
+              "sessions": 722,
+              "calls": 65959,
+              "e7": 289967130680
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-26_2026-08-01",
+          "later": "2026-08-02_2026-08-08",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 837,
+              "calls": 72007,
+              "e7": 332415045400
+            },
+            "later": {
+              "active": 44,
+              "sessions": 690,
+              "calls": 67237,
+              "e7": 543710023180
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-02_2026-08-08",
+          "later": "2026-08-09_2026-08-15",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 54,
+              "sessions": 758,
+              "calls": 73936,
+              "e7": 590062614860
+            },
+            "later": {
+              "active": 54,
+              "sessions": 915,
+              "calls": 120432,
+              "e7": 1267567948720
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-09_2026-08-15",
+          "later": "2026-08-16_2026-08-22",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 71,
+              "sessions": 1104,
+              "calls": 140003,
+              "e7": 1381447047500
+            },
+            "later": {
+              "active": 71,
+              "sessions": 1140,
+              "calls": 120536,
+              "e7": 1158286967000
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-16_2026-08-22",
+          "later": "2026-08-23_2026-08-29",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 78,
+              "sessions": 1145,
+              "calls": 123950,
+              "e7": 1138073423020
+            },
+            "later": {
+              "active": 78,
+              "sessions": 1125,
+              "calls": 124634,
+              "e7": 1165753177620
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-23_2026-08-29",
+          "later": "2026-08-30_2026-09-05",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 98,
+              "sessions": 1379,
+              "calls": 147919,
+              "e7": 1349206206160
+            },
+            "later": {
+              "active": 98,
+              "sessions": 1520,
+              "calls": 159768,
+              "e7": 1695258587780
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        }
+      ],
+      "counts": {
+        "calls_active": {
+          "n": 15,
+          "opposite": 5,
+          "down_up": 3,
+          "up_down": 2,
+          "same": 10,
+          "tie": 0
+        },
+        "calls_sessions": {
+          "n": 15,
+          "opposite": 2,
+          "down_up": 1,
+          "up_down": 1,
+          "same": 13,
+          "tie": 0
+        },
+        "calls_total": {
+          "n": 15,
+          "opposite": 5,
+          "down_up": 3,
+          "up_down": 2,
+          "same": 10,
+          "tie": 0
+        },
+        "drop_calls_active": {
+          "n": 15,
+          "opposite": 3,
+          "down_up": 1,
+          "up_down": 2,
+          "same": 12,
+          "tie": 0
+        },
+        "common_calls_active": {
+          "n": 11,
+          "opposite": 1,
+          "down_up": 1,
+          "up_down": 0,
+          "same": 10,
+          "tie": 0
+        },
+        "overall_common": {
+          "n": 11,
+          "opposite": 1,
+          "down_up": 1,
+          "up_down": 0,
+          "same": 10,
+          "tie": 0
+        }
+      }
+    },
+    "A": {
+      "weekly": [
+        {
+          "active": 8,
+          "sessions": 106,
+          "calls": 10548,
+          "e7": 11727926984
+        },
+        {
+          "active": 9,
+          "sessions": 135,
+          "calls": 12604,
+          "e7": 17981098780
+        },
+        {
+          "active": 10,
+          "sessions": 65,
+          "calls": 7157,
+          "e7": 10552281200
+        },
+        {
+          "active": 7,
+          "sessions": 80,
+          "calls": 6859,
+          "e7": 8579235124
+        },
+        {
+          "active": 23,
+          "sessions": 475,
+          "calls": 35608,
+          "e7": 39728134264
+        },
+        {
+          "active": 50,
+          "sessions": 672,
+          "calls": 55963,
+          "e7": 64240669176
+        },
+        {
+          "active": 49,
+          "sessions": 492,
+          "calls": 48532,
+          "e7": 147875154548
+        },
+        {
+          "active": 49,
+          "sessions": 832,
+          "calls": 66078,
+          "e7": 127638982912
+        },
+        {
+          "active": 54,
+          "sessions": 699,
+          "calls": 67770,
+          "e7": 289290154540
+        },
+        {
+          "active": 66,
+          "sessions": 786,
+          "calls": 76512,
+          "e7": 395317045036
+        },
+        {
+          "active": 71,
+          "sessions": 930,
+          "calls": 79767,
+          "e7": 305780892428
+        },
+        {
+          "active": 74,
+          "sessions": 831,
+          "calls": 77261,
+          "e7": 494697611728
+        },
+        {
+          "active": 104,
+          "sessions": 1353,
+          "calls": 160060,
+          "e7": 1248861632464
+        },
+        {
+          "active": 106,
+          "sessions": 1307,
+          "calls": 138643,
+          "e7": 1096193321260
+        },
+        {
+          "active": 113,
+          "sessions": 1433,
+          "calls": 156141,
+          "e7": 1181632819064
+        },
+        {
+          "active": 141,
+          "sessions": 1806,
+          "calls": 186750,
+          "e7": 1598978660168
+        }
+      ],
+      "intervals": [
+        {
+          "earlier": "2026-05-17_2026-05-23",
+          "later": "2026-05-24_2026-05-30",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-24_2026-05-30",
+          "later": "2026-05-31_2026-06-06",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-31_2026-06-06",
+          "later": "2026-06-07_2026-06-13",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-07_2026-06-13",
+          "later": "2026-06-14_2026-06-20",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": -1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-14_2026-06-20",
+          "later": "2026-06-21_2026-06-27",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 19,
+              "sessions": 463,
+              "calls": 35177,
+              "e7": 39492384132
+            },
+            "later": {
+              "active": 19,
+              "sessions": 496,
+              "calls": 40854,
+              "e7": 46010776764
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-21_2026-06-27",
+          "later": "2026-06-28_2026-07-04",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 35,
+              "sessions": 306,
+              "calls": 30311,
+              "e7": 55125672116
+            },
+            "later": {
+              "active": 35,
+              "sessions": 431,
+              "calls": 40165,
+              "e7": 126435837344
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-28_2026-07-04",
+          "later": "2026-07-05_2026-07-11",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 32,
+              "sessions": 329,
+              "calls": 41038,
+              "e7": 123529723472
+            },
+            "later": {
+              "active": 32,
+              "sessions": 341,
+              "calls": 40425,
+              "e7": 97843390324
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-05_2026-07-11",
+          "later": "2026-07-12_2026-07-18",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 33,
+              "sessions": 389,
+              "calls": 43663,
+              "e7": 115952480440
+            },
+            "later": {
+              "active": 33,
+              "sessions": 544,
+              "calls": 52232,
+              "e7": 178320520388
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-12_2026-07-18",
+          "later": "2026-07-19_2026-07-25",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 43,
+              "sessions": 679,
+              "calls": 67084,
+              "e7": 286358338520
+            },
+            "later": {
+              "active": 43,
+              "sessions": 701,
+              "calls": 71797,
+              "e7": 380684599096
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-19_2026-07-25",
+          "later": "2026-07-26_2026-08-01",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 721,
+              "calls": 69992,
+              "e7": 362827478084
+            },
+            "later": {
+              "active": 44,
+              "sessions": 722,
+              "calls": 65959,
+              "e7": 233136515120
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-26_2026-08-01",
+          "later": "2026-08-02_2026-08-08",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 837,
+              "calls": 72007,
+              "e7": 267514651336
+            },
+            "later": {
+              "active": 44,
+              "sessions": 690,
+              "calls": 67237,
+              "e7": 444092430380
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-02_2026-08-08",
+          "later": "2026-08-09_2026-08-15",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 54,
+              "sessions": 758,
+              "calls": 73936,
+              "e7": 481986971772
+            },
+            "later": {
+              "active": 54,
+              "sessions": 915,
+              "calls": 120432,
+              "e7": 1037171777380
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-09_2026-08-15",
+          "later": "2026-08-16_2026-08-22",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 71,
+              "sessions": 1104,
+              "calls": 140003,
+              "e7": 1134296935752
+            },
+            "later": {
+              "active": 71,
+              "sessions": 1140,
+              "calls": 120536,
+              "e7": 962138391948
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-16_2026-08-22",
+          "later": "2026-08-23_2026-08-29",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 78,
+              "sessions": 1145,
+              "calls": 123950,
+              "e7": 946958934960
+            },
+            "later": {
+              "active": 78,
+              "sessions": 1125,
+              "calls": 124634,
+              "e7": 959310406360
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-23_2026-08-29",
+          "later": "2026-08-30_2026-09-05",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 98,
+              "sessions": 1379,
+              "calls": 147919,
+              "e7": 1110806564280
+            },
+            "later": {
+              "active": 98,
+              "sessions": 1520,
+              "calls": 159768,
+              "e7": 1399101634312
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        }
+      ],
+      "counts": {
+        "calls_active": {
+          "n": 15,
+          "opposite": 6,
+          "down_up": 3,
+          "up_down": 3,
+          "same": 9,
+          "tie": 0
+        },
+        "calls_sessions": {
+          "n": 15,
+          "opposite": 1,
+          "down_up": 0,
+          "up_down": 1,
+          "same": 14,
+          "tie": 0
+        },
+        "calls_total": {
+          "n": 15,
+          "opposite": 4,
+          "down_up": 2,
+          "up_down": 2,
+          "same": 11,
+          "tie": 0
+        },
+        "drop_calls_active": {
+          "n": 15,
+          "opposite": 4,
+          "down_up": 1,
+          "up_down": 3,
+          "same": 11,
+          "tie": 0
+        },
+        "common_calls_active": {
+          "n": 11,
+          "opposite": 0,
+          "down_up": 0,
+          "up_down": 0,
+          "same": 11,
+          "tie": 0
+        },
+        "overall_common": {
+          "n": 11,
+          "opposite": 1,
+          "down_up": 1,
+          "up_down": 0,
+          "same": 10,
+          "tie": 0
+        }
+      }
+    }
+  },
+  "size": {
+    "R": {
+      "weekly": [
+        {
+          "active": 8,
+          "sessions": 106,
+          "calls": 10548,
+          "e7": 18959732600
+        },
+        {
+          "active": 9,
+          "sessions": 135,
+          "calls": 12604,
+          "e7": 24879875320
+        },
+        {
+          "active": 10,
+          "sessions": 65,
+          "calls": 7157,
+          "e7": 14328387960
+        },
+        {
+          "active": 7,
+          "sessions": 80,
+          "calls": 6859,
+          "e7": 13716684300
+        },
+        {
+          "active": 23,
+          "sessions": 475,
+          "calls": 35608,
+          "e7": 58587578120
+        },
+        {
+          "active": 50,
+          "sessions": 672,
+          "calls": 55963,
+          "e7": 88608794600
+        },
+        {
+          "active": 49,
+          "sessions": 492,
+          "calls": 48530,
+          "e7": 176411117900
+        },
+        {
+          "active": 49,
+          "sessions": 832,
+          "calls": 66076,
+          "e7": 166053836520
+        },
+        {
+          "active": 54,
+          "sessions": 699,
+          "calls": 67765,
+          "e7": 360464907200
+        },
+        {
+          "active": 66,
+          "sessions": 786,
+          "calls": 76503,
+          "e7": 486363962020
+        },
+        {
+          "active": 71,
+          "sessions": 930,
+          "calls": 79764,
+          "e7": 379184675580
+        },
+        {
+          "active": 74,
+          "sessions": 831,
+          "calls": 77228,
+          "e7": 604213640900
+        },
+        {
+          "active": 104,
+          "sessions": 1353,
+          "calls": 160050,
+          "e7": 1523218800080
+        },
+        {
+          "active": 106,
+          "sessions": 1307,
+          "calls": 138642,
+          "e7": 1319965710360
+        },
+        {
+          "active": 113,
+          "sessions": 1433,
+          "calls": 156088,
+          "e7": 1431962436760
+        },
+        {
+          "active": 141,
+          "sessions": 1806,
+          "calls": 186680,
+          "e7": 1930390550500
+        }
+      ],
+      "intervals": [
+        {
+          "earlier": "2026-05-17_2026-05-23",
+          "later": "2026-05-24_2026-05-30",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-24_2026-05-30",
+          "later": "2026-05-31_2026-06-06",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-31_2026-06-06",
+          "later": "2026-06-07_2026-06-13",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-07_2026-06-13",
+          "later": "2026-06-14_2026-06-20",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": -1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-14_2026-06-20",
+          "later": "2026-06-21_2026-06-27",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 19,
+              "sessions": 463,
+              "calls": 35177,
+              "e7": 58109962940
+            },
+            "later": {
+              "active": 19,
+              "sessions": 496,
+              "calls": 40854,
+              "e7": 61679322100
+            },
+            "signs": {
+              "active": 1,
+              "sessions": -1,
+              "calls": -1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-21_2026-06-27",
+          "later": "2026-06-28_2026-07-04",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 35,
+              "sessions": 306,
+              "calls": 30311,
+              "e7": 68420006880
+            },
+            "later": {
+              "active": 35,
+              "sessions": 431,
+              "calls": 40165,
+              "e7": 150213375360
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-28_2026-07-04",
+          "later": "2026-07-05_2026-07-11",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 32,
+              "sessions": 329,
+              "calls": 41036,
+              "e7": 145821277860
+            },
+            "later": {
+              "active": 32,
+              "sessions": 341,
+              "calls": 40425,
+              "e7": 123116668000
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-05_2026-07-11",
+          "later": "2026-07-12_2026-07-18",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 33,
+              "sessions": 389,
+              "calls": 43662,
+              "e7": 146464154580
+            },
+            "later": {
+              "active": 33,
+              "sessions": 544,
+              "calls": 52232,
+              "e7": 224218719040
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-12_2026-07-18",
+          "later": "2026-07-19_2026-07-25",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 43,
+              "sessions": 679,
+              "calls": 67079,
+              "e7": 356789228260
+            },
+            "later": {
+              "active": 43,
+              "sessions": 701,
+              "calls": 71788,
+              "e7": 468039892680
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-19_2026-07-25",
+          "later": "2026-07-26_2026-08-01",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 721,
+              "calls": 69983,
+              "e7": 446802882440
+            },
+            "later": {
+              "active": 44,
+              "sessions": 722,
+              "calls": 65956,
+              "e7": 289948420740
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-26_2026-08-01",
+          "later": "2026-08-02_2026-08-08",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 837,
+              "calls": 72004,
+              "e7": 332396335460
+            },
+            "later": {
+              "active": 44,
+              "sessions": 690,
+              "calls": 67204,
+              "e7": 541843982820
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-02_2026-08-08",
+          "later": "2026-08-09_2026-08-15",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 54,
+              "sessions": 758,
+              "calls": 73903,
+              "e7": 588196574500
+            },
+            "later": {
+              "active": 54,
+              "sessions": 915,
+              "calls": 120423,
+              "e7": 1267512967320
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-09_2026-08-15",
+          "later": "2026-08-16_2026-08-22",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 71,
+              "sessions": 1104,
+              "calls": 139995,
+              "e7": 1381397971980
+            },
+            "later": {
+              "active": 71,
+              "sessions": 1140,
+              "calls": 120535,
+              "e7": 1158279812060
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-16_2026-08-22",
+          "later": "2026-08-23_2026-08-29",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 78,
+              "sessions": 1145,
+              "calls": 123949,
+              "e7": 1138066268080
+            },
+            "later": {
+              "active": 78,
+              "sessions": 1125,
+              "calls": 124590,
+              "e7": 1163122963800
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-23_2026-08-29",
+          "later": "2026-08-30_2026-09-05",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 98,
+              "sessions": 1379,
+              "calls": 147866,
+              "e7": 1346038698820
+            },
+            "later": {
+              "active": 98,
+              "sessions": 1520,
+              "calls": 159711,
+              "e7": 1691956949780
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        }
+      ],
+      "counts": {
+        "calls_active": {
+          "n": 15,
+          "opposite": 5,
+          "down_up": 3,
+          "up_down": 2,
+          "same": 10,
+          "tie": 0
+        },
+        "calls_sessions": {
+          "n": 15,
+          "opposite": 2,
+          "down_up": 1,
+          "up_down": 1,
+          "same": 13,
+          "tie": 0
+        },
+        "calls_total": {
+          "n": 15,
+          "opposite": 5,
+          "down_up": 3,
+          "up_down": 2,
+          "same": 10,
+          "tie": 0
+        },
+        "drop_calls_active": {
+          "n": 15,
+          "opposite": 3,
+          "down_up": 1,
+          "up_down": 2,
+          "same": 12,
+          "tie": 0
+        },
+        "common_calls_active": {
+          "n": 11,
+          "opposite": 1,
+          "down_up": 1,
+          "up_down": 0,
+          "same": 10,
+          "tie": 0
+        },
+        "overall_common": {
+          "n": 11,
+          "opposite": 1,
+          "down_up": 1,
+          "up_down": 0,
+          "same": 10,
+          "tie": 0
+        }
+      }
+    },
+    "A": {
+      "weekly": [
+        {
+          "active": 8,
+          "sessions": 106,
+          "calls": 10548,
+          "e7": 11727926984
+        },
+        {
+          "active": 9,
+          "sessions": 135,
+          "calls": 12604,
+          "e7": 17981098780
+        },
+        {
+          "active": 10,
+          "sessions": 65,
+          "calls": 7157,
+          "e7": 10552281200
+        },
+        {
+          "active": 7,
+          "sessions": 80,
+          "calls": 6859,
+          "e7": 8579235124
+        },
+        {
+          "active": 23,
+          "sessions": 475,
+          "calls": 35608,
+          "e7": 39728134264
+        },
+        {
+          "active": 50,
+          "sessions": 672,
+          "calls": 55963,
+          "e7": 64240669176
+        },
+        {
+          "active": 49,
+          "sessions": 492,
+          "calls": 48530,
+          "e7": 147841384396
+        },
+        {
+          "active": 49,
+          "sessions": 832,
+          "calls": 66076,
+          "e7": 127619991968
+        },
+        {
+          "active": 54,
+          "sessions": 699,
+          "calls": 67765,
+          "e7": 289256987692
+        },
+        {
+          "active": 66,
+          "sessions": 786,
+          "calls": 76503,
+          "e7": 394914724740
+        },
+        {
+          "active": 71,
+          "sessions": 930,
+          "calls": 79764,
+          "e7": 305762501196
+        },
+        {
+          "active": 74,
+          "sessions": 831,
+          "calls": 77228,
+          "e7": 493208510304
+        },
+        {
+          "active": 104,
+          "sessions": 1353,
+          "calls": 160050,
+          "e7": 1248845404420
+        },
+        {
+          "active": 106,
+          "sessions": 1307,
+          "calls": 138642,
+          "e7": 1096191245716
+        },
+        {
+          "active": 113,
+          "sessions": 1433,
+          "calls": 156088,
+          "e7": 1179091145480
+        },
+        {
+          "active": 141,
+          "sessions": 1806,
+          "calls": 186680,
+          "e7": 1595700182868
+        }
+      ],
+      "intervals": [
+        {
+          "earlier": "2026-05-17_2026-05-23",
+          "later": "2026-05-24_2026-05-30",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-24_2026-05-30",
+          "later": "2026-05-31_2026-06-06",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-05-31_2026-06-06",
+          "later": "2026-06-07_2026-06-13",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-07_2026-06-13",
+          "later": "2026-06-14_2026-06-20",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": -1,
+            "total": 1
+          },
+          "common": null
+        },
+        {
+          "earlier": "2026-06-14_2026-06-20",
+          "later": "2026-06-21_2026-06-27",
+          "signs": {
+            "active": -1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 19,
+              "sessions": 463,
+              "calls": 35177,
+              "e7": 39492384132
+            },
+            "later": {
+              "active": 19,
+              "sessions": 496,
+              "calls": 40854,
+              "e7": 46010776764
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-21_2026-06-27",
+          "later": "2026-06-28_2026-07-04",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 35,
+              "sessions": 306,
+              "calls": 30311,
+              "e7": 55125672116
+            },
+            "later": {
+              "active": 35,
+              "sessions": 431,
+              "calls": 40165,
+              "e7": 126435837344
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-06-28_2026-07-04",
+          "later": "2026-07-05_2026-07-11",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 32,
+              "sessions": 329,
+              "calls": 41036,
+              "e7": 123495953320
+            },
+            "later": {
+              "active": 32,
+              "sessions": 341,
+              "calls": 40425,
+              "e7": 97843390324
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-05_2026-07-11",
+          "later": "2026-07-12_2026-07-18",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 33,
+              "sessions": 389,
+              "calls": 43662,
+              "e7": 115935179552
+            },
+            "later": {
+              "active": 33,
+              "sessions": 544,
+              "calls": 52232,
+              "e7": 178320520388
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-12_2026-07-18",
+          "later": "2026-07-19_2026-07-25",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 43,
+              "sessions": 679,
+              "calls": 67079,
+              "e7": 286325171672
+            },
+            "later": {
+              "active": 43,
+              "sessions": 701,
+              "calls": 71788,
+              "e7": 380282278800
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-19_2026-07-25",
+          "later": "2026-07-26_2026-08-01",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": -1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 721,
+              "calls": 69983,
+              "e7": 362425157788
+            },
+            "later": {
+              "active": 44,
+              "sessions": 722,
+              "calls": 65956,
+              "e7": 233118123888
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-07-26_2026-08-01",
+          "later": "2026-08-02_2026-08-08",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 44,
+              "sessions": 837,
+              "calls": 72004,
+              "e7": 267496260104
+            },
+            "later": {
+              "active": 44,
+              "sessions": 690,
+              "calls": 67204,
+              "e7": 442603328956
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-02_2026-08-08",
+          "later": "2026-08-09_2026-08-15",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 54,
+              "sessions": 758,
+              "calls": 73903,
+              "e7": 480497870348
+            },
+            "later": {
+              "active": 54,
+              "sessions": 915,
+              "calls": 120423,
+              "e7": 1037156629104
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-09_2026-08-15",
+          "later": "2026-08-16_2026-08-22",
+          "signs": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "without_largest": {
+            "active": -1,
+            "sessions": -1,
+            "calls": 1,
+            "total": -1
+          },
+          "common": {
+            "earlier": {
+              "active": 71,
+              "sessions": 1104,
+              "calls": 139995,
+              "e7": 1134283381828
+            },
+            "later": {
+              "active": 71,
+              "sessions": 1140,
+              "calls": 120535,
+              "e7": 962136316404
+            },
+            "signs": {
+              "active": -1,
+              "sessions": -1,
+              "calls": -1,
+              "total": -1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-16_2026-08-22",
+          "later": "2026-08-23_2026-08-29",
+          "signs": {
+            "active": 1,
+            "sessions": -1,
+            "calls": -1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 78,
+              "sessions": 1145,
+              "calls": 123949,
+              "e7": 946956859416
+            },
+            "later": {
+              "active": 78,
+              "sessions": 1125,
+              "calls": 124590,
+              "e7": 957198614248
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "earlier": "2026-08-23_2026-08-29",
+          "later": "2026-08-30_2026-09-05",
+          "signs": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "without_largest": {
+            "active": 1,
+            "sessions": 1,
+            "calls": 1,
+            "total": 1
+          },
+          "common": {
+            "earlier": {
+              "active": 98,
+              "sessions": 1379,
+              "calls": 147866,
+              "e7": 1108264890696
+            },
+            "later": {
+              "active": 98,
+              "sessions": 1520,
+              "calls": 159711,
+              "e7": 1396446227156
+            },
+            "signs": {
+              "active": 1,
+              "sessions": 1,
+              "calls": 1,
+              "total": 1
+            }
+          }
+        }
+      ],
+      "counts": {
+        "calls_active": {
+          "n": 15,
+          "opposite": 6,
+          "down_up": 3,
+          "up_down": 3,
+          "same": 9,
+          "tie": 0
+        },
+        "calls_sessions": {
+          "n": 15,
+          "opposite": 1,
+          "down_up": 0,
+          "up_down": 1,
+          "same": 14,
+          "tie": 0
+        },
+        "calls_total": {
+          "n": 15,
+          "opposite": 4,
+          "down_up": 2,
+          "up_down": 2,
+          "same": 11,
+          "tie": 0
+        },
+        "drop_calls_active": {
+          "n": 15,
+          "opposite": 4,
+          "down_up": 1,
+          "up_down": 3,
+          "same": 11,
+          "tie": 0
+        },
+        "common_calls_active": {
+          "n": 11,
+          "opposite": 0,
+          "down_up": 0,
+          "up_down": 0,
+          "same": 11,
+          "tie": 0
+        },
+        "overall_common": {
+          "n": 11,
+          "opposite": 1,
+          "down_up": 1,
+          "up_down": 0,
+          "same": 10,
+          "tie": 0
+        }
+      }
+    }
+  }
+}
