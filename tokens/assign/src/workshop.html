@@ -1,0 +1,89 @@
+<section class="outer workshop" id="checker" aria-labelledby="check-h">
+  <div class="section-id">03 / {{LOCAL CHECK | 本地复核}}</div>
+  <h2 id="check-h">{{What do your records actually prove? | 你的记录能确定多少钱？}}</h2>
+  <p class="introline">{{Use two anonymized CSV summaries. The calculation runs in this tab, even offline. No account, upload, storage or tracker. Keep keys, names, raw invoices and prompts out of the boxes. | 只用两张脱敏汇总表，计算在当前标签页完成。无需账号，离线可用，不上传、不保存、无追踪。请勿粘贴密钥、姓名、发票原件或提示词。}}</p>
+  <details id="schema">
+    <summary>{{Make the two CSVs · headers, scope and limits | 准备两张 CSV · 表头、分组和上限}}</summary>
+    <div class="two">
+      <div>
+        <h3>A · {{Meter totals | 按计量项汇总}}</h3>
+        <p><code>pool,currency,meter,tokens,cost</code></p>
+        <p>{{Use one row per price bucket. Give each pool an alias, such as May. Within it, use one currency, one cost basis, disjoint counts and one fixed effective rate per meter. Enter its whole token count and <b>total charge</b> in major currency units. | 每个单价单列一行。给每组取一个代号，比如 May。同组只用一种货币和费用口径。各项用量互斥，每项按固定有效单价分摊。填写 token 个数和该项的<b>总费用</b>，金额用元或美元等主单位。}}</p>
+        <h3>B · {{Team totals | 按团队汇总}}</h3>
+        <p><code>pool,team,tokens[,write,…]</code></p>
+        <p>{{One row per team in each pool. Total tokens include every component. To lock a reading, add a column named after the meter. Enter its count, including zero if observed. Leave unknowns blank. | 每组每个团队一行，填包含所有细项的总量。有确切读数时，可用计量项的代号作列名，补填该项用量。确认没有才填 0，不知道就留空。}}</p>
+      </div>
+      <div>
+        <h3>{{Before calculating | 计算前核对}}</h3>
+        <p>{{Only mix teams that can use the same meters. If a team cannot use one, pin zero. The model allows every whole token to change owners subject to the totals and fixed cells. Shared prompts, request bundles, nonlinear discounts and unobserved restrictions can narrow or change the result. | 把可使用相同计量项的团队放在一组。已知某团队不能使用某项就填零。模型允许在满足总数和已知格子的前提下逐个分配 token。共享前缀、不可拆的请求、阶梯折扣和额外限制可能改变结果。}}</p>
+        <p>{{Use UTF-8 CSV. Aliases start with a letter or Han character, followed by letters, Han characters, digits, underscores or hyphens. Use at most 40 characters. Avoid reserved headers and case variants. Use a 3-letter currency, nonnegative charges with up to 12 decimals and ungrouped integers up to 18 digits. | 使用 UTF-8 CSV。代号用英文字母或汉字开头，后面可加数字、下划线和短横线，最多 40 字符。避开表头、保留字和大小写重名。币种用 3 位大写代码，费用非负，最多 12 位小数。整数最多 18 位，不带千位分隔符。}}</p>
+        <p>{{Max 5,000 data rows and 1.5 million characters per file, 200 pools, 100 teams × 24 meters per pool, 64 optional headers and 20,000 cells overall. | 每份最多 5,000 行数据、150 万字符。最多 200 组，每组 100 个团队、24 个计量项。选填列不超过 64 列，总格数上限 20,000。}}</p>
+      </div>
+    </div>
+  </details>
+  <div class="examples">
+    <b>{{Try | 试算}}</b>
+    <button data-case="base">{{Totals only | 只知总量}}</button>
+    <button data-case="detail">{{One extra count | 补一格用量}}</button>
+    <button data-case="mixed">{{Three teams | 三个团队}}</button>
+    <button data-case="gap">{{Missing calls | 漏记用量}}</button>
+  </div>
+  <div class="csvgrid">
+    <div class="csv">
+      <div class="inputhead"><label for="bill">A · {{Meter totals | 各项费用}}</label><button data-file="bill">{{Open CSV | 读取 CSV}}</button></div>
+      <textarea id="bill" autocomplete="off" autocapitalize="off" spellcheck="false" rows="6" wrap="off">@@bill@@</textarea>
+      <input type="file" accept=".csv,text/csv" id="billFile" aria-label="{{Meter CSV | 计量表 CSV}}" hidden>
+    </div>
+    <div class="csv">
+      <div class="inputhead"><label for="teams">B · {{Team totals | 团队用量}}</label><button data-file="teams">{{Open CSV | 读取 CSV}}</button></div>
+      <textarea id="teams" autocomplete="off" autocapitalize="off" spellcheck="false" rows="6" wrap="off">@@teams@@</textarea>
+      <input type="file" accept=".csv,text/csv" id="teamsFile" aria-label="{{Team CSV | 团队表 CSV}}" hidden>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="go" class="btn dark">{{Check the split | 核对分摊}} <span>↓</span></button>
+    <button class="flat" id="clear">{{Clear both | 清空两表}}</button>
+    <a class="textlink" href="./index.html" download="one-bill-@@lang@@.html" id="offline">{{Save offline tool | 保存离线工具}}</a>
+  </div>
+  <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="report" hidden>
+    <div class="report-head">
+      <h3 id="result-h" tabindex="-1">{{Split by team | 按团队查看}}</h3>
+      <div class="pick"><label for="pool">{{Pool | 组}}</label><select id="pool"></select></div>
+      <span id="billlabel"></span>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="{{Individual cost ranges | 各团队费用范围}}">
+      <table class="matrix">
+        <thead><tr><th scope="col">{{Team | 团队}}</th><th scope="col">Tokens</th><th scope="col">{{By volume | 按量平摊}}</th><th scope="col">{{Lowest | 最低}}</th><th scope="col">{{Highest | 最高}}</th><th scope="col">{{Gap | 差距}}</th></tr></thead>
+        <tbody id="amounts"></tbody>
+      </table>
+    </div>
+    <p class="small">{{Choose a team to compare two feasible splits. Each row gets its own range. <b>Don't sum the maxima.</b> The volume policy can fall outside a range when readings are fixed. | 点团队名查看两种完整分法。每行都只针对这个团队，<b>各行最高值不能相加</b>。已有读数时，平摊值可能落在区间外。}}</p>
+    <div class="next" id="advice" aria-live="polite"></div>
+    <div class="entry">
+      <div id="step" hidden>
+        <label for="one" id="need"></label>
+        <input id="one" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="{{Whole tokens | token 个数}}">
+        <button id="add">{{Fill in B | 补到 B 表}}</button>
+      </div>
+      <button id="undo" hidden>{{Undo last reading | 撤销上次补记}}</button>
+      <span role="status" aria-live="polite" id="stepmsg"></span>
+    </div>
+    <div class="compare" id="witnesses"></div>
+    <div id="printproof"></div>
+    <p class="small" id="round">{{A dot marks a fixed count. Each amount is rounded separately. Bounds on the remaining gap are rounded up. The JSON has exact fractions, including for very small charges. | 带圆点的数是已知读数。金额分别四舍五入，剩余差距的上界向上取整。下载 JSON 可查精确分数，包括极小金额。}}</p>
+    <div class="actions">
+      <button id="totals">{{All ranges · CSV | 全部范围 · CSV}}</button>
+      <button id="proof">{{Both splits · JSON | 两份完整分法 · JSON}}</button>
+      <button id="print">{{Print this pool | 打印当前组}}</button>
+    </div>
+    <p class="small">{{These files contain your aliases and totals. Store them privately. The report shows possible allocations under your assumptions. Check actual records and agreements before charging anyone. | 导出文件包含你填的代号和总数，请妥善保存。这是给定假设下的可行分法。实际收费前请核对原始记录和约定。}}</p>
+  </div>
+  <details>
+    <summary>{{Why the bounds hold and how the next count is chosen | 为什么上下界可行？怎么推荐补记项？}}</summary>
+    <div class="two">
+      <p>{{After subtracting known cells, fill a table with the remaining row and column totals. For one team, try cheaper meters first for the minimum and dearer meters first for the maximum. The algorithm can move other unfixed counts along a chain so that all totals stay exact. You can inspect both final tables. | 把已知格子从各行各列扣除，按剩余总量填表。对选中的团队，最低时优先取便宜项，最高时优先取贵的项。必要时沿其他团队的未知格子连锁调换，始终满足总量。两张表都能直接检查。}}</p>
+      <p>{{For each candidate count, consider the widest range that could remain after learning it. Choose the count with the smallest such bound. With fixed cells in other teams, the calculation may relax some restrictions, giving a conservative guarantee. If no single count is guaranteed to help, the tool says so. <a href="@@repo@@">See proof and tests</a>. | 对每个候选读数，考虑补记后仍可能剩下的最大差距，推荐上界最小的选项。其他团队已有部分明细时，可能通过放宽约束给出保守保证。不能保证补一项有用时会明确提示。<a href="@@repo@@">推导和测试</a>。}}</p>
+    </div>
+  </details>
+</section>

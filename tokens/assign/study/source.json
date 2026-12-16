@@ -1,0 +1,17 @@
+{
+  "project": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec",
+  "sha": "09d09ab07fbbb098eea09452222154c5d14eb407",
+  "tag": "v1.5",
+  "files": {
+    "specification/data/ai_model_billing/cached_tokens_via_csp_marketplace.csv": "88fa0c44eafc7e7da76d37240f8628d6c02cf11ba8e81e89c52162bfd930ab90",
+    "specification/data/ai_model_billing/csp_served_third_party_model.csv": "a6ef1777a46983f9a579b46e64d605ed86207d064c87995105969d1a25944fa8",
+    "specification/data/ai_model_billing/drawdown_via_prepayment_ai_model_api.csv": "5d86c6e1ca926cc3f7f20a8de00d5a8f1a8647d8fbc9c249c7b29b283970e1e6",
+    "specification/data/ai_model_billing/multi_model_invoice_via_csp_marketplace.csv": "5418ae356633a88c862bb9f07f1032c1121fb6a7ebc46060a6861bf1c91be642",
+    "specification/data/ai_model_billing/multi_model_usage.csv": "e0f742d61a7e37b62d277cf77742c6d4808c7c1610b362a4e00234438ad40623",
+    "specification/data/ai_model_billing/per_token_ai_model_api.csv": "995ccb22050068db95a02d0be59e52b394d26896374f5291eaac0d3b7af55351",
+    "specification/data/ai_model_identity/ai_model_identity_a.csv": "3d05738c96df2d32638647e0301f9e45731e392a58a08a60551cde36f2bf42dc",
+    "specification/data/ai_model_identity/ai_model_identity_b.csv": "786acd027c92b0e450d9510968de8c88fc208b6f237bfab7500fa906b89bf0a0",
+    "specification/data/ai_prompt_caching/ai_prompt_caching_a.csv": "f00cb7ae8b37aa544808b77d240d54b206859e1023db5d6dd97907223c12b315",
+    "specification/data/ai_prompt_caching/ai_prompt_caching_b.csv": "329ec64245bde35283363eb45fa9d7b155a30e937b3c0bb88cfdee1fd9965614"
+  }
+}

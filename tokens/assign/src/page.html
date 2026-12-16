@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="@@lang@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@csp@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>{{Who pays the $47.50? Check a shared AI bill | 这 47.50 美元，谁付大头？核对多人共用的 AI 账单}}</title>
+<meta name="description" content="{{Two projects. One API key. Check which shares follow from your records, find the missing counter and export two complete examples. Local CSV tool and a 16-week replay. | 两个项目共用一个 API Key。拖动滑块看同一笔账怎么分，从 16 周调用记录中选择最值得保留的字段。可用两张脱敏汇总表在本机检查上下界，导出完整明细。}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23171831'/%3E%3Cpath stroke='%23ffc557' stroke-width='5' d='M5 11h22M5 21h22'/%3E%3C/svg%3E">
+<link rel="canonical" href="@@url@@">
+<link rel="alternate" hreflang="en" href="@@site@@">
+<link rel="alternate" hreflang="zh-Hans" href="@@site@@zh/">
+<meta property="og:title" content="{{$3 or $37.50 for the same 15 million tokens? | 同样用掉 1,500 万个 token，甲该付 3 美元还是 37.50 美元？}}">
+<meta property="og:description" content="{{One bill. Two ways to match every total. A local check for pooled AI costs. | 每个总数都能对上，付大头的团队却变了。用两张汇总表在本地复算。}}">
+<meta property="og:image" content="@@site@@@@cover@@">
+<meta property="og:type" content="article">
+<meta property="og:url" content="@@url@@">
+<meta name="twitter:card" content="summary_large_image">
+<style>@@css@@</style>
+</head>
+<body>
+<a class="jump" href="#checker">{{Skip to local checker | 跳到本地核对}}</a>
+<header>
+  <div class="outer mast">
+    <a class="mark" href="@@back@@"><span class="emblem" aria-hidden="true"><i></i><i></i></span>Same Total</a>
+    <nav aria-label="{{On this page | 本页导航}}">
+      <a href="#weeks" class="wider">{{16-week replay | 16 周复算}}</a>
+      <a href="#checker">{{Check a bill | 核对账单}}</a>
+      <a href="@@other@@" hreflang="{{zh-Hans | en}}" lang="{{zh-Hans | en}}">{{中文 | English}}</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="lead" aria-labelledby="title">
+    <div class="outer grid">
+      <div class="intro">
+        <div class="kicker"><span class="signal"></span>{{AI COSTS | AI 成本}}<i></i>{{ ONE SHARED KEY | 共用一把密钥}}</div>
+        <h1 id="title">{{Who pays the<br><em>$47.50?</em> | 这笔 <em>$47.50</em><br>谁付大头？}}</h1>
+        <p class="lede">{{Team A used 15 million tokens. Team B used 50 million. A could owe <strong>$3.00</strong> or <strong>$37.50</strong>. Every total still matches. | 甲用了 1,500 万个 token，乙用了 5,000 万个。甲付 <strong>$3.00</strong> 或 <strong>$37.50</strong>，两种分法都能对上账。}}</p>
+        <div class="links"><a class="btn dark" href="#checker">{{Check your own numbers | 用自己的数据复算}} <span>↓</span></a><a class="textlink" href="#why">{{Show the math | 两种分法怎么算}}</a></div>
+        <p class="provenance">{{Based on a <a href="@@csv@@">FOCUS 1.5 example</a>. The bill is illustrative. We added the two teams and the shared gateway. | 金额取自 <a href="@@csv@@">FOCUS 1.5 示例</a>。账单为虚构样例，共用网关和两个团队是我们加入的假设。}}</p>
+      </div>
+      <div class="receipt" id="demo">
+        <div class="receipt-head"><b>{{May · Cache usage | 5 月 · 缓存用量}}</b><span>USD</span></div>
+        <div class="row"><span><i class="chip read"></i>{{50M reads | 读 5,000 万}}</span><span>{{× $0.20/M | 每百万 $0.20}}</span><b>$10.00</b></div>
+        <div class="row"><span><i class="chip write"></i>{{15M writes | 写 1,500 万}}</span><span>{{× $2.50/M | 每百万 $2.50}}</span><b>$37.50</b></div>
+        <div class="row total"><strong>{{65M tokens | 合计 6,500 万}}</strong><strong>$47.50</strong></div>
+        <div class="dotted"></div>
+        <div class="allocation">
+          <div class="ab"><span>{{Team A | 甲承担}}</span><span>{{Team B | 乙承担}}</span></div>
+          <div class="ab money" aria-live="polite" aria-atomic="true"><span><span class="sr">{{A | 甲}}</span><b id="da">$3.00</b></span><span><span class="sr">{{B | 乙}}</span><b id="db">$44.50</b></span></div>
+          <div id="track" aria-hidden="true"><i id="bar"></i></div>
+          <div class="ab counts"><span id="breakA">{{15M read · 0 written | 读 1,500 万 · 写 0}}</span><span id="breakB">{{35M read · 15M written | 读 3,500 万 · 写 1,500 万}}</span></div>
+          <label for="shift">{{How many writes went to A? | 其中有多少写入归甲？}} <output id="writes" for="shift">0</output></label>
+          <input type="range" id="shift" min="0" max="150" step="1" value="0">
+          <div class="ab ctl"><button data-x="0">{{None | 甲全是读}}</button><button data-x="120">{{12M | 甲写 1,200 万}}</button><button data-x="150">{{All 15M | 甲全是写}}</button></div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="outer">{{For live calculations, open this page in a browser with JavaScript enabled. The tables and formulas below remain readable. | 在浏览器中启用 JavaScript 后可调节读写量、检查本地数据。下文还有静态算例和公式。}}</p></noscript>
+  </section>
+  <section class="outer explainer" id="why" aria-labelledby="why-h">
+    <div>
+      <div class="section-id">01 / {{THE MISSING COUNT | 缺的一格}}</div>
+      <h2 id="why-h">{{One more count<br>settles this bill. | 只要再知道一个数。}}</h2>
+      <p>{{If you split by total tokens, A gets <strong>$10.96</strong>. That is one possible policy. A meter-by-meter split needs the <em>mix</em>. A write costs 12.5 times a read. | 按 token 总量平摊，甲分到 <strong>$10.96</strong>。团队可以这样约定。要按实际读写量分，就要补上读写构成。一个写入 token 的单价是读取的 12.5 倍。}}</p>
+      <p>{{Call A’s writes <em>x</em> million. Its read count is then 15 − <em>x</em> million. Every extra million writes moves $2.30 from B to A. | 假设甲写入 <em>x</em> 百万个，就读取了 15 − <em>x</em> 百万个。每把 100 万个写入从乙换给甲，同时换回等量读取，甲就多承担 $2.30。}}</p>
+    </div>
+    <div class="equation">
+      <div class="math">{{A’s share | 甲的费用}} = $3 + $2.30 × <em>x</em></div>
+      <table>
+        <thead><tr><th scope="col">{{A writes | 甲写入}}</th><th scope="col">{{A pays | 甲承担}}</th><th scope="col">{{B pays | 乙承担}}</th><th scope="col">{{Total | 总额}}</th></tr></thead>
+        <tbody><tr><th scope="row">0</th><td>$3.00</td><td>$44.50</td><td>$47.50</td></tr>
+        <tr class="focusline"><th scope="row">{{12M | 1,200 万}}</th><td>$30.60</td><td>$16.90</td><td>$47.50</td></tr>
+        <tr><th scope="row">{{15M | 1,500 万}}</th><td>$37.50</td><td>$10.00</td><td>$47.50</td></tr></tbody>
+      </table>
+      <p class="small">{{Both lines identify the same requester and credential. A gateway can be the <a href="@@principal@@">requester</a> for many clients. Record the beneficiary’s meter counts at that boundary. | 样例两行指向同一调用主体和凭据。<a href="@@principal@@">调用方</a>可能是网关，背后有多个受益团队。最好在网关还认得团队时，分别记下各项用量。}}</p>
+    </div>
+  </section>
+  <section id="weeks" class="stripe" aria-labelledby="week-h">
+    <div class="outer">
+      <div class="section-id">02 / {{REPLAY · 16 WEEKS | 复算 · 16 周}}</div>
+      <h2 id="week-h">{{Which counter would you keep? | 只能多记一项，你会记哪项？}}</h2>
+      <p class="introline">{{We replayed <b>1,129,996</b> public requests with three hypothetical token prices. We pooled costs within each week, then compared four accounting shortcuts to charging every project for its own mix. | 我们取出公开记录中的 <b>1,129,996</b> 次请求，给三种 token 设定模拟单价。每周独立分摊，再用每个项目的完整用量复算。}}</p>
+      <div class="study">
+        <div class="panel">
+          <label for="plan">{{Relative price per token | 每个 token 的相对单价}}</label>
+          <div class="micro">{{Uncached input / cache reads / output | 未命中输入 / 缓存读取 / 输出}}</div>
+          <select id="plan">@@prices@@</select>
+          <div class="insight" id="insight" aria-live="polite"></div>
+          <div class="micro">{{Here a cache read is part of the prompt. No extra charge for writing or storing a cache is modeled. | 这里假设缓存读取包含在输入总数内，未另计写入或存储费。}}</div>
+        </div>
+        <div class="panel chart">
+          <h3>{{Share of the bill that changes hands | 改用完整记录后，重新分配的费用占比}}</h3>
+          <div class="micro">{{Less means closer to the full replay. | 越低表示原先分法越接近完整复算。}}</div>
+          <div id="columns">@@bars@@</div>
+          <div class="micro">{{Each shortcut charges any tracked component exactly, then splits the remainder by the remaining tokens. | 多记的一项按用量逐项计费，其余费用按剩余 token 数平摊。}}</div>
+        </div>
+      </div>
+      <p class="contrast">{{The replay asks which shortcut came closest on past calls. The checker below asks a different question. How much can one more count narrow a team's range even in the worst case? | 这次复算看哪一项在过去最有用。下面的工具换一个问题。即便遇到最不利的读数，多补哪一格能保证缩小费用范围？}}</p>
+      <details class="history">
+        <summary>{{Check the 16 weeks and assumptions | 查看逐周结果和计算假设}}</summary>
+        <div class="two">
+          <div class="scroll" tabindex="0" role="region" aria-label="{{Per-week results | 每周结果}}">
+            <table class="weeks"><caption>{{Week starting in 2026 · share reallocated | 2026 年各周起始日 · 重新分配占比}}</caption><thead><tr><th scope="col">{{Week | 周起始日}}</th><th scope="col">{{Total | 总量}}</th><th scope="col">{{+ Uncached | + 未命中}}</th><th scope="col">{{+ Read | + 读取}}</th><th scope="col">{{+ Output | + 输出}}</th></tr></thead><tbody id="weekly">@@rows@@</tbody></table>
+          </div>
+          <div>
+            <p>{{The <a href="@@hf@@">FreeInference trace</a> spans May 17 to September 5, 2026. Of 1,186,582 outer calls, 329 failed the length filter and 56,257 more lacked a usable cache count. Counts come from providers. We treat each anonymous label as a project for one week, yielding 928 project-weeks. | <a href="@@hf@@">FreeInference 轨迹</a>覆盖 2026 年 5 月 17 日至 9 月 5 日。1,186,582 次外层调用中，排除 329 次长度不合条件、56,257 次缺少可用缓存计数的请求。计数来自提供方。把每个匿名标识当作一个项目，每周独立统计，共 928 个项目周。}}</p>
+            <p>{{For each project-week, take the absolute difference between the shortcut and full cost. Sum these, divide by two to count each transfer once, then divide by the total modeled cost. Larger weeks carry more weight. | 先把各项目每周的费用差取绝对值，加总后除以二，避免一笔转移算两次。再除以所有周的模拟总费用。金额较高的周权重更大。}}</p>
+            <p>{{These are real lengths under made-up prices and pooling rules. Models, providers and real accounts are mixed. Actual invoices, changes in demand and savings were never observed. | 输入输出长度来自公开记录，单价和分组规则是假设。不同模型、提供方和账户合并计算。这里没有观察实际账单、需求变化或节省金额。}}</p>
+            <p><a href="@@source@@study/plan.md">{{Calculation plan | 计算方案}}</a> · <a href="@@source@@study/trace.json">{{All results | 全部结果}}</a> · <a href="@@source@@tests/replay_audit.py">{{Independent check | 独立复核}}</a></p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  @@workshop@@
+  <section class="notes outer" aria-labelledby="note-h">
+    <div class="section-id">04 / {{FIELD NOTES | 实际使用}}</div>
+    <h2 id="note-h">{{Before you send the numbers | 把结果交给同事之前}}</h2>
+    <div class="two">
+      <div>
+        <h3>{{Compare like with like | 先对齐口径}}</h3>
+        <p>{{Match time zone, billing period, model, rate tier, credential and eligible teams. Split by rate or eligibility when necessary. Keep each retry that incurred a charge. Treat credits, seat fees, storage and prepaid purchases separately. | 先核对时区、账期、模型、费率层级、凭据和能用各项服务的团队。不同价格或权限要分组。保留收费的重试，单列抵扣、席位费、存储和预购。}}</p>
+        <p>{{<a href="@@otel@@">OpenTelemetry’s GenAI metrics</a> include cache hits in the input count. An integration may use different conventions. Check whether cache and reasoning counts are subtotals before adding them. Keep separately priced write lifetimes apart. | <a href="@@otel@@">OpenTelemetry 的生成式 AI 指标</a>中，输入总数包含缓存命中。不同接入方式的口径可能不同。加总前确认缓存、推理用量是否已包含在总数里，不同价格的缓存写入时长要分开。}}</p>
+      </div>
+      <div>
+        <h3>{{Working from a FOCUS export? | 使用 FOCUS 导出文件？}}</h3>
+        <p>{{Use the <a href="@@source@@focus.py">local Python converter</a> on supported FOCUS 1.5 token rows. Select BilledCost or EffectiveCost. In the prepayment example a $500,000 purchase and $50 of usage belong to different views. | <a href="@@source@@focus.py">本地 Python 转换器</a>支持一部分 FOCUS 1.5 token 行。先选出账金额 BilledCost 或有效成本 EffectiveCost。预购示例中，$500,000 的购买和 $50 的用量成本属于两套口径。}}</p>
+        <p>{{Across <a href="@@source@@study/cases.json">10 official sample files</a> it kept 31 token rows and separated one purchase and one storage row. Inspect the mapping against the original. Matching totals cannot detect offsetting omissions or duplicates. | <a href="@@source@@study/cases.json">10 份官方示例</a>中保留了 31 行 token 计量，另列一行预购和一行存储。请对照原始行检查映射。总数相同仍可能有互相抵消的漏记或重复。}}</p>
+      </div>
+    </div>
+    <details class="usage" id="usage">
+      <summary>{{Do your OpenAI and Claude records mean the same thing? | OpenAI 和 Claude 的输入量能直接加吗？}}</summary>
+      <div class="two">
+        <div>
+          <p>{{Take a batch of 15,000 input tokens, including 2,000 reads and 7,000 writes. The <a href="https://developers.openai.com/api/docs/guides/prompt-caching">Responses</a> input total is 15,000. Subtract reads and writes to get 6,000 ordinary tokens. | 举例，一批调用合计输入 15,000 个 token，其中读取 2,000 个、写入 7,000 个。<a href="https://developers.openai.com/api/docs/guides/prompt-caching">Responses</a> 的输入总数是 15,000，扣掉读写才得到 6,000 个普通输入。}}</p>
+          <p>{{<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude Messages</a> would show 6,000 in the input field for this mix. Add the reads and writes to get 15,000 in all. A lifetime breakdown divides up the writes. Count those tokens once. | 对同一组用量，<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude Messages</a> 的输入字段为 6,000。加上读取和写入才是 15,000。按时长拆开的写入量是小计，只计一次。}}</p>
+        </div>
+        <div>
+          <p>{{Use the <a href="@@source@@usage.py">local usage converter</a> to prepare B for these two formats. The <a href="@@source@@samples/responses.ndjson">Responses</a> and <a href="@@source@@samples/messages.ndjson">Messages</a> examples use identical synthetic counts and an <a href="@@source@@samples/usage-bill.csv">illustrative bill</a>. Both assign A $0.2495 and B $0.2225. | 用<a href="@@source@@usage.py">本地用量转换器</a>可以从这两种格式生成 B 表。<a href="@@source@@samples/responses.ndjson">Responses 示例</a>和 <a href="@@source@@samples/messages.ndjson">Messages 示例</a>用两种格式记录相同的虚构用量，配<a href="@@source@@samples/usage-bill.csv">同一张模拟账单</a>，得出甲 $0.2495、乙 $0.2225。}}</p>
+          <p>{{Keep only the documented counters and opaque aliases. When a required field is missing, review the original summary. Only enter zero if you can verify it. | 只保留文档规定的计数和代号。缺失必填计数时请回查原始汇总，确认是零才能填零。}}</p>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="outer">
+    <div class="foot"><b>Same Total · tryu-ai</b><a href="@@repo@@">{{Source &amp; method | 代码与方法}}</a><a href="@@switch@@">{{Compare two pricing plans | 比较两种报价}}</a><a href="#title">{{Back to top | 回到开头}} ↑</a></div>
+    <p>{{Bill adapted from <a href="@@csv@@">FOCUS 1.5</a>, © Joint Development Foundation Projects, LLC, FinOps Open Cost and Usage Specification (FOCUS) Series and its contributors. We abbreviated the data, added teams and computed hypothetical splits. | 账单改编自 <a href="@@csv@@">FOCUS 1.5</a>，© Joint Development Foundation Projects, LLC, FinOps Open Cost and Usage Specification (FOCUS) Series 及其贡献者。我们精简了字段，加入假设团队并复算分摊。}}</p>
+    <p>{{Weekly calculations adapt <a href="@@hf@@">FreeInference</a> by William Nixon, Muxin Tian, Yunjia Zheng, Haryadi S. Gunawi and Juncheng Yang (2026). We filtered counts, grouped them by week and modeled prices. Both sources use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Independent analysis. | 逐周数据改算自 William Nixon、Muxin Tian、Yunjia Zheng、Haryadi S. Gunawi 和 Juncheng Yang 的 <a href="@@hf@@">FreeInference</a>（2026）。我们筛选了用量、按周分组并模拟价格。两项资料采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。本文为独立分析。}}</p>
+  </div>
+</footer>
+<script>@@script@@</script>
+</body>
+</html>

@@ -99,3 +99,24 @@ scopes, delays, input use and relative fees. No raw rows or IDs included.
 The policies are independent simulations of the announced input rules.
 They do not represent provider decisions, observed Google bills or pricing
 guarantees. Source references for Gemini Developer API rules appear above.
+
+The example in tokens/assign, including samples/bill.csv and the case totals,
+adapts FOCUS 1.5 illustrative data. Copyright (c) Joint Development Foundation
+Projects, LLC, FinOps Open Cost and Usage Specification (FOCUS) Series
+and its contributors. CC BY 4.0.
+https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/09d09ab07fbbb098eea09452222154c5d14eb407/specification/data
+https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/09d09ab07fbbb098eea09452222154c5d14eb407/license.md
+https://creativecommons.org/licenses/by/4.0/
+Changes by tryu-ai include selection, new column names, aggregation, fictional
+team quantities, cost splits, translations and interactive presentation.
+This is independent work. It does not certify FOCUS conformance.
+
+Weekly comparisons in tokens/assign adapt provider counts from William Nixon,
+Muxin Tian, Yunjia Zheng, Haryadi S. Gunawi and Juncheng Yang (2026).
+FreeInference, CC BY 4.0.
+https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1
+https://arxiv.org/abs/2612.11778
+https://creativecommons.org/licenses/by/4.0/
+Changes by tryu-ai include filtering, grouping and applying hypothetical
+prices to compare allocation policies. No raw sessions or labels included.
+Neither data source endorses these calculations.

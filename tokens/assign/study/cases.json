@@ -1,0 +1,102 @@
+[
+  {
+    "file": "cached_tokens_via_csp_marketplace.csv",
+    "records": 2,
+    "token_records": 2,
+    "pools": 1,
+    "token_billed_usd": "47.50",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "47.50",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "csp_served_third_party_model.csv",
+    "records": 2,
+    "token_records": 2,
+    "pools": 1,
+    "token_billed_usd": "4.50",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "4.50",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "drawdown_via_prepayment_ai_model_api.csv",
+    "records": 3,
+    "token_records": 2,
+    "pools": 1,
+    "token_billed_usd": "0.00",
+    "aside_billed_usd": "500000.00",
+    "token_effective_usd": "50.00",
+    "aside_effective_usd": "0.00"
+  },
+  {
+    "file": "multi_model_invoice_via_csp_marketplace.csv",
+    "records": 8,
+    "token_records": 8,
+    "pools": 3,
+    "token_billed_usd": "2037.36",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "2037.36",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "multi_model_usage.csv",
+    "records": 4,
+    "token_records": 4,
+    "pools": 2,
+    "token_billed_usd": "104.50",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "104.50",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "per_token_ai_model_api.csv",
+    "records": 2,
+    "token_records": 2,
+    "pools": 1,
+    "token_billed_usd": "94.50",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "94.50",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "ai_model_identity_a.csv",
+    "records": 2,
+    "token_records": 2,
+    "pools": 1,
+    "token_billed_usd": "37.5",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "37.5",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "ai_model_identity_b.csv",
+    "records": 2,
+    "token_records": 2,
+    "pools": 1,
+    "token_billed_usd": "37.5",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "37.5",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "ai_prompt_caching_a.csv",
+    "records": 4,
+    "token_records": 4,
+    "pools": 1,
+    "token_billed_usd": "33.9",
+    "aside_billed_usd": "0",
+    "token_effective_usd": "33.9",
+    "aside_effective_usd": "0"
+  },
+  {
+    "file": "ai_prompt_caching_b.csv",
+    "records": 4,
+    "token_records": 3,
+    "pools": 1,
+    "token_billed_usd": "32.4",
+    "aside_billed_usd": "6.0",
+    "token_effective_usd": "32.4",
+    "aside_effective_usd": "6.0"
+  }
+]

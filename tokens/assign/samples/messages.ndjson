@@ -1,0 +1,2 @@
+{"pool":"Trial","event":"ev1","team":"A","usage":{"input_tokens":6000,"cache_read_input_tokens":2000,"cache_creation_input_tokens":7000,"output_tokens":2000}}
+{"pool":"Trial","event":"ev2","team":"B","usage":{"input_tokens":4000,"cache_read_input_tokens":20000,"cache_creation_input_tokens":1000,"output_tokens":3000}}

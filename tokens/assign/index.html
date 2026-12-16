@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zeBjW8jTImUPAQaY52R0Cn2ZZIDxgRJ2IWc84QYbLuI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>Who pays the $47.50? Check a shared AI bill</title>
+<meta name="description" content="Two projects. One API key. Check which shares follow from your records, find the missing counter and export two complete examples. Local CSV tool and a 16-week replay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23171831'/%3E%3Cpath stroke='%23ffc557' stroke-width='5' d='M5 11h22M5 21h22'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://tryu-ai.github.io/same-total/tokens/assign/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/same-total/tokens/assign/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/same-total/tokens/assign/zh/">
+<meta property="og:title" content="$3 or $37.50 for the same 15 million tokens?">
+<meta property="og:description" content="One bill. Two ways to match every total. A local check for pooled AI costs.">
+<meta property="og:image" content="https://tryu-ai.github.io/same-total/tokens/assign/preview.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tryu-ai.github.io/same-total/tokens/assign/">
+<meta name="twitter:card" content="summary_large_image">
+<style>* {box-sizing:border-box}
+:root {
+  --navy:#171831; --muted:#53586e; --blue:#463abc; --light:#eceaff; --paper:#f8f7f1;
+  --yellow:#ffc557; --rule:#cacbd4; --mono:"SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  color:var(--navy); background:var(--paper); font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%
+}
+body,h1,h2,h3,h4,p {margin:0}
+[hidden] {display:none!important}
+:target {scroll-margin-top:14px}
+.sr,.jump:not(:focus) {clip-path:inset(50%);position:absolute;height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.jump:focus {position:absolute;inset:10px auto auto 24px;z-index:12;background:white;padding:.5em}
+a {color:var(--blue);text-underline-offset:.2em;font-weight:650}
+a:hover {color:#832856}
+:focus-visible {outline:3px solid #b94212;outline-offset:3px}
+button,select,textarea {font:inherit;color:inherit;max-width:100%}
+input,button,select,summary {cursor:pointer}
+button,select {font-size:.87rem;font-weight:650;border-radius:7px;line-height:1.35;background:#fff;
+   padding:.6em 1em;border:1px solid #b3b5c7;min-height:42px}
+button:hover,select:hover {color:var(--blue);border-color:var(--blue);background:var(--light)}
+button[aria-pressed=true] {background:var(--light);border-color:var(--blue);color:var(--blue)}
+.outer {max-width:1190px;width:91%;margin-inline:auto}
+.mast,.mark,nav,.links,.actions,.examples,.inputhead,.report-head,.foot,.pick,.kicker {display:flex;align-items:center}
+header {border-bottom:1px solid #dbdbd5}
+.mast {height:76px;justify-content:space-between}
+nav {gap:clamp(.8em,2.2vw,1.8em);font-size:.87rem}
+.mast a {color:inherit;text-decoration:none}
+nav a:first-child,nav a:last-child {color:var(--muted)}
+.mast a:hover {color:var(--blue);text-decoration:underline}
+.mark {gap:11px;font-size:1.13rem;font-weight:790;letter-spacing:-.05em}
+.emblem {display:grid;gap:4px;flex:none}
+.emblem i {width:30px;height:8px;border-radius:2px;background:linear-gradient(90deg,var(--blue) 44%,var(--yellow) 44%)}
+.emblem i+i {background:linear-gradient(90deg,var(--yellow) 62%,var(--blue) 62%)}
+.lead {border-bottom:1px solid #dbdbd5;
+  background:radial-gradient(circle at 78% 56%,#e7e4fa 0, transparent 39%)}
+.grid {display:grid;grid-template-columns:1fr minmax(410px,46%);gap:6%;align-items:center;
+  padding-block:clamp(54px,5vw,76px) clamp(62px,6vw,86px)}
+.intro {min-width:0}
+.kicker,.section-id {font:700 .78rem/1.42 var(--mono);letter-spacing:.105em;color:var(--blue)}
+.kicker {gap:12px}
+.signal {display:inline-block;background:var(--blue);width:9px;height:9px;border-radius:9px}
+.kicker i {background:currentColor;width:26px;height:1px}
+h1 {font-size:clamp(3.1rem,6.1vw,5.1rem);line-height:1.015;letter-spacing:-.047em;word-spacing:.035em;max-width:12em;margin:.35em 0 .34em;font-weight:800}
+h1 em {color:var(--blue);font-style:normal;letter-spacing:-.073em}
+:lang(zh) h1 {font-size:clamp(2.9rem,5.5vw,4.7rem);line-height:1.18;letter-spacing:-.052em}
+:lang(zh) h1 em {letter-spacing:-.055em}
+.lede {font-size:clamp(1.04rem,1.57vw,1.25rem);line-height:1.6;max-width:25em;color:#3d4259}
+.lede strong {color:var(--navy)}
+.links,.actions,.examples,.report-head,.foot {gap:13px 21px;flex-wrap:wrap}
+.links {margin:1.9em 0 1.5em}
+.btn {display:inline-flex;align-items:center;justify-content:center;gap:18px;text-decoration:none;
+  font-size:.95rem;padding:13px 21px;min-height:52px;line-height:1.25;border-radius:9px;font-weight:700}
+.btn span {font:1.3em/1 var(--mono)}
+.dark {background:var(--navy);color:#fff;border:1px solid var(--navy)}
+.dark:hover {background:var(--blue);color:white;border-color:var(--blue)}
+.textlink {font-size:.9rem}
+.provenance,.small,.micro {font-size:.83rem;line-height:1.55;color:var(--muted)}
+.provenance {max-width:34em}
+.receipt {position:relative;min-width:0;background:white;border-radius:17px;padding:27px 32px 31px;border:1.6px solid var(--navy);
+  box-shadow:6px 7px 0 var(--navy),0 16px 40px #23144e0e;font-size:.96rem}
+.receipt-head,.row,.ab {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.receipt-head {padding-bottom:17px;margin-bottom:15px;border-bottom:1.7px solid var(--navy);font-size:1.1rem}
+.receipt-head span {display:inline-flex;font:700 .82rem var(--mono);padding:4px 8px;background:var(--paper);border-radius:4px}
+.row {display:grid;grid-template-columns:1.38fr 1fr .76fr;gap:4px;margin:9px 0;white-space:nowrap}
+.row b,.row span+span,.row strong:last-child,.money,#writes {font-family:var(--mono);text-align:right}
+.row span+span {font-size:.9em;color:var(--muted)}
+:lang(zh) .row span+span {font-family:inherit}
+.chip {display:inline-block;width:.72em;height:.72em;border-radius:2px;margin-right:8px}
+.read {background-color:#9e99ef}
+.write {background:repeating-linear-gradient(135deg,var(--navy) 0 2px,var(--yellow) 2px 4px)}
+.row.total {border-top:1px solid var(--rule);margin-top:15px;padding-top:13px;display:flex}
+.total strong:last-child {font-size:1.16em}
+.dotted {margin:1.35em 0;border-top:2px dashed var(--rule)}
+.allocation .ab:first-child {font-size:.86em;font-weight:700}
+.money {font-size:clamp(2rem,3.18vw,2.7rem);line-height:1.3;letter-spacing:-.075em}
+.money b {font-weight:650}
+.money>span:first-child {color:var(--blue)}
+#track {width:100%;height:21px;background:#dddce7;border-radius:5px;overflow:hidden;margin:.45em 0 .62em}
+#bar {display:block;width:6.3158%;background:var(--blue);height:100%;border-right:3px solid white}
+.counts {font-size:.795rem;line-height:1.3;color:var(--muted)}
+.counts span:last-child {text-align:right}
+.allocation label {margin-top:25px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-weight:710;font-size:.96em}
+#writes {color:var(--blue);white-space:nowrap}
+input[type=range] {display:block;appearance:none;background:transparent;height:36px;width:100%;margin:2px 0 8px;accent-color:var(--blue)}
+input[type=range]::-webkit-slider-runnable-track {background:var(--yellow);height:7px;border-radius:8px}
+input[type=range]::-moz-range-track {background:var(--yellow);height:7px;border-radius:8px}
+input[type=range]::-webkit-slider-thumb {appearance:none;box-sizing:border-box;background:white;
+  border:6px solid var(--navy);height:23px;width:23px;border-radius:100%;margin-top:-8px}
+input[type=range]::-moz-range-thumb {background:white;border:6px solid var(--navy);height:11px;width:11px;border-radius:100%}
+.ctl {gap:8px}
+.ctl button {flex:1 1 auto;font-size:.87em;min-height:39px;padding-inline:.5em}
+.explainer,.stripe,.workshop,.notes {padding-block:clamp(54px,6vw,90px)}
+.explainer,.study,.two,.csvgrid,.compare {display:grid;gap:5%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.explainer {align-items:center}
+h2 {font-size:clamp(2rem,3.64vw,3.2rem);letter-spacing:-.057em;line-height:1.12;margin:.36em 0 .42em}
+:lang(zh) h2 {line-height:1.22;letter-spacing:-.035em;font-size:clamp(1.9rem,3.23vw,2.78rem)}
+h3 {font-size:1.19rem;letter-spacing:-.018em;line-height:1.42}
+p+p {margin-top:1em}
+.equation {background:white;padding:25px 30px;border:1px solid var(--rule);border-radius:12px}
+.math {font:700 clamp(1.03rem,1.63vw,1.37rem)/1.46 var(--mono);letter-spacing:-.04em;color:var(--blue)}
+.equation table {margin:16px 0}
+.equation th,.equation td {padding-inline:4px}
+table {width:100%;border-collapse:collapse;font-size:.92rem;text-align:right;white-space:nowrap}
+th,td {border-bottom:1px solid #d7d6df;padding:10px}
+th:first-child,td:first-child {text-align:left}
+th {font-size:.92em}
+thead th,caption {color:var(--muted)}
+.focusline {background:var(--light);color:#30238e}
+.stripe {background:var(--navy);color:white}
+.stripe .section-id {color:var(--yellow)}
+.introline {max-width:49em;font-size:1.06rem;margin-bottom:1.6em}
+.stripe .introline {color:#e4e6f6}
+.study {grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr);gap:18px}
+.panel {min-width:0;padding:28px;border-radius:13px;background:white;color:var(--navy)}
+.panel:first-child {background:#eeedff}
+.panel label {font-weight:bold;font-size:1.15rem}
+#plan {font:650 1.13rem/1.25 var(--mono);letter-spacing:.045em;margin:14px 0;width:100%}
+.insight {font-size:1.06rem;line-height:1.5;font-weight:600;margin:3px 0 16px}
+.metric {display:grid;grid-template-columns:7em minmax(0,1fr) 4em;align-items:center;gap:13px;font-size:.94rem;margin:1.04em 0}
+.metric b {text-align:right;font-family:var(--mono)}
+.scale {height:18px;background:#ebeaf1;border-radius:3px;overflow:hidden}
+.scale i {display:block;height:100%;background:#777993;border-radius:3px}
+.best {font-weight:750;color:var(--blue)}
+.best i {background:var(--blue)}
+details {border-block:1px solid var(--rule)}
+summary {font-weight:650;line-height:1.5;padding:1em 0;color:var(--blue)}
+summary:hover {text-decoration:underline;text-underline-offset:4px}
+details[open] {padding-bottom:24px}
+.contrast {margin:26px 0 8px;color:#e6e6fc;max-width:66em;font-size:.96rem}
+.history {border-color:#484866;margin-top:20px}
+.usage {margin-top:28px}
+.history summary,.history a {color:#ffdb96}
+.history .two {margin-top:10px;font-size:.93rem}
+.weeks {background:white;color:var(--navy);font-size:.84rem}
+.weeks caption {color:white;padding-bottom:11px;text-align:left}
+.weeks td,.weeks th {padding:5px 8px}
+.scroll {overflow-x:auto;min-width:0;max-width:100%;-webkit-overflow-scrolling:touch}
+.workshop {padding-bottom:42px}
+.workshop .introline {color:var(--muted)}
+.examples {gap:9px;padding:22px 0}
+.examples b {padding-right:4px;font-size:.9rem}
+.csvgrid,.compare {gap:18px}
+.csv {border:1px solid #aaadbe;border-radius:10px;overflow:hidden;background:#fff}
+.csvgrid label {font-size:.94rem;font-weight:700}
+.inputhead {justify-content:space-between;border-bottom:1px solid var(--rule);padding:11px 17px;background:#edecf5}
+.inputhead button {min-height:36px;padding:.4em .69em;font-size:.8rem}
+textarea {display:block;width:100%;border:none;padding:14px 16px;background:white;resize:vertical;min-height:6em;
+  font:15px/1.6 var(--mono);overflow:auto;white-space:pre}
+textarea:focus-visible {outline-offset:-3px}
+.actions {margin:18px 0;gap:9px 14px}
+.actions .textlink {margin-left:auto}
+.flat {border-color:transparent;background:transparent}
+#status {font-size:.92rem;font-weight:640;padding:.7em 1em;border-left:4px solid #237759;background:#e6f2e5;color:#1a5339}
+#status:empty {display:none}
+#status.error {border-color:#c34c31;background:#ffe4d7;color:#842a23}
+#report {margin-top:18px;border:1px solid var(--rule);border-radius:12px;background:white;padding:24px}
+.report-head {justify-content:space-between;margin-bottom:13px}
+.pick {gap:.6em;min-width:0}
+.pick label {font-size:.9rem;font-weight:650}
+.pick select {min-width:0}
+#billlabel {font:650 .94rem/1.5 var(--mono);overflow-wrap:anywhere}
+.matrix {min-width:28em}
+.matrix th,.matrix td {padding:8px}
+.matrix button {min-height:36px;line-height:1.2}
+.matrix td:last-child {font-weight:700}
+#report .small {margin-top:13px}
+.next {background:var(--navy);padding:19px 21px;margin:21px 0;border-radius:9px;color:white;overflow-wrap:anywhere}
+.next strong {display:block;color:#ffdc9b;font-size:1.12rem}
+.next span {display:block;margin-top:.35em;font-size:.93em}
+.entry:not(:has(#step[hidden])) {border-bottom:1px solid var(--rule)}
+.entry {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:-4px 0 24px;padding-bottom:12px}
+#step {display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+#step label {font-size:.92rem;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+#one {border:1px solid #8b8fa6;border-radius:6px;font:16px/1.4 var(--mono);padding:9px 10px;color:var(--navy);width:13em;max-width:100%}
+#one::placeholder {color:var(--muted)}
+#add {background:var(--blue);color:white;border-color:var(--blue)}
+#add:hover {background:var(--navy)}
+#stepmsg {color:var(--blue);font-size:.92rem;font-weight:600}
+.entry:has(#step[hidden]):has(#undo[hidden]):has(#stepmsg:empty) {display:none}
+#printproof {display:none}
+.proof {min-width:0}
+.proof table {font-size:.86rem}
+.proof th,.proof td {padding:9px 8px}
+.proof h4 {margin:0 0 8px;font-size:.97rem;overflow-wrap:anywhere}
+tfoot {font-weight:700}
+.pin {color:var(--blue)}
+#report+details {margin-top:23px}
+.two {font-size:.95rem}
+.two h3 {margin:.6em 0 .35em}
+.two>p+p {margin-top:0}
+code {font:.96em/1.5 var(--mono);overflow-wrap:anywhere;color:var(--blue)}
+footer {background:#eae9e4;color:#53576a;padding:32px 0;font-size:.81rem}
+.foot {color:var(--navy);font-size:.94rem;margin-bottom:24px}
+.foot b {margin-right:auto;letter-spacing:-.03em}
+footer p {max-width:88em}
+@media(max-width:990px) {
+  .grid {gap:4%;grid-template-columns:1fr minmax(372px,47%)}
+  .receipt {padding-inline:23px;font-size:.9rem}
+  .panel,.equation {padding:21px}
+  .compare {grid-template-columns:minmax(0,1fr)}
+  .counts {font-size:.75rem}
+  .metric {gap:9px}
+  .ctl button {padding-inline:.4em}
+  .links {gap:1em}
+}
+@media(max-width:810px) {
+  .outer {max-width:630px}
+  .grid,.study,.explainer,.two,.csvgrid {grid-template-columns:minmax(0,1fr);gap:22px}
+  .mast {height:65px}
+  .grid {padding-block:38px 49px}
+  h1 {font-size:clamp(3.2rem,10.8vw,4.25rem)}
+  :lang(zh) h1 {font-size:clamp(2.7rem,9.8vw,3.8rem)}
+  .intro {display:contents}
+  .grid {gap:0}
+  .grid .receipt {order:1;margin:23px 4px 6px 0}
+  .grid .links {order:2}
+  .grid .provenance {order:3}
+  .lede {max-width:none}
+  .links {margin-block:1.2em 1em}
+  .receipt {padding:23px 25px;max-width:570px;margin-right:5px}
+  .row {font-size:1.02em}
+  .money {font-size:2.4rem}
+  .study {gap:15px}
+  .explainer,.stripe,.workshop,.notes {padding-block:43px}
+  .notes {padding-top:14px}
+  .panel .micro {font-size:.85rem}
+  .history .two {gap:24px}
+  .panel label {font-size:1.05rem}
+  .panel h3 {font-size:1.06rem}
+  textarea {font-size:16px}
+  .actions .textlink {margin-left:0}
+  #report {padding:17px}
+  .wider {display:none}
+}
+@media(max-width:510px) {
+  :root {font-size:16px}
+  .outer {width:90%}
+  .mast {height:59px}
+  nav {font-size:.84rem;gap:12px}
+  .mark {font-size:1.02rem;gap:7px}
+  .emblem {gap:3px}
+  .emblem i {width:22px;height:6px}
+  .grid {padding-top:27px}
+  h1 {font-size:clamp(2.72rem,12vw,3.65rem)}
+  :lang(zh) h1 {font-size:clamp(2.32rem,11.3vw,3.06rem)}
+  h2 {font-size:1.88rem}
+  .lede {font-size:1.02rem}
+  .kicker {font-size:.72rem;gap:9px}
+  .btn {min-height:45px;padding:11px 13px;font-size:.91rem;gap:10px}
+  .links {gap:12px}
+  .textlink {font-size:.85rem}
+  .provenance {font-size:.77rem}
+  .receipt {padding:19px 17px;box-shadow:4px 5px 0 var(--navy)}
+  .receipt-head {padding-bottom:11px;margin-bottom:10px}
+  .dotted {margin:15px 0}
+  .money {font-size:2rem}
+  .counts {font-size:.74rem}
+  .allocation label {margin-top:18px}
+  .row.total {margin-top:10px;padding-top:9px}
+  .row {font-size:.96em}
+  .equation,.panel {padding:17px}
+  .equation table {font-size:.86rem}
+  .study .insight {font-size:.98rem}
+  .metric {font-size:.86rem;grid-template-columns:6.55em minmax(0,1fr) 3.75em}
+  .scale {height:14px}
+  .csvgrid {gap:14px}
+  .examples {gap:7px}
+  .examples button {padding:.5em .6em;font-size:.83rem}
+  #report {margin-inline:-8px;padding:12px}
+  .report-head {gap:9px}
+  .pick {margin-left:auto}
+  .next {padding:15px}
+  .actions {gap:7px}
+  .foot {align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(max-width:369px) {
+  .outer {width:92%}
+  .mast .mark {font-size:.96rem}
+  .kicker {font-size:.68rem}
+  .receipt {padding-inline:12px}
+  .chip {margin-right:5px}
+  .counts {font-size:.67rem}
+  .ctl {gap:4px}
+  .ctl button {font-size:.81em}
+  .equation table {font-size:.78rem}
+  .math {font-size:.94rem}
+  .links .btn span {display:none}
+  .links {gap:9px}
+  .links .textlink {font-size:.79rem}
+  .links .btn {font-size:.84rem}
+  .panel {padding-inline:13px}
+}
+@media print {
+  :root {font-size:10pt;background:white}
+  header,.lead,footer,.jump,.explainer,.stripe,.notes,.workshop>:not(#report):not(#status):not(h2),.actions,.matrix button:after {display:none}
+  body,.outer,#report {width:100%;margin:0;padding:0;max-width:none;border:0}
+  .workshop {padding:0}
+  .next,.next strong,.focusline,#status,.matrix button {background:white;color:black;border:0}
+  .next,.matrix button {padding:0}
+  .compare,.entry {display:none!important}
+  #printproof {display:block;overflow-wrap:anywhere}
+  #printproof p {margin:4px 0}
+  .scroll {overflow:visible}
+  .proof table,.matrix {font-size:9pt;white-space:normal;table-layout:fixed}
+  .matrix button,.proof th,.proof td,.matrix td {overflow-wrap:anywhere;white-space:normal}
+  tr,.next {break-inside:avoid}
+  h2,h3,h4 {break-after:avoid}
+}</style>
+</head>
+<body>
+<a class="jump" href="#checker">Skip to local checker</a>
+<header>
+  <div class="outer mast">
+    <a class="mark" href="https://tryu-ai.github.io/same-total/#en"><span class="emblem" aria-hidden="true"><i></i><i></i></span>Same Total</a>
+    <nav aria-label="On this page">
+      <a href="#weeks" class="wider">16-week replay</a>
+      <a href="#checker">Check a bill</a>
+      <a href="zh/index.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="lead" aria-labelledby="title">
+    <div class="outer grid">
+      <div class="intro">
+        <div class="kicker"><span class="signal"></span>AI COSTS<i></i>ONE SHARED KEY</div>
+        <h1 id="title">Who pays the<br><em>$47.50?</em></h1>
+        <p class="lede">Team A used 15 million tokens. Team B used 50 million. A could owe <strong>$3.00</strong> or <strong>$37.50</strong>. Every total still matches.</p>
+        <div class="links"><a class="btn dark" href="#checker">Check your own numbers <span>↓</span></a><a class="textlink" href="#why">Show the math</a></div>
+        <p class="provenance">Based on a <a href="https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/09d09ab07fbbb098eea09452222154c5d14eb407/specification/data/ai_model_billing/cached_tokens_via_csp_marketplace.csv">FOCUS 1.5 example</a>. The bill is illustrative. We added the two teams and the shared gateway.</p>
+      </div>
+      <div class="receipt" id="demo">
+        <div class="receipt-head"><b>May · Cache usage</b><span>USD</span></div>
+        <div class="row"><span><i class="chip read"></i>50M reads</span><span>× $0.20/M</span><b>$10.00</b></div>
+        <div class="row"><span><i class="chip write"></i>15M writes</span><span>× $2.50/M</span><b>$37.50</b></div>
+        <div class="row total"><strong>65M tokens</strong><strong>$47.50</strong></div>
+        <div class="dotted"></div>
+        <div class="allocation">
+          <div class="ab"><span>Team A</span><span>Team B</span></div>
+          <div class="ab money" aria-live="polite" aria-atomic="true"><span><span class="sr">A</span><b id="da">$3.00</b></span><span><span class="sr">B</span><b id="db">$44.50</b></span></div>
+          <div id="track" aria-hidden="true"><i id="bar"></i></div>
+          <div class="ab counts"><span id="breakA">15M read · 0 written</span><span id="breakB">35M read · 15M written</span></div>
+          <label for="shift">How many writes went to A? <output id="writes" for="shift">0</output></label>
+          <input type="range" id="shift" min="0" max="150" step="1" value="0">
+          <div class="ab ctl"><button data-x="0">None</button><button data-x="120">12M</button><button data-x="150">All 15M</button></div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="outer">For live calculations, open this page in a browser with JavaScript enabled. The tables and formulas below remain readable.</p></noscript>
+  </section>
+  <section class="outer explainer" id="why" aria-labelledby="why-h">
+    <div>
+      <div class="section-id">01 / THE MISSING COUNT</div>
+      <h2 id="why-h">One more count<br>settles this bill.</h2>
+      <p>If you split by total tokens, A gets <strong>$10.96</strong>. That is one possible policy. A meter-by-meter split needs the <em>mix</em>. A write costs 12.5 times a read.</p>
+      <p>Call A’s writes <em>x</em> million. Its read count is then 15 − <em>x</em> million. Every extra million writes moves $2.30 from B to A.</p>
+    </div>
+    <div class="equation">
+      <div class="math">A’s share = $3 + $2.30 × <em>x</em></div>
+      <table>
+        <thead><tr><th scope="col">A writes</th><th scope="col">A pays</th><th scope="col">B pays</th><th scope="col">Total</th></tr></thead>
+        <tbody><tr><th scope="row">0</th><td>$3.00</td><td>$44.50</td><td>$47.50</td></tr>
+        <tr class="focusline"><th scope="row">12M</th><td>$30.60</td><td>$16.90</td><td>$47.50</td></tr>
+        <tr><th scope="row">15M</th><td>$37.50</td><td>$10.00</td><td>$47.50</td></tr></tbody>
+      </table>
+      <p class="small">Both lines identify the same requester and credential. A gateway can be the <a href="https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/09d09ab07fbbb098eea09452222154c5d14eb407/specification/appendix/requester_attribution.md">requester</a> for many clients. Record the beneficiary’s meter counts at that boundary.</p>
+    </div>
+  </section>
+  <section id="weeks" class="stripe" aria-labelledby="week-h">
+    <div class="outer">
+      <div class="section-id">02 / REPLAY · 16 WEEKS</div>
+      <h2 id="week-h">Which counter would you keep?</h2>
+      <p class="introline">We replayed <b>1,129,996</b> public requests with three hypothetical token prices. We pooled costs within each week, then compared four accounting shortcuts to charging every project for its own mix.</p>
+      <div class="study">
+        <div class="panel">
+          <label for="plan">Relative price per token</label>
+          <div class="micro">Uncached input / cache reads / output</div>
+          <select id="plan"><option value="0">10 / 1 / 50</option><option value="1">10 / 1 / 20</option><option value="2">10 / 5 / 50</option><option value="3">10 / 10 / 50</option><option value="4">10 / 10 / 10</option></select>
+          <div class="insight" id="insight" aria-live="polite"></div>
+          <div class="micro">Here a cache read is part of the prompt. No extra charge for writing or storing a cache is modeled.</div>
+        </div>
+        <div class="panel chart">
+          <h3>Share of the bill that changes hands</h3>
+          <div class="micro">Less means closer to the full replay.</div>
+          <div id="columns"><div class="metric"><span>Total only</span><span></span><b>5.82%</b></div><div class="metric"><span>+ Uncached</span><span></span><b>2.33%</b></div><div class="metric"><span>+ Reads</span><span></span><b>2.07%</b></div><div class="metric"><span>+ Output</span><span></span><b>4.41%</b></div></div>
+          <div class="micro">Each shortcut charges any tracked component exactly, then splits the remainder by the remaining tokens.</div>
+        </div>
+      </div>
+      <p class="contrast">The replay asks which shortcut came closest on past calls. The checker below asks a different question. How much can one more count narrow a team's range even in the worst case?</p>
+      <details class="history">
+        <summary>Check the 16 weeks and assumptions</summary>
+        <div class="two">
+          <div class="scroll" tabindex="0" role="region" aria-label="Per-week results">
+            <table class="weeks"><caption>Week starting in 2026 · share reallocated</caption><thead><tr><th scope="col">Week</th><th scope="col">Total</th><th scope="col">+ Uncached</th><th scope="col">+ Read</th><th scope="col">+ Output</th></tr></thead><tbody id="weekly"><tr><th scope="row">05-17</th><td>12.01%</td><td>0.95%</td><td>2.48%</td><td>12.94%</td></tr><tr><th scope="row">05-24</th><td>9.99%</td><td>1.05%</td><td>2.11%</td><td>10.05%</td></tr><tr><th scope="row">05-31</th><td>7.54%</td><td>1.19%</td><td>1.52%</td><td>6.67%</td></tr><tr><th scope="row">06-07</th><td>4.64%</td><td>1.68%</td><td>0.73%</td><td>3.11%</td></tr><tr><th scope="row">06-14</th><td>5.05%</td><td>2.20%</td><td>2.50%</td><td>3.97%</td></tr><tr><th scope="row">06-21</th><td>5.59%</td><td>2.22%</td><td>2.66%</td><td>5.11%</td></tr><tr><th scope="row">06-28</th><td>5.39%</td><td>1.99%</td><td>1.88%</td><td>3.79%</td></tr><tr><th scope="row">07-05</th><td>4.96%</td><td>2.48%</td><td>1.86%</td><td>3.45%</td></tr><tr><th scope="row">07-12</th><td>6.01%</td><td>2.84%</td><td>1.77%</td><td>4.06%</td></tr><tr><th scope="row">07-19</th><td>6.14%</td><td>2.38%</td><td>1.66%</td><td>4.61%</td></tr><tr><th scope="row">07-26</th><td>6.15%</td><td>2.78%</td><td>1.88%</td><td>4.03%</td></tr><tr><th scope="row">08-02</th><td>5.88%</td><td>2.54%</td><td>2.09%</td><td>4.28%</td></tr><tr><th scope="row">08-09</th><td>4.23%</td><td>2.43%</td><td>1.81%</td><td>2.63%</td></tr><tr><th scope="row">08-16</th><td>6.34%</td><td>2.29%</td><td>2.07%</td><td>5.09%</td></tr><tr><th scope="row">08-23</th><td>5.58%</td><td>2.12%</td><td>2.38%</td><td>4.39%</td></tr><tr><th scope="row">08-30</th><td>6.44%</td><td>2.31%</td><td>2.23%</td><td>5.10%</td></tr></tbody></table>
+          </div>
+          <div>
+            <p>The <a href="https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1">FreeInference trace</a> spans May 17 to September 5, 2026. Of 1,186,582 outer calls, 329 failed the length filter and 56,257 more lacked a usable cache count. Counts come from providers. We treat each anonymous label as a project for one week, yielding 928 project-weeks.</p>
+            <p>For each project-week, take the absolute difference between the shortcut and full cost. Sum these, divide by two to count each transfer once, then divide by the total modeled cost. Larger weeks carry more weight.</p>
+            <p>These are real lengths under made-up prices and pooling rules. Models, providers and real accounts are mixed. Actual invoices, changes in demand and savings were never observed.</p>
+            <p><a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/study/plan.md">Calculation plan</a> · <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/study/trace.json">All results</a> · <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/tests/replay_audit.py">Independent check</a></p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="outer workshop" id="checker" aria-labelledby="check-h">
+  <div class="section-id">03 / LOCAL CHECK</div>
+  <h2 id="check-h">What do your records actually prove?</h2>
+  <p class="introline">Use two anonymized CSV summaries. The calculation runs in this tab, even offline. No account, upload, storage or tracker. Keep keys, names, raw invoices and prompts out of the boxes.</p>
+  <details id="schema">
+    <summary>Make the two CSVs · headers, scope and limits</summary>
+    <div class="two">
+      <div>
+        <h3>A · Meter totals</h3>
+        <p><code>pool,currency,meter,tokens,cost</code></p>
+        <p>Use one row per price bucket. Give each pool an alias, such as May. Within it, use one currency, one cost basis, disjoint counts and one fixed effective rate per meter. Enter its whole token count and <b>total charge</b> in major currency units.</p>
+        <h3>B · Team totals</h3>
+        <p><code>pool,team,tokens[,write,…]</code></p>
+        <p>One row per team in each pool. Total tokens include every component. To lock a reading, add a column named after the meter. Enter its count, including zero if observed. Leave unknowns blank.</p>
+      </div>
+      <div>
+        <h3>Before calculating</h3>
+        <p>Only mix teams that can use the same meters. If a team cannot use one, pin zero. The model allows every whole token to change owners subject to the totals and fixed cells. Shared prompts, request bundles, nonlinear discounts and unobserved restrictions can narrow or change the result.</p>
+        <p>Use UTF-8 CSV. Aliases start with a letter or Han character, followed by letters, Han characters, digits, underscores or hyphens. Use at most 40 characters. Avoid reserved headers and case variants. Use a 3-letter currency, nonnegative charges with up to 12 decimals and ungrouped integers up to 18 digits.</p>
+        <p>Max 5,000 data rows and 1.5 million characters per file, 200 pools, 100 teams × 24 meters per pool, 64 optional headers and 20,000 cells overall.</p>
+      </div>
+    </div>
+  </details>
+  <div class="examples">
+    <b>Try</b>
+    <button data-case="base">Totals only</button>
+    <button data-case="detail">One extra count</button>
+    <button data-case="mixed">Three teams</button>
+    <button data-case="gap">Missing calls</button>
+  </div>
+  <div class="csvgrid">
+    <div class="csv">
+      <div class="inputhead"><label for="bill">A · Meter totals</label><button data-file="bill">Open CSV</button></div>
+      <textarea id="bill" autocomplete="off" autocapitalize="off" spellcheck="false" rows="6" wrap="off">pool,currency,meter,tokens,cost
+May,USD,read,50000000,10.00
+May,USD,write,15000000,37.50</textarea>
+      <input type="file" accept=".csv,text/csv" id="billFile" aria-label="Meter CSV" hidden>
+    </div>
+    <div class="csv">
+      <div class="inputhead"><label for="teams">B · Team totals</label><button data-file="teams">Open CSV</button></div>
+      <textarea id="teams" autocomplete="off" autocapitalize="off" spellcheck="false" rows="6" wrap="off">pool,team,tokens
+May,A,15000000
+May,B,50000000</textarea>
+      <input type="file" accept=".csv,text/csv" id="teamsFile" aria-label="Team CSV" hidden>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="go" class="btn dark">Check the split <span>↓</span></button>
+    <button class="flat" id="clear">Clear both</button>
+    <a class="textlink" href="./index.html" download="one-bill-en.html" id="offline">Save offline tool</a>
+  </div>
+  <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="report" hidden>
+    <div class="report-head">
+      <h3 id="result-h" tabindex="-1">Split by team</h3>
+      <div class="pick"><label for="pool">Pool</label><select id="pool"></select></div>
+      <span id="billlabel"></span>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Individual cost ranges">
+      <table class="matrix">
+        <thead><tr><th scope="col">Team</th><th scope="col">Tokens</th><th scope="col">By volume</th><th scope="col">Lowest</th><th scope="col">Highest</th><th scope="col">Gap</th></tr></thead>
+        <tbody id="amounts"></tbody>
+      </table>
+    </div>
+    <p class="small">Choose a team to compare two feasible splits. Each row gets its own range. <b>Don't sum the maxima.</b> The volume policy can fall outside a range when readings are fixed.</p>
+    <div class="next" id="advice" aria-live="polite"></div>
+    <div class="entry">
+      <div id="step" hidden>
+        <label for="one" id="need"></label>
+        <input id="one" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Whole tokens">
+        <button id="add">Fill in B</button>
+      </div>
+      <button id="undo" hidden>Undo last reading</button>
+      <span role="status" aria-live="polite" id="stepmsg"></span>
+    </div>
+    <div class="compare" id="witnesses"></div>
+    <div id="printproof"></div>
+    <p class="small" id="round">A dot marks a fixed count. Each amount is rounded separately. Bounds on the remaining gap are rounded up. The JSON has exact fractions, including for very small charges.</p>
+    <div class="actions">
+      <button id="totals">All ranges · CSV</button>
+      <button id="proof">Both splits · JSON</button>
+      <button id="print">Print this pool</button>
+    </div>
+    <p class="small">These files contain your aliases and totals. Store them privately. The report shows possible allocations under your assumptions. Check actual records and agreements before charging anyone.</p>
+  </div>
+  <details>
+    <summary>Why the bounds hold and how the next count is chosen</summary>
+    <div class="two">
+      <p>After subtracting known cells, fill a table with the remaining row and column totals. For one team, try cheaper meters first for the minimum and dearer meters first for the maximum. The algorithm can move other unfixed counts along a chain so that all totals stay exact. You can inspect both final tables.</p>
+      <p>For each candidate count, consider the widest range that could remain after learning it. Choose the count with the smallest such bound. With fixed cells in other teams, the calculation may relax some restrictions, giving a conservative guarantee. If no single count is guaranteed to help, the tool says so. <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/README.md">See proof and tests</a>.</p>
+    </div>
+  </details>
+</section>
+  <section class="notes outer" aria-labelledby="note-h">
+    <div class="section-id">04 / FIELD NOTES</div>
+    <h2 id="note-h">Before you send the numbers</h2>
+    <div class="two">
+      <div>
+        <h3>Compare like with like</h3>
+        <p>Match time zone, billing period, model, rate tier, credential and eligible teams. Split by rate or eligibility when necessary. Keep each retry that incurred a charge. Treat credits, seat fees, storage and prepaid purchases separately.</p>
+        <p><a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md">OpenTelemetry’s GenAI metrics</a> include cache hits in the input count. An integration may use different conventions. Check whether cache and reasoning counts are subtotals before adding them. Keep separately priced write lifetimes apart.</p>
+      </div>
+      <div>
+        <h3>Working from a FOCUS export?</h3>
+        <p>Use the <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/focus.py">local Python converter</a> on supported FOCUS 1.5 token rows. Select BilledCost or EffectiveCost. In the prepayment example a $500,000 purchase and $50 of usage belong to different views.</p>
+        <p>Across <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/study/cases.json">10 official sample files</a> it kept 31 token rows and separated one purchase and one storage row. Inspect the mapping against the original. Matching totals cannot detect offsetting omissions or duplicates.</p>
+      </div>
+    </div>
+    <details class="usage" id="usage">
+      <summary>Do your OpenAI and Claude records mean the same thing?</summary>
+      <div class="two">
+        <div>
+          <p>Take a batch of 15,000 input tokens, including 2,000 reads and 7,000 writes. The <a href="https://developers.openai.com/api/docs/guides/prompt-caching">Responses</a> input total is 15,000. Subtract reads and writes to get 6,000 ordinary tokens.</p>
+          <p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude Messages</a> would show 6,000 in the input field for this mix. Add the reads and writes to get 15,000 in all. A lifetime breakdown divides up the writes. Count those tokens once.</p>
+        </div>
+        <div>
+          <p>Use the <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/usage.py">local usage converter</a> to prepare B for these two formats. The <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/samples/responses.ndjson">Responses</a> and <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/samples/messages.ndjson">Messages</a> examples use identical synthetic counts and an <a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/samples/usage-bill.csv">illustrative bill</a>. Both assign A $0.2495 and B $0.2225.</p>
+          <p>Keep only the documented counters and opaque aliases. When a required field is missing, review the original summary. Only enter zero if you can verify it.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="outer">
+    <div class="foot"><b>Same Total · tryu-ai</b><a href="https://github.com/tryu-ai/same-total/blob/main/tokens/assign/README.md">Source &amp; method</a><a href="https://tryu-ai.github.io/same-total/tokens/">Compare two pricing plans</a><a href="#title">Back to top ↑</a></div>
+    <p>Bill adapted from <a href="https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/09d09ab07fbbb098eea09452222154c5d14eb407/specification/data/ai_model_billing/cached_tokens_via_csp_marketplace.csv">FOCUS 1.5</a>, © Joint Development Foundation Projects, LLC, FinOps Open Cost and Usage Specification (FOCUS) Series and its contributors. We abbreviated the data, added teams and computed hypothetical splits.</p>
+    <p>Weekly calculations adapt <a href="https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/tree/f65ece8f88f53e3d4e86766b565b8bc3f79344b1">FreeInference</a> by William Nixon, Muxin Tian, Yunjia Zheng, Haryadi S. Gunawi and Juncheng Yang (2026). We filtered counts, grouped them by week and modeled prices. Both sources use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Independent analysis.</p>
+  </div>
+</footer>
+<script>/* One Bill. No floating point in the accounting or the optimizations. */
+"use strict";
+const OneBill = (() => {
+  const scale = 10n ** 12n;
+  const sum = xs => xs.reduce((a, b) => a + b, 0n);
+  const min = (a, b) => a < b ? a : b;
+  const max = (a, b) => a > b ? a : b;
+  const cmp = (a, b) => a === b ? 0 : a < b ? -1 : 1;
+  function gcd(a, b) { while (b) [a, b] = [b, a % b]; return a; }
+  const reduced = (n, d) => {
+    const g = gcd(n < 0n ? -n : n, d);
+    return [String(n / g), String(d / g)];
+  };
+  function format(n, d, places = 2) {
+    if (d <= 0n || !Number.isInteger(places) || places < 0 || places > 18) throw RangeError();
+    const v = n < 0n ? -n : n;
+    const k = 10n ** BigInt(places);
+    const r = (2n * v * k + d) / (2n * d);
+    return (n < 0n && r ? "-" : "") + String(r / k) +
+      (places ? "." + String(r % k).padStart(places, "0") : "");
+  }
+  const messages = {
+    format: ["Use UTF-8 CSV with one row per line and no empty records.", "请使用 UTF-8 逗号分隔的 CSV，每行一条，去掉空行。"],
+    columns: ["Check the header, column order and row length.", "请核对表头、列顺序和每行列数。"],
+    id: ["Use short aliases starting with a letter or Han character. Keep IDs distinct, including case.", "用字母或汉字开头的简短代号。检查大小写和重名。"],
+    currency: ["Use one three-letter uppercase currency per pool.", "同组只能用一种三位大写币种代码。"],
+    counts: ["Use whole token counts up to 18 digits. Each meter must have tokens.", "用最多 18 位整数填 token 数，每个计量项必须大于零。"],
+    cost: ["Use a nonnegative charge with at most 12 decimal places. Separate credits, purchases and taxes first.", "费用填非负数，小数最多 12 位。先拆开抵扣、购买和税费。"],
+    duplicate: ["One row per meter or team in each pool. Check duplicate rows and aliases.", "每组的计量项或团队只出现一次，请检查重复行和代号。"],
+    pool: ["Match pool names on both sides. Every pool needs charges and team totals.", "两表组名必须一致，每组都需要费用和团队总量。"],
+    meter: ["Use exact meter names for optional columns. Leave missing readings blank.", "选填列名要与计量项代号完全一致。未知值请留空。"],
+    mismatch: ["Team totals minus billed tokens", "团队用量减去账单用量"],
+    excess: ["The specified readings exceed a row or column total. Check subtotals and inclusive counts.", "已填明细超过行或列的总数。请检查小计和重复计入的部分。"],
+    impossible: ["No allocation satisfies all totals and readings. Zero is a measurement. Leave unknown cells blank.", "总数与明细无法同时成立。零表示确认没有用量，未知值请留空。"],
+    limit: ["Split into smaller files or pools. Review the size limits below.", "请拆分文件或缩小每组规模，具体上限见说明。"]
+  };
+  function fail(code, at = "") {
+    const e = new Error(messages[code][0] + (at ? " · " + at : ""));
+    e.code = code;
+    e.zh = messages[code][1] + (at ? " · " + at : "");
+    throw e;
+  }
+  function table(input, key, columns, extras) {
+    if (typeof input !== "string" || input.length > 1500000) fail("limit", key);
+    const lines = input.replace(/^\uFEFF/, "").replace(/\r?\n$/, "").split(/\r?\n/);
+    if (lines.length < 2) fail("format", key);
+    if (lines.length > 5001) fail("limit", key);
+    let names;
+    const rows = [];
+    for (let i = 0; i < lines.length; ++i) {
+      const pos = key + " #" + (i + 1);
+      if (!lines[i].trim() || /[\x00-\x1f\x7f]/.test(lines[i])) fail("format", pos);
+      const fields = lines[i].split(",").map(v => {
+        const cell = v.trim();
+        if (!cell.includes('"')) return cell;
+        if (!/^"[^"]*"$/.test(cell)) fail("format", pos);
+        return cell.slice(1, -1).trim();
+      });
+      if (!i) {
+        if (!columns.every((h, j) => fields[j] === h) ||
+            (!extras && fields.length !== columns.length) ||
+            new Set(fields.map(x => x.toLowerCase())).size !== fields.length) fail("columns", pos);
+        if (fields.length > 67) fail("limit", pos);
+        names = fields;
+      } else {
+        if (fields.length !== names.length) fail("columns", pos);
+        rows.push({pos, fields});
+      }
+    }
+    return {names, rows};
+  }
+  const identifier = (s, at) => {
+    if (!/^[A-Za-z\u3400-\u9fff][A-Za-z0-9_\u3400-\u9fff-]{0,39}$/.test(s) ||
+        /^(?:team|pool|tokens|currency|meter|cost|false|true|null)$/i.test(s)) fail("id", at);
+  };
+  function tokens(s, at, positive = false) {
+    if (!/^(?:0|[1-9][0-9]{0,17})(?:\.0{1,12})?$/.test(s)) fail("counts", at);
+    const n = BigInt(s.split(".")[0]);
+    if (positive && n === 0n) fail("counts", at);
+    return n;
+  }
+  function units(s, at) {
+    if (!/^(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,12})?$/.test(s)) fail("cost", at);
+    const [a, b = ""] = s.split(".");
+    return BigInt(a) * scale + BigInt(b.padEnd(12, "0"));
+  }
+  function parse(bill, usage) {
+    const left = table(bill, "A", ["pool", "currency", "meter", "tokens", "cost"], false);
+    const right = table(usage, "B", ["pool", "team", "tokens"], true);
+    const pools = new Map();
+    const seen = new Set();
+    let cells = 0;
+    for (const {fields: [id, currency, name, qty, charge], pos} of left.rows) {
+      identifier(id, pos); identifier(name, pos);
+      if (!pools.has(id)) {
+        if (seen.has(id.toLowerCase())) fail("id", pos);
+        seen.add(id.toLowerCase());
+        pools.set(id, {id, currency, bills: [], teams: []});
+      }
+      const g = pools.get(id);
+      if (!/^[A-Z]{3}$/.test(currency) || currency !== g.currency) fail("currency", pos);
+      if (g.bills.some(b => b.name.toLowerCase() === name.toLowerCase())) fail("duplicate", pos);
+      if (g.bills.length >= 24 || pools.size > 200) fail("limit", pos);
+      g.bills.push({name, count: tokens(qty, pos, true), amount: units(charge, pos)});
+    }
+    const opt = right.names.slice(3);
+    for (const name of opt) {
+      if (![...pools.values()].some(g => g.bills.some(b => b.name === name))) fail("meter", "B #1");
+    }
+    for (const {fields: [id, name, qty, ...known], pos} of right.rows) {
+      const g = pools.get(id);
+      if (!g) fail("pool", pos);
+      identifier(name, pos);
+      if (g.teams.some(t => t.name.toLowerCase() === name.toLowerCase())) fail("duplicate", pos);
+      cells += g.bills.length;
+      if (g.teams.length >= 100 || cells > 20000) fail("limit", pos);
+      const fixed = Array(g.bills.length).fill(null);
+      known.forEach((s, j) => {
+        if (s === "") return;
+        const i = g.bills.findIndex(b => b.name === opt[j]);
+        if (i === -1) fail("meter", pos);
+        fixed[i] = tokens(s, pos);
+      });
+      g.teams.push({name, count: tokens(qty, pos), fixed});
+    }
+    for (const g of pools.values()) {
+      if (!g.teams.length) fail("pool", "A · " + g.id);
+      const gap = sum(g.teams.map(t => t.count)) - sum(g.bills.map(b => b.count));
+      if (gap) fail("mismatch", g.id + " · " + (gap > 0n ? "+" : "") + gap);
+    }
+    return [...pools.values()];
+  }
+
+  // Allocate one row in preference order, without altering an earlier team total.
+  // Paths rotate *unfixed* cells of the other teams to free a unit at a preferred meter.
+  // A path may pass through several meters. Never assume the missing cells form a rectangle.
+  function fill(g, x, space, row, need, order) {
+    const colCount = space.length;
+    for (const start of order) {
+      if (!need) return;
+      if (g.teams[row].fixed[start] !== null) continue;
+      while (need) {
+        const prev = Array(colCount).fill(-1), by = Array(colCount);
+        const seen = new Set([row]);
+        prev[start] = start;
+        const q = [start];
+        let end = -1;
+        for (let k = 0; k < q.length; ++k) {
+          const j = q[k];
+          if (space[j]) { end = j; break; }
+          for (let h = 0; h < x.length; ++h) {
+            if (seen.has(h) || !x[h][j]) continue;
+            seen.add(h);
+            for (let l = 0; l < colCount; ++l) {
+              if (prev[l] >= 0 || g.teams[h].fixed[l] !== null) continue;
+              q.push(l); prev[l] = j; by[l] = h;
+            }
+          }
+        }
+        if (end < 0) break;
+        let change = min(need, space[end]);
+        for (let j = end; j !== start; j = prev[j]) change = min(change, x[by[j]][prev[j]]);
+        for (let j = end; j !== start; j = prev[j]) {
+          x[by[j]][prev[j]] -= change;
+          x[by[j]][j] += change;
+        }
+        x[row][start] += change;
+        space[end] -= change;
+        need -= change;
+      }
+    }
+    if (need) fail("impossible", g.id);
+  }
+  function setup(g) {
+    const q = g.teams.map(t => t.count - sum(t.fixed.map(x => x ?? 0n)));
+    const c = g.bills.map((b, j) => b.count - sum(g.teams.map(t => t.fixed[j] ?? 0n)));
+    if ([...q, ...c].some(x => x < 0n)) fail("excess", g.id);
+    const multiplier = g.bills.reduce((d, b) => d / gcd(d, b.count) * b.count, 1n);
+    const denominator = scale * multiplier;
+    const price = g.bills.map(b => b.amount * (multiplier / b.count));
+    const amount = sum(g.bills.map(b => b.amount)) * multiplier;
+    const total = sum(g.bills.map(b => b.count));
+    const order = price.map((_, i) => i).sort((a, b) => cmp(price[a], price[b]) || a - b);
+    const x = q.map(() => c.map(() => 0n));
+    const space = c.slice();
+    q.forEach((need, row) => fill(g, x, space, row, need, order));
+    const dot = v => sum(price.map((p, j) => p * v[j]));
+    function endpoint(row, top, full = false) {
+      const a = x.map(v => v.slice());
+      const free = a[row];
+      a[row] = c.map(() => 0n);
+      fill(g, a, free, row, q[row], top ? order.slice().reverse() : order);
+      const actual = h => a[h].map((v, j) => g.teams[h].fixed[j] ?? v);
+      const values = actual(row);
+      const cost = dot(values);
+      if (!full) return {values, cost};
+      const matrix = a.map((_, h) => actual(h));
+      return {values, cost, matrix, costs: matrix.map(dot)};
+    }
+    // The hidden count at j has the same cost on both sides once it is observed.
+    // The remaining width is symmetric about half of the other capacity.
+    // If other rows have holes we relax those restrictions for a safe upper bound.
+    function next(row, width) {
+      if (!width) return null;
+      const usable = order.filter(j => c[j] > 0n && g.teams[row].fixed[j] === null);
+      const constrained = g.teams.some((t, h) => h !== row && q[h] &&
+        c.some((cap, j) => cap && t.fixed[j] !== null));
+      let best = null;
+      for (const j of usable) {
+        const rest = usable.filter(k => k !== j);
+        const cap = sum(rest.map(k => c[k]));
+        const qty = min(min(q[row], cap), max(cap / 2n, q[row] - c[j]));
+        const take = indices => {
+          let z = qty, cost = 0n;
+          for (const k of indices) {
+            const used = min(z, c[k]); z -= used; cost += price[k] * used;
+          }
+          return cost;
+        };
+        const after = min(width, take(rest.slice().reverse()) - take(rest));
+        if (!best || after < best.after || (after === best.after && price[j] > price[best.j]))
+          best = {j, after, constrained};
+      }
+      return best && best.after < width ? best : null;
+    }
+    const results = g.teams.map((t, i) => {
+      const low = endpoint(i, false).cost;
+      const high = endpoint(i, true).cost;
+      return {i, low, high, width: high - low, next: next(i, high - low), proRata: amount * t.count};
+    }).sort((a, b) => cmp(b.width, a.width) || a.i - b.i);
+    return {...g, denominator, amount, total, price, results, endpoint};
+  }
+  return {format, reduced, setup, parse, scale, audit: (a, b) => parse(a, b).map(setup)};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = OneBill;
+"use strict";
+// Sum intervals only across independent pools. Team endpoints inside a pool can conflict.
+const BillReport = (() => {
+  const api = typeof module !== "undefined" && module.exports ? require("./ledger.js") : OneBill;
+  const {format, reduced} = api;
+  const value = (n, d) => {
+    const [numerator, denominator] = reduced(n, d);
+    return {decimal: format(n, d, 12), numerator, denominator};
+  };
+  function table(groups) {
+    const rows = [[
+      "pool","currency","team","tokens","pool_cost","by_token_policy","own_min","own_max",
+      "width","counter","width_upper_after_counter","partial_constraints","endpoint_scope"
+    ]];
+    for (const g of groups) {
+      const n = x => format(x, g.denominator, 12);
+      for (const r of g.results) {
+        const t = g.teams[r.i];
+        rows.push([g.id, g.currency, t.name, t.count, n(g.amount),
+          format(r.proRata, g.denominator * g.total, 12), n(r.low), n(r.high), n(r.width),
+          r.next ? g.bills[r.next.j].name : "", r.next ? n(r.next.after) : "",
+          r.next ? (r.next.constrained ? "relaxed" : "exact") : "", "one-team-at-a-time"]);
+      }
+    }
+    return rows.map(r => r.join(",")).join("\r\n") + "\r\n";
+  }
+  function witness(g, i) {
+    const n = x => value(x, g.denominator);
+    const record = g.results.find(r => r.i === i);
+    const one = top => {
+      const {matrix, costs} = g.endpoint(i, top, true);
+      return {cost: n(costs[i]), allocations: g.teams.map((t, h) => ({
+        team: t.name, meter_counts: matrix[h].map(String), cost: n(costs[h])
+      }))};
+    };
+    return {
+      format: "one-bill/1", pool: g.id, currency: g.currency,
+      method: "A meter's listed charge is split linearly over its whole tokens. Fixed readings stay fixed. All other units are freely divisible into whole tokens across teams.",
+      scope: "Two feasible allocations for the selected team. No inference about probabilities, causality or agreed policy.",
+      total: n(g.amount), metered_tokens: String(g.total),
+      meters: g.bills.map((b, j) => ({id: b.name, tokens: String(b.count), cost: n(g.price[j] * b.count)})),
+      observations: g.teams.map(t => ({
+        team: t.name, tokens: String(t.count),
+        fixed_in_meter_order: t.fixed.map(x => x === null ? null : String(x))
+      })),
+      selected_team: g.teams[i].name, min: one(false), max: one(true),
+      policy_by_total_quantity: value(record.proRata, g.denominator * g.total),
+      counter: record.next ? {
+        meter: g.bills[record.next.j].name, measure_for: g.teams[i].name,
+        width_upper_bound_after_observation: n(record.next.after),
+        bound: record.next.constrained ? "conservative" : "tight"
+      } : null
+    };
+  }
+  return {table, witness};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = BillReport;
+const replay = {"counts":{"outer":1186582,"missing_or_out_of_scope":329,"no_valid_cache":56257,"used":1129996,"label_weeks":928},"by_week":{"2026-05-17_2026-05-23":{"outer":10548,"missing_or_out_of_scope":0,"no_valid_cache":1239,"used":9309,"labels":8},"2026-05-24_2026-05-30":{"outer":12604,"missing_or_out_of_scope":0,"no_valid_cache":1999,"used":10605,"labels":9},"2026-05-31_2026-06-06":{"outer":7157,"missing_or_out_of_scope":0,"no_valid_cache":1243,"used":5914,"labels":10},"2026-06-07_2026-06-13":{"outer":6859,"missing_or_out_of_scope":0,"no_valid_cache":714,"used":6145,"labels":7},"2026-06-14_2026-06-20":{"outer":35609,"missing_or_out_of_scope":1,"no_valid_cache":8542,"used":27066,"labels":22},"2026-06-21_2026-06-27":{"outer":55965,"missing_or_out_of_scope":2,"no_valid_cache":1383,"used":54580,"labels":50},"2026-06-28_2026-07-04":{"outer":48532,"missing_or_out_of_scope":0,"no_valid_cache":992,"used":47540,"labels":49},"2026-07-05_2026-07-11":{"outer":66078,"missing_or_out_of_scope":0,"no_valid_cache":3697,"used":62381,"labels":49},"2026-07-12_2026-07-18":{"outer":67773,"missing_or_out_of_scope":3,"no_valid_cache":1893,"used":65877,"labels":53},"2026-07-19_2026-07-25":{"outer":76513,"missing_or_out_of_scope":1,"no_valid_cache":5887,"used":70625,"labels":63},"2026-07-26_2026-08-01":{"outer":79770,"missing_or_out_of_scope":3,"no_valid_cache":4770,"used":74997,"labels":71},"2026-08-02_2026-08-08":{"outer":77311,"missing_or_out_of_scope":50,"no_valid_cache":3539,"used":73722,"labels":74},"2026-08-09_2026-08-15":{"outer":160063,"missing_or_out_of_scope":3,"no_valid_cache":7113,"used":152947,"labels":103},"2026-08-16_2026-08-22":{"outer":138643,"missing_or_out_of_scope":0,"no_valid_cache":8067,"used":130576,"labels":106},"2026-08-23_2026-08-29":{"outer":156313,"missing_or_out_of_scope":172,"no_valid_cache":2066,"used":154075,"labels":113},"2026-08-30_2026-09-05":{"outer":186844,"missing_or_out_of_scope":94,"no_valid_cache":3113,"used":183637,"labels":141}},"token_totals_uro":[4693590334,196747415765,530957429],"columns":["total","uncached","read","output"],"prices_uro":[{"weights":[10,1,50],"modeled_units":270231190555,"moved_pct":{"total":"5.81527430","uncached":"2.33377040","read":"2.06807091","output":"4.41072115"},"best_counter":"read","weekly_wins":{"uncached":6,"read":10},"below_total_weeks":{"uncached":16,"read":16,"output":14},"above_total_weeks":{"uncached":0,"read":0,"output":2},"drop_one_week":{"read":16},"weekly_pct":[["12.00918599","0.94856879","2.47996159","12.94167341"],["9.98925066","1.04952760","2.10630175","10.04758527"],["7.53677511","1.19006193","1.52191397","6.67487020"],["4.63611750","1.68263670","0.73178270","3.11251623"],["5.04676737","2.20299339","2.49765708","3.96604282"],["5.59409814","2.21528484","2.65982972","5.11235703"],["5.39487991","1.98932101","1.88395251","3.79386306"],["4.95888460","2.48040196","1.86026847","3.44949356"],["6.01267599","2.84441631","1.76824150","4.05812847"],["6.14079829","2.37661947","1.66208568","4.61410674"],["6.15171493","2.77980983","1.87643766","4.02817278"],["5.87929561","2.53963722","2.08503322","4.27591602"],["4.22929882","2.43186281","1.81105191","2.62928890"],["6.33785989","2.29496676","2.06676560","5.09125682"],["5.58349861","2.11695850","2.37938362","4.39325797"],["6.43522670","2.31054746","2.22684754","5.10269688"]]},{"weights":[10,1,20],"modeled_units":254302467685,"moved_pct":{"total":"5.14932790","uncached":"0.96161349","read":"0.54940212","output":"4.68699513"},"best_counter":"read","weekly_wins":{"uncached":2,"read":14},"below_total_weeks":{"uncached":16,"read":16,"output":13},"above_total_weeks":{"uncached":0,"read":0,"output":3},"drop_one_week":{"read":16},"weekly_pct":[["13.20299770","0.38567375","0.65009779","13.57013486"],["10.49760609","0.42865877","0.55465244","10.58332251"],["7.46629675","0.49185252","0.40554395","7.11460248"],["3.95405144","0.69746760","0.19556823","3.32726801"],["4.71229090","0.92533950","0.67639938","4.29623257"],["5.34310047","0.93104947","0.72074146","5.54123844"],["4.66213503","0.82485212","0.50364400","4.05690985"],["4.34866138","1.04435343","0.50499089","3.74561598"],["4.85270483","1.17504455","0.47096132","4.32344005"],["5.38874665","0.97564622","0.43991484","4.88498048"],["5.11740980","1.15226094","0.50147857","4.30612191"],["5.08091174","1.04521787","0.55326170","4.53844199"],["3.31987905","0.99884022","0.47959024","2.78508041"],["5.76655065","0.94208012","0.54699726","5.38987785"],["5.05855926","0.87464562","0.63382116","4.68111127"],["5.86742256","0.94733866","0.58865839","5.39551142"]]},{"weights":[10,5,50],"modeled_units":1057220853615,"moved_pct":{"total":"1.00552163","uncached":"0.54782811","read":"0.52860976","output":"0.62633525"},"best_counter":"read","weekly_wins":{"uncached":8,"read":7,"output":1},"below_total_weeks":{"uncached":16,"read":16,"output":15},"above_total_weeks":{"uncached":0,"read":0,"output":1},"drop_one_week":{"read":16},"weekly_pct":[["2.36119525","0.32511863","0.92555354","2.68333271"],["1.91296757","0.32625227","0.71295781","1.88943710"],["1.29893404","0.31530888","0.43907661","1.06984415"],["0.81955551","0.40447934","0.19154539","0.45261472"],["1.04338801","0.60822166","0.75087054","0.66239516"],["1.12660774","0.61495404","0.80398970","0.85850993"],["0.96401903","0.48135016","0.49637485","0.55532722"],["0.92118291","0.62363661","0.50929419","0.52465756"],["1.12203876","0.68760922","0.46545068","0.59345170"],["1.08948611","0.56391315","0.42942719","0.66229468"],["1.10952182","0.66883259","0.49160925","0.58630216"],["0.99127754","0.57818016","0.51687800","0.58888668"],["0.76352315","0.53405411","0.43307255","0.34929756"],["1.04861612","0.52573709","0.51554551","0.70555079"],["0.93611284","0.49175302","0.60184232","0.61735143"],["1.09012974","0.54473744","0.57167129","0.72775159"]]},{"weights":[10,10,50],"modeled_units":2040957932440,"moved_pct":{"total":"0.24921786","uncached":"0.25224552","read":"0.27382106","output":"0.00000000"},"best_counter":"output","weekly_wins":{"output":16},"below_total_weeks":{"uncached":2,"read":6,"output":16},"above_total_weeks":{"uncached":14,"read":10,"output":0},"drop_one_week":{"output":16},"weekly_pct":[["0.19280596","0.16203922","0.51895816","0.00000000"],["0.15696331","0.15874082","0.39025765","0.00000000"],["0.14201235","0.14834276","0.23239296","0.00000000"],["0.18177235","0.18698526","0.09961741","0.00000000"],["0.28559788","0.28846327","0.40063254","0.00000000"],["0.29349330","0.29197584","0.42944472","0.00000000"],["0.21825460","0.22277119","0.25844027","0.00000000"],["0.28727273","0.29056974","0.26695621","0.00000000"],["0.31358117","0.31817768","0.24230045","0.00000000"],["0.25597976","0.26011688","0.22284268","0.00000000"],["0.30632734","0.30924019","0.25571198","0.00000000"],["0.26264478","0.26489925","0.26641465","0.00000000"],["0.24176481","0.24330741","0.22196436","0.00000000"],["0.23662418","0.24111213","0.26599286","0.00000000"],["0.22405025","0.22603592","0.31121869","0.00000000"],["0.24655740","0.25100324","0.29634050","0.00000000"]]},{"weights":[10,10,10],"modeled_units":2019719635280,"moved_pct":{"total":"0.00000000","uncached":"0.00000000","read":"0.00000000","output":"0.00000000"},"best_counter":"uncached+read+output","weekly_wins":{"uncached+read+output":16},"below_total_weeks":{"uncached":0,"read":0,"output":0},"above_total_weeks":{"uncached":0,"read":0,"output":0},"drop_one_week":{"uncached+read+output":16},"weekly_pct":[["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"],["0.00000000","0.00000000","0.00000000","0.00000000"]]}]};
+const samples = {"bill":"pool,currency,meter,tokens,cost\nMay,USD,read,50000000,10.00\nMay,USD,write,15000000,37.50","teams":"pool,team,tokens\nMay,A,15000000\nMay,B,50000000","detail":"pool,team,tokens,write\nMay,A,15000000,12000000\nMay,B,50000000,","mixedBill":"pool,currency,meter,tokens,cost\nJune,CNY,read,9000000,9\nJune,CNY,input,6000000,60\nJune,CNY,output,3000000,150","mixedTeams":"pool,team,tokens,output\nJune,Library,8000000,\nJune,Support,6000000,500000\nJune,Maps,4000000,"};
+"use strict";
+(() => {
+  const zh = document.documentElement.lang.startsWith("zh");
+  const msg = (en, ch) => zh ? ch : en;
+  const $ = id => document.getElementById(id);
+  const all = s => document.querySelectorAll(s);
+  const number = n => n.toLocaleString("en-US");
+  function el(tag, value, cls) {
+    const e = document.createElement(tag);
+    if (value !== undefined) e.textContent = value;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function draw() {
+    const n = Number($("shift").value);
+    const count = k => k === 0 ? "0" : msg((k / 10) + "M", number(10 * k) + " 万");
+    const a = 300 + 23 * n;
+    const usd = v => "$" + (v / 100).toFixed(2);
+    $("da").textContent = usd(a);
+    $("db").textContent = usd(4750 - a);
+    $("bar").style.width = (a / 47.5) + "%";
+    $("writes").textContent = count(n);
+    $("shift").setAttribute("aria-valuetext", count(n) + msg(" writes to A", "归甲写入"));
+    const pair = (r, w) => msg(count(r) + " read · " + count(w) + " written",
+      "读 " + count(r) + " · 写 " + count(w));
+    $("breakA").textContent = pair(150 - n, n);
+    $("breakB").textContent = pair(350 + n, 150 - n);
+    all("[data-x]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.x === n)));
+  }
+  $("shift").addEventListener("input", draw);
+  all("[data-x]").forEach(b => b.addEventListener("click", () => {
+    $("shift").value = b.dataset.x;
+    draw();
+  }));
+  draw();
+
+  const labels = msg(["Total only", "+ Uncached", "+ Reads", "+ Output"],
+                     ["只知总量", "+ 未命中输入", "+ 缓存读取", "+ 输出"]);
+  const desc = msg([
+    "Reads won 10 of 16 weeks. Leaving out any one week still put reads first overall. Tracking output alone moved more than the total-only split in two weeks.",
+    "With cheaper output, reads won 14 of 16 weeks. Charging reads exactly left less than 0.55% of the simulated bill to reassign.",
+    "Uncached input won eight weeks. Reads won seven, yet won overall because the weeks have different costs and margins.",
+    "When a read and a fresh input cost the same, recording output alone determines every modeled share.",
+    "At one price per token, a simple split by total volume matches the full replay. No extra counter is needed."
+  ], [
+    "读取量在 16 周中有 10 周最优。去掉任意一周，合计结果仍是读取量最优。有两周只补输出量，反而比只用总量偏差大。",
+    "调低输出价格后，读取量有 14 周最优。把读取单独计费，需重新分配的模拟费用不到 0.55%。",
+    "未命中输入赢了 8 周，缓存读取赢了 7 周。但各周金额和优势大小不同，合计后读取仍更接近完整结果。",
+    "当缓存读取和新输入同价，只补输出量就能把每个项目的模拟费用算准。",
+    "所有 token 同价时，按总量平摊就与逐项复算一致，不必多记一项。"
+  ]);
+  function graph() {
+    const i = Number($("plan").value);
+    const data = replay.prices_uro[i];
+    const shares = replay.columns.map(k => +data.moved_pct[k]);
+    const largest = Math.max(.001, ...shares);
+    const pct = x => x === 0 ? "0%" : (x < .005 ? "<0.01%" : x.toFixed(2) + "%");
+    $("insight").textContent = desc[i];
+    $("columns").replaceChildren(...shares.map((v, j) => {
+      const row = el("div", undefined, "metric");
+      const strip = el("span", undefined, "scale");
+      const bar = el("i");
+      bar.style.width = (100 * v / largest) + "%";
+      if (v === Math.min(...shares)) row.classList.add("best");
+      strip.append(bar);
+      row.append(el("span", labels[j]), strip, el("b", pct(v)));
+      return row;
+    }));
+    $("weekly").replaceChildren(...Object.keys(replay.by_week).map((date, j) => {
+      const tr = el("tr");
+      const th = el("th", date.slice(5, 10)); th.scope = "row";
+      tr.append(th, ...data.weekly_pct[j].map(v => el("td", pct(+v))));
+      return tr;
+    }));
+  }
+  $("plan").addEventListener("change", graph);
+  graph();
+
+  let groups = [], pick = 0, request = 0, undoPoint = null;
+  const tally = $("amounts");
+  const box = $("report");
+  function notice(text, bad = false) {
+    $("status").classList.toggle("error", bad);
+    $("status").textContent = text;
+  }
+  function invalidate(text) {
+    ++request;
+    groups = [];
+    undoPoint = null;
+    $("undo").hidden = true;
+    $("step").hidden = true;
+    $("one").value = "";
+    $("need").textContent = "";
+    $("stepmsg").textContent = "";
+    $("printproof").replaceChildren();
+    box.hidden = true;
+    for (const id of ["pool", "amounts", "advice", "witnesses", "billlabel"]) $(id).replaceChildren();
+    for (const b of all("[data-case]")) b.setAttribute("aria-pressed", "false");
+    notice(text);
+  }
+  const changed = msg("Data changed. Check the split again.", "数据已改动，请重新核对。");
+  for (const id of ["bill", "teams"]) {
+    $(id).addEventListener("input", () => invalidate(changed));
+    const entry = $(id + "File");
+    entry.addEventListener("change", async () => {
+      const f = entry.files[0]; entry.value = "";
+      if (!f) return;
+      invalidate(msg("Reading locally…", "正在本地读取…"));
+      $(id).value = "";
+      const turn = request;
+      try {
+        if (f.size > 4500000) throw RangeError();
+        const text = new TextDecoder("utf-8", {fatal: true}).decode(await f.arrayBuffer());
+        if (turn !== request) return;
+        if (text.length > 1500000 || text.includes("\x00")) throw RangeError();
+        $(id).value = text;
+        notice(changed);
+      } catch {
+        if (turn === request) notice(msg("Use a smaller UTF-8 CSV.", "请检查文件大小和 UTF-8 编码。"), true);
+      }
+    });
+  }
+  for (const b of all("[data-file]")) b.addEventListener("click", () => $(b.dataset.file + "File").click());
+  $("clear").addEventListener("click", () => {
+    $("bill").value = ""; $("teams").value = "";
+    invalidate(msg("Cleared.", "输入与计算结果已清空。"));
+    $("bill").focus();
+  });
+
+  function group() { return groups[Number($("pool").value)]; }
+  function money(g, n, d = g.denominator) {
+    if (!n) return "0.00";
+    if (n * OneBill.scale % d === 0n) {
+      const f = OneBill.format(n, d, 12).replace(/(\.\d\d\d*?)0+$/, "$1");
+      return f.replace(/\B(?=(\d{3})+\.)/g, ",");
+    }
+    for (const places of [2, 4, 6, 9, 12]) {
+      const f = OneBill.format(n, d, places);
+      if (!/^0\.0+$/.test(f)) return f.replace(/\B(?=(\d{3})+\.)/g, ",");
+    }
+    return "<0.000000000001";
+  }
+  function upper(g, amount) {
+    // The text says "at most". Round this very particular number outwards.
+    const stepped = (amount * OneBill.scale + g.denominator - 1n) / g.denominator;
+    return OneBill.format(stepped, OneBill.scale, 12).replace(/(\.\d\d\d*?)0+$/, "$1");
+  }
+  function panel(g, top, selected) {
+    const {matrix, costs} = g.endpoint(selected, top, true);
+    const wrap = el("div", undefined, "proof");
+    const name = g.teams[selected].name;
+    const title = msg(name + (top ? " · highest" : " · lowest"), name + (top ? " · 最高" : " · 最低"));
+    wrap.append(el("h4", title + " · " + g.currency + " " + money(g, costs[selected])));
+    const scroll = el("div", undefined, "scroll");
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", title);
+    const tab = el("table"), cols = tab.createTHead().insertRow();
+    for (const x of [msg("Team", "团队"), ...g.bills.map(b => b.name), g.currency]) {
+      const th = el("th", x); th.scope = "col"; cols.append(th);
+    }
+    const body = tab.createTBody();
+    g.teams.forEach((t, i) => {
+      const row = body.insertRow();
+      if (i === selected) row.className = "focusline";
+      const th = el("th", t.name); th.scope = "row"; row.append(th);
+      for (let j = 0; j < matrix[i].length; j++) {
+        const td = row.insertCell();
+        if (t.fixed[j] !== null) {
+          td.append(el("span", "• ", "pin"), el("span", msg("fixed ", "已知 "), "sr"));
+        }
+        td.append(document.createTextNode(number(matrix[i][j])));
+      }
+      row.insertCell().textContent = money(g, costs[i]);
+    });
+    const last = tab.createTFoot().insertRow(), head = el("th", msg("Sum", "合计"));
+    head.scope = "row"; last.append(head);
+    for (const b of g.bills) last.insertCell().textContent = number(b.count);
+    last.insertCell().textContent = money(g, g.amount);
+    scroll.append(tab); wrap.append(scroll);
+    return wrap;
+  }
+  function choose(row) {
+    pick = row.i;
+    const g = group(), t = g.teams[pick];
+    const n = x => g.currency + " " + money(g, x);
+    $("one").value = "";
+    $("stepmsg").textContent = "";
+    $("step").hidden = !row.next;
+    $("need").textContent = "";
+    all("#amounts button").forEach(b => {
+      const selected = Number(b.value) === pick;
+      b.setAttribute("aria-pressed", String(selected));
+      b.closest("tr").classList.toggle("focusline", selected);
+    });
+    let title = "", reason = "";
+    if (row.width === 0n) {
+      title = msg(t.name + " has one possible cost under these assumptions.",
+          t.name + " 的费用在以上假设下已确定。");
+      reason = msg("Different mixes may still produce the same amount. Check the assumptions before using this number.",
+          "不同用量组合仍可能得到同一金额。实际采用前请核对分组假设。");
+    } else if (row.next) {
+      const s = row.next, id = g.bills[s.j].name;
+      $("need").textContent = t.name + " · " + id;
+      title = msg("Record " + id + " for " + t.name + ".", "建议补记 " + t.name + " 的 " + id + " 用量。");
+      reason = msg("The current gap is " + n(row.width) + ". ",
+                   "当前上下界相差 " + n(row.width) + "。");
+      reason += s.after === 0n ? msg("One valid count would pin down this team's cost.",
+          "补齐这一格有效读数，就能确定这个团队的费用。") :
+        msg("Whatever the valid reading, the remaining gap is at most " + g.currency + " " + upper(g, s.after) + ".",
+            "无论实际读数是多少，只要与总量相符，剩余差距最多 " + g.currency + " " + upper(g, s.after) + "。");
+      if (s.constrained && s.after) reason += msg(" This upper bound is conservative.", " 这里使用保守上界。");
+      reason += msg(" Add its observed count below.", " 可在下方补入实际读数。");
+    } else {
+      title = msg("One more count may still leave the full gap.", "再补一项，仍可能无法缩小差距。");
+      reason = msg("We cannot guarantee an improvement from one cell. Record a complete split or separate the pool.",
+          "当前算法无法保证补一格就会有效。建议保留完整明细或缩小分组。");
+    }
+    $("advice").replaceChildren(el("strong", title), el("span", reason));
+    $("witnesses").replaceChildren(panel(g, false, pick), panel(g, true, pick));
+    const l = g.endpoint(pick, false), h = g.endpoint(pick, true);
+    $("printproof").replaceChildren(
+      el("h4", t.name + " · " + n(l.cost) + " → " + n(h.cost)), ...g.bills.map((b, j) =>
+        el("p", b.name + " · " + number(l.values[j]) + " → " + number(h.values[j])
+          + (t.fixed[j] !== null ? " •" : "") + " / " + number(b.count) + " tokens · " + n(g.price[j] * b.count))));
+  }
+  function render(restore = null) {
+    const g = group();
+    $("billlabel").textContent = g.currency + " " + money(g, g.amount) + " · " + number(g.total) + " tokens";
+    tally.replaceChildren();
+    for (const v of g.results) {
+      const tr = tally.insertRow();
+      const t = g.teams[v.i], header = el("th"), b = el("button", t.name);
+      header.scope = "row"; b.value = v.i; b.addEventListener("click", () => choose(v));
+      header.append(b); tr.append(header);
+      tr.insertCell().textContent = number(t.count);
+      tr.insertCell().textContent = money(g, v.proRata, g.denominator * g.total);
+      for (const z of [v.low, v.high, v.width]) tr.insertCell().textContent = money(g, z);
+    }
+    choose(g.results.find(v => v.i === restore) || g.results[0]);
+  }
+  function check(focus = true) {
+    ++request;
+    box.hidden = true;
+    try {
+      groups = OneBill.audit($("bill").value, $("teams").value);
+      $("pool").replaceChildren(...groups.map((g, i) => new Option(g.id, String(i))));
+      $("pool").selectedIndex = 0;
+      box.hidden = false;
+      render();
+      const c = groups.length;
+      notice(msg("Token totals match in " + c + (c === 1 ? " pool." : " pools.") + " Verify scope and rates.",
+        c + " 组用量均能对齐。请再确认范围和单价口径。"));
+      if (focus) $("result-h").focus();
+    } catch (e) {
+      invalidate("");
+      notice(e.zh ? msg(e.message, e.zh) : msg("Check the two CSVs and try again.", "请核对两张 CSV 后重试。"), true);
+      if (!e.zh) throw e;
+    }
+  }
+  function replaceTeam(text, row) {
+    const data = OneBill.audit($("bill").value, text);
+    const oldPool = Number($("pool").value);
+    groups = data;
+    $("teams").value = text;
+    $("pool").value = String(oldPool);
+    for (const b of all("[data-case]")) b.setAttribute("aria-pressed", "false");
+    render(row);
+  }
+  function add() {
+    const g = group();
+    const t = g.teams[pick];
+    const next = g.results.find(r => r.i === pick).next;
+    if (!next) return;
+    const input = $("one").value.trim();
+    if (!/^(?:0|[1-9][0-9]{0,17})$/.test(input)) {
+      $("stepmsg").textContent = msg("Enter a whole count without separators.", "请输入不带分隔符的非负整数。");
+      $("one").focus();
+      return;
+    }
+    const before = $("teams").value;
+    const lines = before.trim().split(/\r?\n/).map(row =>
+      row.split(",").map(k => k.trim().replace(/^"|"$/g, "").trim()));
+    const m = g.bills[next.j].name;
+    let j = lines[0].indexOf(m);
+    if (j === -1) {
+      j = lines[0].length;
+      lines.forEach(r => r.push(""));
+      lines[0][j] = m;
+    }
+    const target = lines.find(r => r[0] === g.id && r[1] === t.name);
+    target[j] = input;
+    const prior = {before, pool: $("pool").value, index: pick};
+    try {
+      replaceTeam(lines.map(r => r.join(",")).join("\n"), pick);
+    } catch (e) {
+      if (!e.zh) throw e;
+      $("stepmsg").textContent = msg(e.message + " No change made.", e.zh + " 原表保持不变。");
+      $("one").focus();
+      return;
+    }
+    undoPoint = prior;
+    $("undo").hidden = false;
+    $("undo").focus({preventScroll: true});
+    $("stepmsg").textContent = msg("Reading added. B and both tables updated.", "读数已填入 B 表，两个方案已更新。");
+  }
+  $("add").addEventListener("click", add);
+  $("one").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+  $("undo").addEventListener("click", () => {
+    if (!undoPoint) return;
+    $("pool").value = undoPoint.pool;
+    replaceTeam(undoPoint.before, undoPoint.index);
+    undoPoint = null;
+    $("undo").hidden = true;
+    $("stepmsg").textContent = msg("Restored the previous readings.", "已恢复上次补记前的读数。");
+    $("one").focus({preventScroll: true});
+  });
+  $("pool").addEventListener("change", () => render());
+  $("go").addEventListener("click", () => check());
+  function example(b) {
+    invalidate("");
+    const k = b.dataset.case;
+    $("bill").value = k === "mixed" ? samples.mixedBill : samples.bill;
+    $("teams").value = k === "mixed" ? samples.mixedTeams :
+      k === "detail" ? samples.detail : k === "gap" ? samples.teams.replace("50000000", "49999999") : samples.teams;
+    all("[data-case]").forEach(t => t.setAttribute("aria-pressed", String(t === b)));
+    check(false);
+  }
+  all("[data-case]").forEach(b => b.addEventListener("click", () => example(b)));
+  function download(text, mime, name) {
+    const a = el("a");
+    a.download = name;
+    a.href = URL.createObjectURL(new Blob([text], {type: mime}));
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 45000);
+  }
+  $("totals").addEventListener("click", () => download("\uFEFF" + BillReport.table(groups), "text/csv;charset=utf-8", "ranges.csv"));
+  $("proof").addEventListener("click", () => download(JSON.stringify(BillReport.witness(group(), pick), null, 2) + "\n", "application/json", "two-splits.json"));
+  $("print").addEventListener("click", () => window.print());
+  if (location.protocol === "file:") $("offline").hidden = true;
+  example(document.querySelector("[data-case=base]"));
+})();</script>
+</body>
+</html>

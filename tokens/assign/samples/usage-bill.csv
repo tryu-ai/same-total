@@ -1,0 +1,5 @@
+pool,currency,meter,tokens,cost
+Trial,USD,input,10000,0.1
+Trial,USD,read,22000,0.022
+Trial,USD,write,8000,0.1
+Trial,USD,output,5000,0.25

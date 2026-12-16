@@ -2,6 +2,8 @@
 
 [滑动命中比例](https://tryu-ai.github.io/same-total/tokens/zh/) · [用自己的数字复核](https://tryu-ai.github.io/same-total/tokens/zh/#check) · [试跑验收](https://tryu-ai.github.io/same-total/tokens/zh/#pilot) · [English](README.md)
 
+**[这笔 47.50 美元，谁付大头？](https://tryu-ai.github.io/same-total/tokens/assign/zh/)** 甲用了 1,500 万个 token，可能承担 3 美元，也可能是 37.50 美元。用[两张汇总表](https://tryu-ai.github.io/same-total/tokens/assign/zh/#checker)找出补哪一格能缩小范围。[16 周公开请求复算](https://tryu-ai.github.io/same-total/tokens/assign/zh/#weeks)
+
 **[Gemini 4 · 五次都答对，几次赶得上？](https://tryu-ai.github.io/same-total/tokens/switch/zh/)**　同一题重复十次，400 秒时按更新时间算是 1 比 3，按程序查到的时间算是 1 比 1。[看六个配对任务](https://tryu-ai.github.io/same-total/tokens/switch/zh/#demo-10000) · [本地验收](https://tryu-ai.github.io/same-total/tokens/switch/zh/#check) · [样本与局限](switch/README.zh.md)
 
 **[Gemini 4 · 同样命中 25%，都该写缓存吗？](https://tryu-ai.github.io/same-total/tokens/cache/zh/)**　用两组公开请求回放。编程样本改一个共享假设，等待策略相对默认从省 6.91% 变为贵 3.99%。[自己试](https://tryu-ai.github.io/same-total/tokens/cache/zh/#check) · [研究与局限](cache/README.zh.md)

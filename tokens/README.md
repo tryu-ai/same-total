@@ -2,6 +2,8 @@
 
 [Move the hits](https://tryu-ai.github.io/same-total/tokens/) · [Check my counts](https://tryu-ai.github.io/same-total/tokens/#check) · [Check a trial](https://tryu-ai.github.io/same-total/tokens/#pilot) · [中文](README.zh.md)
 
+**[Who pays the $47.50?](https://tryu-ai.github.io/same-total/tokens/assign/)** The same 15M tokens could cost one team $3 or $37.50. [Check two CSVs](https://tryu-ai.github.io/same-total/tokens/assign/#checker) and find the missing counter. [Replay 16 weeks of public requests](https://tryu-ai.github.io/same-total/tokens/assign/#weeks).
+
 **[Gemini 4 · Five correct. How many on time?](https://tryu-ai.github.io/same-total/tokens/switch/)**　One public Sudoku at 400 seconds. Server timestamps give 1 vs 3, the first completed polls give 1 vs 1. [Compare six paired tasks](https://tryu-ai.github.io/same-total/tokens/switch/#demo-10000) · [Check your own](https://tryu-ai.github.io/same-total/tokens/switch/#check) · [Sources and limits](switch/README.md)
 
 **[Gemini 4 · Same hit rate. Should both write?](https://tryu-ai.github.io/same-total/tokens/cache/)**　A hypothetical change to prefix sharing flips the coding result from −6.91% to +3.99%. [Check two columns](https://tryu-ai.github.io/same-total/tokens/cache/#check) · [Replay and limits](cache/README.md)
